@@ -162,7 +162,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band" id="tilaa">
  <div class="wrap">
   <h2>Tilaa Keikkavahti</h2>
-  <p class="sub">Ensimmäinen aamuviesti tulee seuraavana arkiaamuna. Lasku lähetetään sähköpostiin.</p>
+  <p class="sub">Ensimmäinen aamuviesti tulee seuraavana arkiaamuna. Maksa kortilla tai laskulla.</p>
   <form class="form" id="form" novalidate>
    <div><label for="f-co">Yrityksen nimi</label><input id="f-co" name="company" required autocomplete="organization"></div>
    <div><label for="f-em">Sähköposti</label><input id="f-em" name="email" type="email" required autocomplete="email"></div>
@@ -170,9 +170,10 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
    <div class="full"><label>Paketti</label><div class="checks" id="f-plan"></div></div>
    <div class="full"><label id="f-tr-l">Ala</label><div class="checks" id="f-tr"></div></div>
    <div class="full" id="f-reg-w"><label id="f-reg-l">Alue</label><div class="checks" id="f-reg"></div></div>
+   <div class="full" id="f-paywrap" hidden><label>Maksutapa</label><div class="checks"><label><input type="radio" name="pay" value="kortti" checked>Kortti (heti käyttöön)</label><label><input type="radio" name="pay" value="lasku">Lasku sähköpostiin (14 pv)</label></div></div>
    <div class="full"><button class="btn" type="submit">Tilaa</button><p class="sub" style="font-size:13px;margin:8px 0 0">Tilaamalla hyväksyt <a href="ehdot.html">tilausehdot</a>. Tietoja käytetään vain aamuviestien lähettämiseen ja laskutukseen (<a href="tietosuoja.html">tietosuojaseloste</a>). Voit perua milloin vain. Kysyttävää: <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a></p> <span id="f-err" style="color:var(--acc);margin-left:10px"></span></div>
   </form>
-  <div class="ok" id="ok"><h3 style="margin-top:0">Kiitos!</h3><p>Ensimmäinen aamuviesti tulee seuraavana arkiaamuna osoitteeseen <b id="ok-em"></b>.</p></div>
+  <div class="ok" id="ok"><h3 style="margin-top:0">Kiitos!</h3><p>Ensimmäinen aamuviesti tulee seuraavana arkiaamuna osoitteeseen <b id="ok-em"></b>. Lasku tulee samaan osoitteeseen.</p></div>
  </div>
 </section>
 
@@ -223,6 +224,7 @@ const PAY_LIVE = {perus:"", laaja:"", koko:""};
 // Testilinkit (Stripe sandbox): käytössä vain osoitteella keikkavahti.fi/?testimaksu
 const PAY_TEST = {perus:"https://buy.stripe.com/test_00w3cu970csc6pi4Np7bW00", laaja:"https://buy.stripe.com/test_4gMfZg3MGfEoaFy6Vx7bW01", koko:"https://buy.stripe.com/test_fZu8wObf877SfZScfR7bW02"};
 const PAY = location.search.includes("testimaksu") ? PAY_TEST : PAY_LIVE;
+if (Object.values(PAY).some(Boolean)) document.getElementById("f-paywrap").hidden = false;
 const TR = {sahko:"Sähkö", lvi:"LVI", rakennus:"Rakennus", maa:"Maanrakennus"};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const J = D.map(r => ({t:r[1].trim(), o:r[2] || "Tilaaja", tr:r[4], reg:r[5], dl:new Date(r[6] + "Z"), v:r[7], pub:r[8], url:"https://www.hankintailmoitukset.fi/fi/public/procedure/" + r[9]}));
@@ -308,7 +310,8 @@ document.getElementById("form").addEventListener("submit", e => {
   if (p.reg && !regs.length) { err.textContent = "Valitse maakunta."; return; }
   err.textContent = "";
   const done = () => {
-    if (PAY[pk]) { location.href = PAY[pk] + "?locale=fi&prefilled_email=" + encodeURIComponent(f.email.value.trim()); return; }
+    const mt = (document.querySelector("input[name=pay]:checked") || {}).value;
+    if (PAY[pk] && mt !== "lasku") { location.href = PAY[pk] + "?locale=fi&prefilled_email=" + encodeURIComponent(f.email.value.trim()); return; }
     document.getElementById("ok-em").textContent = f.email.value; f.style.display = "none"; document.getElementById("ok").style.display = "block"; };
   if (!FORM_URL) { done(); return; }
   const fd = new FormData();
@@ -318,6 +321,7 @@ document.getElementById("form").addEventListener("submit", e => {
   fd.append("ALAT", trs.join(","));
   fd.append("ALUE", p.reg ? regs.join(",") : "Koko Suomi");
   fd.append("PAKETTI", pk);
+  fd.append("MAKSUTAPA", PAY[pk] && (document.querySelector("input[name=pay]:checked") || {}).value === "kortti" ? "kortti" : "lasku");
   fd.append("email_address_check", "");
   fd.append("locale", "fi");
   const btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Lähetetään…";
