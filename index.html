@@ -125,7 +125,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <div class="how">
    <div><h3>1. Valitset alan ja alueen</h3>Sähkö, LVI, rakennus tai maanrakennus. Yksi maakunta tai koko Suomi.</div>
    <div><h3>2. Vahti lukee ilmoitukset</h3>Joka yö uudet hankintailmoitukset käydään läpi. Suunnittelu, konsultointi ja tavarakaupat karsitaan pois.</div>
-   <div><h3>3. Viesti klo 7</h3>Saat sähköpostin tai tekstiviestin vain silloin, kun sinulle on uutta.</div>
+   <div><h3>3. Viesti klo 5</h3>Saat sähköpostin vain silloin, kun sinulle on uutta.</div>
    <div><h3>4. Sinä päätät</h3>Avaat linkin, luet tarjouspyynnön ja otat yhteyttä tilaajaan, jos keikka kiinnostaa.</div>
   </div>
  </div>
@@ -136,9 +136,9 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <h2>Hinnat</h2>
   <p class="sub">Ei sitoutumista, lopetat milloin vain. Hinnat + alv.</p>
   <div class="plans">
-   <div class="plan"><h3 style="margin:0">Perus</h3><div><span class="big">29,90 €</span> / kk</div><ul><li>1 ala</li><li>1 maakunta</li><li>Aamuviesti sähköpostiin</li></ul></div>
-   <div class="plan pop"><h3 style="margin:0">Laaja</h3><div><span class="big">49,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>3 maakuntaa</li><li>Sähköposti ja tekstiviesti</li></ul></div>
-   <div class="plan"><h3 style="margin:0">Koko Suomi</h3><div><span class="big">79,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>Koko Suomi</li><li>Sähköposti ja tekstiviesti</li><li>Useampi vastaanottaja</li></ul></div>
+   <div class="plan"><h3 style="margin:0">Perus</h3><div><span class="big">29,90 €</span> / kk</div><ul><li>1 ala</li><li>1 maakunta</li><li>Aamuviesti sähköpostiin</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Valitse Perus</a></div>
+   <div class="plan pop"><h3 style="margin:0">Laaja</h3><div><span class="big">49,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>3 maakuntaa</li><li>Aamuviesti sähköpostiin</li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Valitse Laaja</a></div>
+   <div class="plan"><h3 style="margin:0">Koko Suomi</h3><div><span class="big">79,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>Koko Suomi</li><li>Aamuviesti sähköpostiin</li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Valitse Koko Suomi</a></div>
   </div>
  </div>
 </section>
@@ -150,9 +150,10 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <form class="form" id="form" novalidate>
    <div><label for="f-co">Yrityksen nimi</label><input id="f-co" name="company" required autocomplete="organization"></div>
    <div><label for="f-em">Sähköposti</label><input id="f-em" name="email" type="email" required autocomplete="email"></div>
-   <div><label for="f-ph">Puhelin (tekstiviestejä varten, vapaaehtoinen)</label><input id="f-ph" name="phone" type="tel" autocomplete="tel"></div>
-   <div><label for="f-reg">Alue</label><select id="f-reg" name="region"></select></div>
-   <div class="full"><label>Ala</label><div class="checks" id="f-tr"></div></div>
+   <div><label for="f-ph">Puhelin (vapaaehtoinen)</label><input id="f-ph" name="phone" type="tel" autocomplete="tel"></div>
+   <div class="full"><label>Paketti</label><div class="checks" id="f-plan"></div></div>
+   <div class="full"><label id="f-tr-l">Ala</label><div class="checks" id="f-tr"></div></div>
+   <div class="full" id="f-reg-w"><label id="f-reg-l">Alue</label><div class="checks" id="f-reg"></div></div>
    <div class="full"><button class="btn" type="submit">Tilaa</button><p class="sub" style="font-size:13px;margin:8px 0 0">Tietoja käytetään vain aamuviestien lähettämiseen. Voit perua milloin vain.</p> <span id="f-err" style="color:var(--acc);margin-left:10px"></span></div>
   </form>
   <div class="ok" id="ok"><h3 style="margin-top:0">Kiitos!</h3><p>Ensimmäinen aamuviesti tulee seuraavana arkiaamuna osoitteeseen <b id="ok-em"></b>.</p></div>
@@ -184,8 +185,32 @@ let st = {tr:new Set(["sahko"]), reg:"Uusimaa", all:false};
 const tEl = document.getElementById("trades"), rEl = document.getElementById("reg");
 tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
 const opts = `<option value="">Koko Suomi</option>` + ALL.map(r => `<option>${r}</option>`).join("");
-rEl.innerHTML = opts; document.getElementById("f-reg").innerHTML = opts;
-document.getElementById("f-tr").innerHTML = Object.entries(TR).map(([k,v]) => `<label><input type="checkbox" name="trades" value="${k}">${v}</label>`).join("");
+rEl.innerHTML = opts;
+const PLANS = {perus:{n:"Perus 29,90 €", tr:1, reg:1}, laaja:{n:"Laaja 49,90 €", tr:4, reg:3}, koko:{n:"Koko Suomi 79,90 €", tr:4, reg:0}};
+const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
+fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "laaja" ? " checked" : ""}>${v.n}</label>`).join("");
+fTr.innerHTML = Object.entries(TR).map(([k,v]) => `<label><input type="checkbox" name="trades" value="${k}">${v}</label>`).join("");
+fReg.innerHTML = ALL.map(r => `<label><input type="checkbox" name="regions" value="${r}">${r}</label>`).join("");
+const plan = () => PLANS[document.querySelector("input[name=plan]:checked").value];
+function planUI() {
+  const p = plan();
+  document.getElementById("f-tr-l").textContent = p.tr === 1 ? "Ala (valitse 1)" : "Alat (kaikki sisältyvät, poista ne joita et halua)";
+  if (p.tr > 1) fTr.querySelectorAll("input").forEach(i => i.checked = true);
+  else { const c = [...fTr.querySelectorAll("input:checked")]; c.slice(1).forEach(i => i.checked = false); }
+  document.getElementById("f-reg-w").style.display = p.reg ? "" : "none";
+  document.getElementById("f-reg-l").textContent = p.reg === 1 ? "Maakunta (valitse 1)" : "Maakunnat (valitse enintään 3)";
+  const c = [...fReg.querySelectorAll("input:checked")]; c.slice(p.reg).forEach(i => i.checked = false);
+}
+fPlan.addEventListener("change", planUI);
+function limit(box, max, e) {
+  if (!e.target.checked) return;
+  const c = [...box.querySelectorAll("input:checked")];
+  if (c.length > max) (max === 1 ? c.filter(i => i !== e.target) : [e.target]).forEach(i => i.checked = false);
+}
+fTr.addEventListener("change", e => limit(fTr, plan().tr, e));
+fReg.addEventListener("change", e => limit(fReg, plan().reg, e));
+document.querySelectorAll("[data-plan]").forEach(a => a.addEventListener("click", () => { document.querySelector(`input[name=plan][value=${a.dataset.plan}]`).checked = true; planUI(); }));
+planUI();
 const now = new Date();
 const days = d => Math.ceil((d - now) / 864e5);
 const fmtD = d => d.toLocaleDateString("fi-FI", {day:"numeric", month:"numeric", timeZone:"Europe/Helsinki"});
@@ -228,6 +253,9 @@ document.getElementById("form").addEventListener("submit", e => {
   if (!f.company.value.trim()) { err.textContent = "Kirjoita yrityksen nimi."; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) { err.textContent = "Tarkista sähköposti."; return; }
   if (!trs.length) { err.textContent = "Valitse vähintään yksi ala."; return; }
+  const p = plan(), pk = document.querySelector("input[name=plan]:checked").value;
+  const regs = [...fReg.querySelectorAll("input:checked")].map(i => i.value);
+  if (p.reg && !regs.length) { err.textContent = "Valitse maakunta."; return; }
   err.textContent = "";
   const done = () => { document.getElementById("ok-em").textContent = f.email.value; f.style.display = "none"; document.getElementById("ok").style.display = "block"; };
   if (!FORM_URL) { done(); return; }
@@ -236,7 +264,8 @@ document.getElementById("form").addEventListener("submit", e => {
   fd.append("YRITYS", f.company.value.trim());
   fd.append("PUHELIN", f.phone.value.trim());
   fd.append("ALAT", trs.join(","));
-  fd.append("ALUE", f.region.value || "Koko Suomi");
+  fd.append("ALUE", p.reg ? regs.join(",") : "Koko Suomi");
+  fd.append("PAKETTI", pk);
   fd.append("email_address_check", "");
   fd.append("locale", "fi");
   const btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Lähetetään…";
