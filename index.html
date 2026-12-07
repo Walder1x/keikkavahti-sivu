@@ -216,6 +216,8 @@ const D = [[200274,"Mannerheiminaukion korjaus, kokonaisurakka","Helsingin kaupu
 const FORM_URL = "https://07c277bd.sibforms.com/serve/MUIFAJQjQQvfUUxiCCXgEfoP7TeQFNQPHJ3pVSRJlWp9L4d8VOufr7ZFARYZznK3ZgIXSm9fyraDv-LDfpbLR841YWC-UxokZQmaV6c83DtpQh7A8lf4e40JCrlpN0dtxUamxjF7lO7yvKTnxGm3rT9mxQ_cY7UE7VO6i7WGVhQnXZecndHIMYmkLY02g-yQNF1d1bZFwG1ZyVCmJg==";
 // Taloyhtiöiden tarjouspyyntölomakkeen osoite Brevossa. Tyhjä = osio piilossa.
 const REQ_URL = "";
+// Stripe-maksulinkit paketeittain. Tyhjä = ei korttimaksua, tilaus laskutetaan.
+const PAY = {perus:"", laaja:"", koko:""};
 const TR = {sahko:"Sähkö", lvi:"LVI", rakennus:"Rakennus", maa:"Maanrakennus"};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const J = D.map(r => ({t:r[1].trim(), o:r[2] || "Tilaaja", tr:r[4], reg:r[5], dl:new Date(r[6] + "Z"), v:r[7], pub:r[8], url:"https://www.hankintailmoitukset.fi/fi/public/procedure/" + r[9]}));
@@ -296,7 +298,9 @@ document.getElementById("form").addEventListener("submit", e => {
   const regs = [...fReg.querySelectorAll("input:checked")].map(i => i.value);
   if (p.reg && !regs.length) { err.textContent = "Valitse maakunta."; return; }
   err.textContent = "";
-  const done = () => { document.getElementById("ok-em").textContent = f.email.value; f.style.display = "none"; document.getElementById("ok").style.display = "block"; };
+  const done = () => {
+    if (PAY[pk]) { location.href = PAY[pk] + "?locale=fi&prefilled_email=" + encodeURIComponent(f.email.value.trim()); return; }
+    document.getElementById("ok-em").textContent = f.email.value; f.style.display = "none"; document.getElementById("ok").style.display = "block"; };
   if (!FORM_URL) { done(); return; }
   const fd = new FormData();
   fd.append("EMAIL", f.email.value.trim());
