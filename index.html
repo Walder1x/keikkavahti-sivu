@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keikkavahti – julkiset keikat aamulla puhelimeesi</title>
+<meta name="description" content="Keikkavahti käy joka aamu läpi julkiset tarjouspyynnöt ja lähettää sähkö-, LVI- ja rakennusyrityksille vain heidän alansa ja alueensa keikat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: suora, työmaan kieli, lyhyet lauseet urakoitsijalle
+   IDEA: työmaan ilmoitustaulu + aamun tekstiviesti urakoitsijan puhelimessa
+   PICTURE: puhelin, jonka viesti päivittyy kun ala tai alue vaihtuu
+   COLOUR and TYPE: huomiokeltainen, asfalttimusta, valkoinen; Barlow Condensed kylttinä
+   LAYOUT: nav, keltainen hero + puhelin, keikkalista, näin toimii, hinnat, tilauslomake, kysymykset */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#131416);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#17191c,#eeede8);--mut:light-dark(#5b5f66,#a3a7ad);--line:light-dark(#dedcd4,#2e3135);--hv:#ffcf1a;--hvink:#17191c;--acc:light-dark(#c2410c,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.logo{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{background:var(--hvink);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-size:26px;color:var(--hv);text-decoration:none}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:#fff;text-decoration:none;font-weight:500}
+nav a.cta{background:var(--hv);color:var(--hvink);padding:8px 16px;border-radius:999px;font-weight:600}
+.top{background:var(--hv);color:var(--hvink);background-image:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(0,0,0,.035) 22px 44px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+.lead{font-size:18px;max-width:56ch;margin:14px 0 22px}
+.lbl{font-weight:600;font-size:14px;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--hvink);background:transparent;color:var(--hvink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hvink);color:var(--hv)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 17px Barlow,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--hvink);color:var(--hv)}
+.btn.alt{background:var(--hv);color:var(--hvink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input{font:500 16px Barlow,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.top select{border-color:var(--hvink);background:#fff;color:#17191c;width:min(100%,320px)}
+.phone{justify-self:center;width:min(100%,320px);background:#17191c;border-radius:38px;padding:14px;box-shadow:0 24px 48px -18px rgba(0,0,0,.45),inset 0 0 0 2px #3a3d42}
+.screen{background:#eceae4;border-radius:28px;min-height:430px;padding:18px 14px;color:#17191c;display:flex;flex-direction:column;gap:10px}
+.sbar{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#444}
+.from{text-align:center;font-size:13px;color:#555}
+.bubble{background:#fff;border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:14px;line-height:1.45}
+.bubble ol{margin:8px 0 0;padding-left:18px}.bubble li{margin:4px 0}
+.bubble .more{color:#555;font-size:13px;margin-top:6px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:14px}
+.stats b{font-family:"Barlow Condensed";font-size:30px;display:block;line-height:1}
+.sub{color:var(--mut);max-width:70ch;margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.dl{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mut)}
+.dl .big{font-size:28px;color:var(--ink)}.dl.soon .big{color:var(--acc)}
+.card h3{font-size:17px;line-height:1.3;margin:0}
+.meta{font-size:14px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--hv);color:var(--hvink)}
+.card a.go{margin-top:auto;font-weight:600;color:var(--acc);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.center{text-align:center;margin-top:20px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.how div{border-top:4px solid var(--hv);padding-top:12px}
+.how h3{margin:0 0 4px;font-size:18px}
+.dark{background:var(--hvink);color:#eeede8}
+.dark .sub{color:#b9bcc1}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.plan{border:2px solid #3a3d42;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.plan.pop{border-color:var(--hv)}
+.plan .big{font-size:48px;color:var(--hv)}
+.plan ul{margin:0;padding-left:20px}.plan li{margin:4px 0}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}
+.form label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+.form .full{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:500;border:2px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;margin:0}
+.checks input{width:18px;min-height:18px;accent-color:#17191c}
+.ok{display:none;background:var(--card);border:2px solid var(--hv);border-radius:14px;padding:20px;max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0;max-width:820px}
+.faq summary{font-weight:600;font-size:17px;cursor:pointer}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}nav .links a:not(.cta){display:none}}
+@media(prefers-reduced-motion:no-preference){.bubble{animation:pop .35s ease-out}@keyframes pop{from{transform:translateY(8px);opacity:0}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#alku">Keikkavahti</a><div class="links"><a href="#keikat">Keikat</a><a href="#hinnat">Hinnat</a><a href="#kysymykset">Kysymykset</a><a class="cta" href="#tilaa">Kokeile ilmaiseksi</a></div></div></nav>
+
+<section class="band top" id="alku">
+ <div class="wrap grid">
+  <div>
+   <h1>Julkiset keikat aamulla puhelimeesi</h1>
+   <p class="lead">Keikkavahti käy joka arkiyö läpi kuntien ja valtion tarjouspyynnöt ja lähettää klo 7 vain sinun alasi ja alueesi keikat. Ei turhaa selaamista, ei välityspalkkioita.</p>
+   <div class="lbl">Kokeile: mikä on alasi?</div>
+   <div class="chips" id="trades"></div>
+   <div class="lbl"><label for="reg">Ja alueesi?</label></div>
+   <select id="reg"></select>
+   <div class="stats" id="stats"></div>
+   <p style="margin-top:24px"><a class="btn" href="#tilaa">Aloita 14 päivän ilmainen kokeilu</a></p>
+  </div>
+  <div class="phone" aria-label="Esimerkki aamuviestistä">
+   <div class="screen">
+    <div class="sbar"><span>7.00</span><span>Keikkavahti</span></div>
+    <div class="from">Viesti · tänään</div>
+    <div class="bubble" id="sms" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="keikat">
+ <div class="wrap">
+  <h2 id="listTitle">Keikat</h2>
+  <p class="sub">Oikeita, auki olevia tarjouspyyntöjä Hilmasta, julkaistu viimeisen viikon aikana. Linkki vie ilmoitukseen, josta löytyvät tarjouspyyntö ja tilaajan yhteystiedot.</p>
+  <div class="cards" id="cards"></div>
+  <div class="center"><button class="btn alt" id="moreBtn" type="button">Näytä kaikki</button></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Näin se toimii</h2>
+  <div class="how">
+   <div><h3>1. Valitset alan ja alueen</h3>Sähkö, LVI, rakennus tai maanrakennus. Yksi maakunta tai koko Suomi.</div>
+   <div><h3>2. Vahti lukee ilmoitukset</h3>Joka yö uudet hankintailmoitukset käydään läpi. Suunnittelu, konsultointi ja tavarakaupat karsitaan pois.</div>
+   <div><h3>3. Viesti klo 7</h3>Saat sähköpostin tai tekstiviestin vain silloin, kun sinulle on uutta.</div>
+   <div><h3>4. Sinä päätät</h3>Avaat linkin, luet tarjouspyynnön ja otat yhteyttä tilaajaan, jos keikka kiinnostaa.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="hinnat">
+ <div class="wrap">
+  <h2>Hinnat</h2>
+  <p class="sub">Kaikissa paketeissa 14 päivän ilmainen kokeilu. Ei sitoutumista, lopetat milloin vain. Hinnat + alv.</p>
+  <div class="plans">
+   <div class="plan"><h3 style="margin:0">Perus</h3><div><span class="big">29 €</span> / kk</div><ul><li>1 ala</li><li>1 maakunta</li><li>Aamuviesti sähköpostiin</li></ul></div>
+   <div class="plan pop"><h3 style="margin:0">Laaja</h3><div><span class="big">49 €</span> / kk</div><ul><li>Kaikki alat</li><li>3 maakuntaa</li><li>Sähköposti ja tekstiviesti</li></ul></div>
+   <div class="plan"><h3 style="margin:0">Koko Suomi</h3><div><span class="big">79 €</span> / kk</div><ul><li>Kaikki alat</li><li>Koko Suomi</li><li>Sähköposti ja tekstiviesti</li><li>Useampi vastaanottaja</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tilaa">
+ <div class="wrap">
+  <h2>Aloita ilmainen kokeilu</h2>
+  <p class="sub">Ensimmäinen aamuviesti tulee seuraavana arkiaamuna. Kokeilu ei vaadi korttia.</p>
+  <form class="form" id="form" novalidate>
+   <div><label for="f-co">Yrityksen nimi</label><input id="f-co" name="company" required autocomplete="organization"></div>
+   <div><label for="f-em">Sähköposti</label><input id="f-em" name="email" type="email" required autocomplete="email"></div>
+   <div><label for="f-ph">Puhelin (tekstiviestejä varten, vapaaehtoinen)</label><input id="f-ph" name="phone" type="tel" autocomplete="tel"></div>
+   <div><label for="f-reg">Alue</label><select id="f-reg" name="region"></select></div>
+   <div class="full"><label>Ala</label><div class="checks" id="f-tr"></div></div>
+   <div class="full"><button class="btn" type="submit">Aloita kokeilu</button> <span id="f-err" style="color:var(--acc);margin-left:10px"></span></div>
+  </form>
+  <div class="ok" id="ok"><h3 style="margin-top:0">Kiitos!</h3><p>Ensimmäinen aamuviesti tulee seuraavana arkiaamuna osoitteeseen <b id="ok-em"></b>.</p></div>
+ </div>
+</section>
+
+<section class="band faq" id="kysymykset" style="padding-top:0">
+ <div class="wrap">
+  <h2>Kysymykset</h2>
+  <details><summary>Mistä keikat tulevat?</summary><p>Julkisten hankintojen ilmoituskanava Hilmasta, jonne kunnat, kaupungit, hyvinvointialueet, valtio ja julkiset yhtiöt ilmoittavat tarjouspyyntönsä. Myöhemmin mukaan tulevat myös kuntien omat pienhankinnat ja rakennusluvat.</p></details>
+  <details><summary>Otatteko välityspalkkion?</summary><p>Emme. Maksat vain kuukausimaksun. Otat itse yhteyttä tilaajaan, ja kaikki sopimukset tehdään suoraan teidän välillänne.</p></details>
+  <details><summary>Entä jos alueellani ei ole keikkoja?</summary><p>Silloin viestiä ei tule. Et saa tyhjiä viestejä.</p></details>
+  <details><summary>Miten lopetan?</summary><p>Vastaa mihin tahansa aamuviestiin ”lopeta”. Kokeilu päättyy itsestään, ellet itse jatka.</p></details>
+ </div>
+</section>
+
+<footer><div class="wrap">Keikkavahti · keikkavahti.fi · Tiedot: Hilma, hankintailmoitukset.fi</div></footer>
+
+<script>
+{
+const D = [[200274,"Mannerheiminaukion korjaus, kokonaisurakka","Helsingin kaupunki, kaupunkiympäristön toimiala","Urakka käsittää Mannerheiminaukion korjaus -urakan rakentamisen työt urakka-asiakirjojen osoittamassa laajuude",["rakennus","maa"],"Uusimaa","2027-01-14T11:00",null,"2026-12-07","41417/enotice/200274/"],[200266,"Sundomin tuulivoimalan purku","Vaasan kaupunki","Vaasan kaupungin Sundomin kaupunginosassa olemassa olevan tuulivoimalan ja siihen liittyvän sähkökojeistoraken",["rakennus","maa"],"Pohjanmaa","2027-01-08T10:00",null,"2026-12-07","41412/enotice/200266/"],[200265,"Taidekasarmin muutos ja peruskorjaus, kokonaisurakoitsijan hankinta","Tuusulan kunta","Tämä hankinta korvaa 13.11.2026 keskeytetyn hankinnan (Hilma 2026-060191). Rakennus on valmistunut vuonna 1915",["rakennus"],"Uusimaa","2026-12-17T14:00",null,"2026-12-07","40369/enotice/200265/"],[200158,"Pieksämäen uusi alakoulu 641022 / 2026","Pieksämäen kaupunki","Pieksämäen kaupunki pyytää sitovia kirjallisia tarjouksia Hilma-ilmoituskanavassa julkaistun hankintailmoituks",["rakennus"],"Etelä-Savo","2027-01-15T10:00",null,"2026-12-06","41351/enotice/200158/"],[200128,"Haapaniemen 110/20/10 kV sähköaseman saneeraus, Kuopion Sähköverkko Oy","Kuopion Sähköverkko Oy","Kuopion Sähköverkko Oy pyytää tarjoustanne Haapaniemen, 110/20/10 kV sähköaseman 10 kV kojeiston saneerauksest",["sahko","rakennus"],"Pohjois-Savo","2026-12-23T10:00",null,"2026-12-06","41332/enotice/200128/"],[200099,"Tähkätasku päiväkoti peruskorjaus, rakennusautomaatiourakka","Ylöjärven kaupunki","Rakennuskohde on vuonna 2003 rakennettu pääosin yksikerroksinen (IV-konehuone toisessa kerroksessa) neljän osa",["sahko"],"Pirkanmaa","2027-02-02T11:00",null,"2026-12-06","41315/enotice/200099/"],[200096,"Tähkätasku päiväkoti peruskorjaus, sähköurakka","Ylöjärven kaupunki","Rakennuskohde on vuonna 2003 rakennettu pääosin yksikerroksinen (IV-konehuone toisessa kerroksessa) neljän osa",["sahko"],"Pirkanmaa","2027-02-02T11:00",null,"2026-12-06","41312/enotice/200096/"],[200092,"Tähkätasku päiväkoti peruskorjaus, putkiurakka","Ylöjärven kaupunki","Rakennuskohde on vuonna 2003 rakennettu pääosin yksikerroksinen (IV-konehuone toisessa kerroksessa) neljän osa",["lvi"],"Pirkanmaa","2027-02-02T11:00",null,"2026-12-06","41310/enotice/200092/"],[200089,"Tähkätaskun päiväkodin peruskorjaus, ilmanvaihtourakka","Ylöjärven kaupunki","Rakennuskohde on vuonna 2003 rakennettu pääosin yksikerroksinen (IV-konehuone toisessa kerroksessa) neljän osa",["lvi"],"Pirkanmaa","2027-02-02T11:00",null,"2026-12-06","41307/enotice/200089/"],[200075,"Tähkätaskun päiväkodin peruskorjaus","Ylöjärven kaupunki","Rakennuskohde on vuonna 2003 rakennettu pääosin yksikerroksinen (IV-konehuone toisessa kerroksessa) neljän osa",["rakennus"],"Pirkanmaa","2027-02-02T11:00",null,"2026-12-06","41297/enotice/200075/"],[200046,"Järvenpään aseman välilaiturin hissin uusinta","Väylävirasto","Urakassa uusitaan Järvenpään aseman välilaiturin hissi. Samalla hankitaan hissille takuuajan viankorjaus- ja h",["rakennus"],"Uusimaa","2027-01-08T12:00",200000,"2026-12-05","41279/enotice/200046/"],[200045,"Hyvinkään aseman hissien uusinta","Väylävirasto","Urakassa uusitaan kaksi kappaletta Hyvinkään aseman hissejä. Samalla hankitaan hisseille takuuajan viankorjaus",["rakennus"],"Uusimaa","2027-01-08T12:00",300000,"2026-12-05","41278/enotice/200045/"],[200187,"Espoon Asunnot Oy /  Neljän kiinteistön parveke- sekä luhtikäytäväkaiteiden korjaukset","Espoon Asunnot Oy","Espoon Asunnot Oy:n neljän kiinteistön parveke- sekä luhtikäytäväkaidekorjaukset asiakirjojen mukaisesti. Urak",["rakennus"],"Uusimaa","2026-12-28T10:00",null,"2026-12-04","41303/enotice/200187/"],[200181,"Kangasalan kaupungin yhdyskuntatekniikan kone- ja kuljetustyöt sekä  maarakennustyöryhmät 2027-2028","Kangasalan kaupunki","Kangasalan kaupunki pyytää tarjouksia yhdyskuntatekniikan rakennus- ja kunnossapitotöihin käytettävistä maarak",["rakennus","maa"],"Pirkanmaa","2027-01-08T10:00",null,"2026-12-04","41364/enotice/200181/"],[200164,"Jokilaakson koulun tilamuutokset","Liedon kaupunki","Hankinta-aineiston mukaan,",["rakennus"],"Varsinais-Suomi","2027-01-07T08:00",null,"2026-12-04","41354/enotice/200164/"],[63696,"AS Oy Tampereen Takahuhdin Pappila - Taloteknisten järjestelmien uusiminen","Asunto Oy Tampereen Takahuhdin Pappila","Hanke käsittää Asunto Oy Tampereen Takahuhdin Pappila - nimisen taloyhtiön korjausrakentamisen tarjouspyyntöas",["rakennus"],"Pirkanmaa","2027-01-08T10:00",null,"2026-12-04","41164/enotice/63696/"],[200146,"Raahen kaupungin varikon vanhan henkilöstö- ja toimistotilarakennuksen purku-urakka","Raahen kaupunki","Pyydämme tarjoustanne Raahen kaupungin varikon vanhan henkilöstö- ja toimistotilatilarakennuksen purkamisesta,",["rakennus","maa"],"Pohjois-Pohjanmaa","2027-01-04T10:00",null,"2026-12-04","41343/enotice/200146/"],[200144,"Haarniskatie 10 kattoremontti","Kiinteistö Oy Auroranlinna","Työ sisältää kyseisellä tontilla sijaitsevien kahden asuinkerrostalon julkisivujen ja vesikattojen korjaus- ja",["rakennus"],"Uusimaa","2027-01-04T08:00",140000,"2026-12-04","41342/enotice/200144/"],[200129,"Selviämishoitoaseman ja päihdevieroitusosaston urakkahankinta","Vantaan ja Keravan hyvinvointialue","Vantaan ja Keravan hyvinvointialue (jäljempänä VAKE, hankintayksikkö tai tilaaja) pyytää tarjoustanne koskien ",["rakennus"],"Uusimaa","2027-01-07T08:00",null,"2026-12-04","41333/enotice/200129/"],[63533,"Väärämäen yksityistien Susikkaanjoen sillanrakennusurakka, Tammela","VeiTa Tekniikka Oy","VeiTa Tekniikka Oy pyytää tarjoustanne Väärämäen yksityistien tiekunnan puolesta sillanrakennusurakasta Tammel",["rakennus"],"Kanta-Häme","2027-01-04T10:00",null,"2026-12-04","41070/enotice/63533/"],[200093,"Kirkkotarhantien alueen kunnallistekniikan rakentaminen 2027 / kaivut ja kuljetukset","Pohjois-Karjalan hankintatoimi","Pohjois-Karjalan hankintatoimi pyytää tarjoustanne tarjouspyynnön ja sen liitteiden mukaisesti yksikköhintaist",["rakennus","maa"],"Pohjois-Karjala","2026-12-21T12:00",null,"2026-12-04","41311/enotice/200093/"],[200077,"Kiinteistön purkutyöt (4 kpl)","Kaarea Oy","Purkukohteet sijaitsevat osoitteissa: - Suvitie 55, 20900 Turku -Tuulentie 46, 20900 Turku -Kyyrläntie 138, 20",["rakennus","maa"],"Varsinais-Suomi","2026-12-23T10:00",null,"2026-12-04","41299/enotice/200077/"],[200069,"Lukion kenttien rakentaminen Mäntsälä, KU","Mäntsälän kunta","Mäntsälän kunnan tekninen ja elinvoimapalvelut pyytää tarjousta liitteenä olevien urakka-asiakirjojen mukaises",["maa"],"Uusimaa","2027-01-18T10:00",160000,"2026-12-04","41295/enotice/200069/"],[200066,"Aniankedon kaava-alueen länsipuolen kunnallistekniikan rakentaminen","Asikkalan kunta","Asikkalan kunta ja Aurinkovuoren Vesi Oy pyytävät tarjouksia Aniankedon kaava-alueen länsipuolen kunnallistekn",["maa"],"Päijät-Häme","2027-01-15T21:59",1200000,"2026-12-04","41292/enotice/200066/"],[200062,"Kiljavantie-Jussilantie liittymä,  routavaurioiden korjaus","Nurmijärven kunta","Hankinnan kohteena on Nurmijärven kunnan Rajamäen alueella sijaitsevan Kiljavantien-Jussilantien risteysalueen",["rakennus","maa"],"Uusimaa","2027-01-28T10:00",200000,"2026-12-04","41187/enotice/200062/"],[200015,"Pieksämäen uusi alakoulu 639674 / 2026","Pieksämäen kaupunki","Pieksämäen kaupunki pyytää sitovia kirjallisia tarjouksia Hilma-ilmoituskanavassa julkaistun hankintailmoituks",["rakennus"],"Etelä-Savo","2027-01-15T10:00",null,"2026-12-04","41260/enotice/200015/"],[63805,"Osallistumispyyntö: Valtatien 21 parantaminen välillä Kuttanen-Jatuni ST II, Enontekiö","Väylävirasto","Urakka on kokonaisperusteinen Suunnittele ja toteuta -urakka (ST). Tarjoukseen ei edellytä liitettäväksi alust",["maa"],"Lappi","2027-01-14T11:00",null,"2026-12-04","41229/enotice/63805/"],[200044,"Loistehon kompensointilaitteiden vuosihuollot","Vantaan kaupunki","Vantaan kaupunki, VTK Kiinteistöt Oy ja Vivamus Kiinteistöt Oy konserni hankkivat omistamiensa palvelukiinteis",["sahko"],"Uusimaa","2026-12-31T14:00",null,"2026-12-03","41277/enotice/200044/"],[200031,"Espoon Asunnot Oy:n Peuramäentie 9,  Kylpyhuoneiden ja erillisten wc-tilojen uusiminen sekä keittiöiden kunnostus. Puistomäki 2, Kylpyhuoneiden ja erillisten wc-tilojen uusiminen","Espoon Asunnot Oy","Urakan kohteena on Espoon Asunnot Oy:n kiinteistö Peuramäentie 9 ja työt pitää sisällään: Kylpyhuoneen uusinen",["lvi"],"Uusimaa","2027-01-04T12:24",null,"2026-12-03","41181/enotice/200031/"],[200028,"Sähkö- ja tietoliikenneverkkojen asennus-, huolto- ja korjaustyöt","Kotkan - Haminan seudun koulutuskuntayhtymä","Kotkan-Haminan seudun koulutuskuntayhtymä, eli Ekami (hankintayksikkö, tilaaja) pyytää tarjouksia yksikköhinta",["sahko","rakennus"],"Kymenlaakso","2026-12-17T21:59",null,"2026-12-03","41267/enotice/200028/"],[200025,"Sähköurakka - Kela Kajaani IV- ja jäähdytyssaneeraus ja tilamuutokset","Kansaneläkelaitos","Kohde on Kelan Kajaanin toimipiste osoitteessa Pohjolankatu 28, 87100 Kajaani. Kohde sijaitsee Kajaanin keskus",["sahko"],"Kainuu","2026-12-17T10:00",null,"2026-12-03","41237/enotice/200025/"],[200024,"LVIAJ-urakka - Kela Kajaani IV- ja jäähdytyssaneeraus ja tilamuutokset","Kansaneläkelaitos","Kohde on Kelan Kajaanin toimipiste osoitteessa Pohjolankatu 28, 87100 Kajaani. Kohde sijaitsee Kajaanin keskus",["lvi"],"Kainuu","2026-12-17T10:00",null,"2026-12-03","41236/enotice/200024/"],[200022,"Rakennusurakka - Kela Kajaani IV- ja jäähdytyssaneeraus ja tilamuutokset","Kansaneläkelaitos","Kohde on Kelan Kajaanin toimipiste osoitteessa Pohjolankatu 28, 87100 Kajaani. Kohde sijaitsee Kajaanin keskus",["rakennus"],"Kainuu","2026-12-17T10:00",null,"2026-12-03","41144/enotice/200022/"],[59728,"Oppipojantien muutokset Räisälän alikulkusillan kohdalla","Siilinjärven kunta","Rakennuskohteena on Oppipojantie Siilinjärvellä Räisälän alikulkusillan kohdalla. Oppipojantie kulkee Räisälän",["rakennus","maa"],"Pohjois-Savo","2027-01-15T10:00",null,"2026-12-03","38844/enotice/59728/"],[63836,"Kankaanpään Asunnonhankinta Oy:n kiinteistöjen kattojen uusimis- ja muutostyöurakka","Kankaanpään Asunnonhankinta Oy","Kankaanpään Asunnonhankinta Oy:llä on 522 vuokra-asuntoa 20 kohteessa Kankaanpään alueella sekä 113 vuokra-asu",["rakennus"],"Satakunta","2026-12-15T10:00",null,"2026-12-03","40194/enotice/63836/"],[63793,"Lapinniemen ala-asteen lisärakennus -KVR -urakka","Tervolan kunta","Tervolan kunnan vuoden 2027-28 rakentamisohjelmaan on varattu määräraha Lapinniemen alakoulun lisärakennuksen ",["rakennus"],"Lappi","2027-02-08T13:30",null,"2026-12-03","41225/enotice/63793/"],[63792,"Kannuksen pesäpallostadionin katsomoiden sisärakenteiden rakennusurakka","Kannuksen kaupunki","Kannuksen kaupunki hankkii pesäpallostadionin katsomoiden sisäosien toteutuksen osoitteeseen turkistie 1, 6910",["rakennus"],"Keski-Pohjanmaa","2026-12-18T10:00",null,"2026-12-03","41224/enotice/63792/"],[63742,"Koivistonkylän päiväkoti, uudisrakennus, rakennus- ja talotekniikkaurakat","Tampereen Tilapalvelut Oy","jaettuna urakkana., Koivistonkylän päiväkoti, uudisrakennus, rakennusurakka Koivistonkylän päiväkoti, uudisrak",["sahko","lvi","rakennus"],"Pirkanmaa","2027-01-28T10:00",null,"2026-12-03","41193/enotice/63742/"],[63735,"Construction of four new 400 kV series capacitors and refurbishment of two existing series compensation stations","","Construction of four new 400 kV series capacitors and refurbishment of two existing series compensation statio",["sahko"],"Etelä-Pohjanmaa","2027-01-11T12:00",null,"2026-12-03","41191/enotice/63735/"],[63734,"Haraholmantie 3, rivitaloasuntojen perusparannus.","Kotkan Asunnot Oy","Kotkan Asunnot Oy pyytää tämän tarjouspyynnön ja sen liitteenä olevien urakka- asiakirjojen laajuuden mukaises",["rakennus"],"Kymenlaakso","2027-01-07T07:00",null,"2026-12-03","41190/enotice/63734/"],[63641,"CTES LVI-urakka - Osallistumispyyntö","Vantaan Energia Oy","Hankinta koskee lämmön kausivarastoon liittyvää LVI-urakkaa hankinta-asiakirjojen mukaisesti.,",["lvi"],"Uusimaa","2026-12-18T11:00",null,"2026-12-03","41128/enotice/63641/"],[61711,"Tredu - Kampuskehityshanke, uudelleen kilpailutus","Tredu-Kiinteistöt Oy","(Uudelleen kilpailutus) Tredu-Kiinteistöt Oy (jäljempänä Tilaaja) pyytää tarjouksia Tredu - Kampuskehityshankk",["rakennus"],"Pirkanmaa","2027-01-05T11:00",75000000,"2026-12-03","40008/enotice/61711/"],[63769,"Joustokaukalo jäähalliin","Raahen kaupunki","Raahen kaupunki pyytää tarjouksia Raahen jäähalliin toimitettavasta joustavasta jääkiekkokaukalosta, yleisösuo",["rakennus"],"Pohjois-Pohjanmaa","2027-01-08T10:00",null,"2026-12-02","41208/enotice/63769/"],[63352,"KOy Hämeenlinnan Virvelinranta, Käyttövesiputkien saneeraus","Kiinteistö Oy Hämeenlinnan Virvelinranta","Käyttövesiputkien saneeraustyöt,",["lvi","rakennus"],"Kanta-Häme","2026-12-17T10:00",null,"2026-12-02","39263/enotice/63352/"],[63721,"Eerikinkartanon sisätilakorjauksen vaihe 1 ja maalämpöhankkeen hankinta","Kirkkonummen kunta","Hankinta koskee Kirkkonummen kunnan Eerikinkartanon päärakennuksen sisätilakorjauksen vaihe 1 ja maalämpöhanke",["lvi","rakennus"],"Uusimaa","2027-01-07T10:00",null,"2026-12-02","41182/enotice/63721/"],[63718,"Noljakankaari 36, käyttövesijohtojen uusiminen, SAVE – järjestelmän purku, RAU-järjestelmän päivitys, lämmönvaihtimen uusiminen ja lämpöjohto-verkoston tasapainotus","Pohjois-Karjalan hankintatoimi","Pohjois-Karjalan hankintatoimi pyytää antamaan tarjouksen Joensuun Ellin Kodit Oy:n omistaman kerrostalokiinte",["lvi","rakennus"],"Pohjois-Karjala","2027-01-05T12:00",null,"2026-12-02","41180/enotice/63718/"],[63715,"Käenkuja 6 tiilijulkisivujen uusiminen","Kiinteistö Oy Auroranlinna","Työ sisältää kyseisellä tontilla sijaitsevien asuinkerrostalon julkisivujen muuraustyöt asiakirjojen mukaisess",["rakennus"],"Uusimaa","2027-01-05T10:00",800000,"2026-12-02","41178/enotice/63715/"],[63658,"Perhon asfalttiurakka 2027","Perhon kunta","Perhon kunta pyytää tarjouksia vuoden 2027 asfalttipäällystystöistä kokonaisurakkana. Urakka käsittää kunnan k",["maa"],"Keski-Pohjanmaa","2027-02-22T10:00",388000,"2026-12-02","41138/enotice/63658/"],[63679,"Ruunaan retkeilykeskuksen kuuden mökin sisätilojen peruskorjaus","Metsähallitus","Metsähallitus kilpailuttaa Ruunaan retkeilykeskuksen kuuden mökin sisätilojen peruskorjausurakan tämän tarjous",["rakennus"],"Pohjois-Karjala","2026-12-17T10:00",400000,"2026-12-02","40904/enotice/63679/"],[63605,"Englantilainen koulu, esitystekniikkaurakka","Kiinteistö Oy Eliel Saarisen tie 41-45","Englantilainen koulu, uudisrakennushankkeen esitystekniikkaurakka, osa 1 , muut tilat, hankintailmoituksen ja ",["sahko"],"Uusimaa","2026-12-22T10:00",null,"2026-12-02","41109/enotice/63605/"],[63666,"Muksula päiväkodin lisärakennuksen pystytys ja uudelleen rakentaminen","Kittilän kunta","Kittilän kunta on käynnistänyt moduulipäiväkodin siirtohankkeen vastaamaan kuntaan sesonkiaikaan lisääntynyttä",["rakennus","maa"],"Lappi","2026-12-21T10:00",null,"2026-12-02","41142/enotice/63666/"],[63562,"Mattila II katujen ja kunnallistekniikan rakentaminen","Tuusulan kunta","Tuusulan kunnan yhdyskuntatekniikan palvelualue pyytää tarjoustanne Mattila II alueen katujen, puistoalueiden,",["rakennus","maa"],"Uusimaa","2027-01-11T10:00",5000000,"2026-12-02","40937/enotice/63562/"],[63553,"Palovaroittimien uusiminen Hekan kohteissa vuonna 2027","Helsingin kaupungin asunnot Oy","Urakkaan kuuluu palovaroittimien uusintatyöt aputöineen Hekan kohteissa (sis. n. 21 785 palovaroitinta), toteu",["sahko"],"Uusimaa","2027-01-04T14:00",null,"2026-12-02","41079/enotice/63553/"],[63527,"Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla","Etelä-Karjalan hyvinvointialue","Etelä-Karjalan hyvinvointialue pyytää tarjouksia vuokramallilla toteutettavasta uudesta ympärivuorokautisen pa",["rakennus"],"Etelä-Karjala","2026-12-18T08:00",null,"2026-12-02","40145/enotice/63527/"],[63521,"Papinsillan uuden asuinalueen kaavateiden ja infran rakennushanke","Tammelan kunta","Tammelan kunta rakennuttaa Papinsillan uudelle asuinalueelle kaavan mukaiset katu-, vesi-, viemäri-, hulevesi-",["maa"],"Kanta-Häme","2027-01-08T14:00",null,"2026-12-02","41065/enotice/63521/"],[63638,"Espoon Asunnot Oy / Tiilikattojen pesu ja pinnoitus 2027","Espoon Asunnot Oy","Espoon Asunnot Oy Yhdeksän kiinteistön tiilikattojen pesu ja pinnoitus 2027,",["rakennus"],"Uusimaa","2027-01-07T10:00",null,"2026-12-01","41127/enotice/63638/"],[63628,"Tiemerkintöjen kausisopimus","Kemiönsaaren kunta","Tiemerkintöjen kausisopimus. - Sopimuskauden kesto 2 + 1 + 1 vuotta - Sopimukseen kuuluu tilaajan erikseen til",["rakennus","maa"],"Varsinais-Suomi","2027-01-22T10:00",150000,"2026-12-01","41121/enotice/63628/"],[63622,"Itäkeskuksen peruskoulun väistötilat, kokonaisurakka","Helsingin kaupunki, kaupunkiympäristön toimiala","Hankinnan kohteena on Itäkeskuksen peruskoulun väistötilojen toteuttaminen muodostamalla ne entisestä koulurak",["rakennus"],"Uusimaa","2027-01-12T11:00",null,"2026-12-01","41117/enotice/63622/"],[61780,"Maaningan kirkko sos.tilaremontti","Kuopion ev.lut. seurakuntayhtymä","Hanke toteutetaan kokonaisurakkana Maaningan kirkossa, joka on vuosina 1826–1845 rakennettu kulttuurihistorial",["rakennus"],"Pohjois-Savo","2026-12-31T10:00",null,"2026-12-01","40058/enotice/61780/"],[63558,"Purunpoistolaitteistojen ja matalapainekompressoreiden huolto- ja korjauspalvelun hankinta","Vantaan kaupunki","Hankinnan kohteena on Vantaan kaupungin purunpoistolaitteistojen huolto- ja korjauspalvelun sekä matalapaineko",["rakennus"],"Uusimaa","2027-01-04T10:00",null,"2026-12-01","41081/enotice/63558/"],[63547,"Vähänkyrön kirkon perusparannus, julkisivun maalaus- ja rappaustyöurakka","Vaasan seurakuntayhtymä","Vaasan seurakuntayhtymä pyytää tarjoustanne Vähänkyrön kirkon perusparannus -hankkeen julkisivun maalaus- ja r",["rakennus"],"Pohjanmaa","2026-12-14T12:00",null,"2026-12-01","40599/enotice/63547/"],[63532,"Purku-urakka: Rauhalantie 6, Lieksa","Pohjois-Karjalan koulutuskuntayhtymä, Riveria","Pohjois-Karjalan koulutuskuntayhtymä, Riveria pyytää tarjoustanne Lieksassa, osoitteessa Rauhalantie 6 sijaits",["rakennus","maa"],"Pohjois-Karjala","2026-12-17T10:00",null,"2026-12-01","40833/enotice/63532/"],[63494,"Vuosaaren sataman maasähkö: Pääurakka","Helsingin Satama Oy","Helsingin Satama Oy hankkii Vuosaaren sataman maasähköjärjestelmän pääurakan. Hankkeen tavoitteena on rakentaa",["sahko"],"Uusimaa","2026-12-08T10:00",null,"2026-12-01","40250/enotice/63494/"],[63268,"Ilmastus- ja jälkiselkeytysaltaiden hydraulinen ristiinajoprojekti","Turun seudun puhdistamo Oy","Turun seudun puhdistamo Oy on 14 kunnan ja Turku Energia Oy:n omistama palveluntuottaja, joka tarjoaa omistaji",["maa"],"Varsinais-Suomi","2027-01-08T08:00",null,"2026-12-01","40925/enotice/63268/"],[63516,"Napsun koulun vanhojen rakennusten purku 2026–2027","Rovaniemen kaupunki","Hankinnan kohteena on Napsun koulun vanhojen rakennusten purku 2026–2027 liitteenä olevin tarjouspyyntöasiakir",["rakennus"],"Lappi","2027-01-27T10:00",null,"2026-11-30","41060/enotice/63516/"],[63511,"Tievalaistuksen saneeraukset UUD 2/2027, ST","Työllisyys-, kehittämis- ja hallintokeskus","Urakka on kokonaishintaperusteinen suunnittele- ja toteuta urakka (ST-urakka). Hanke sijaitsee Uudenmaan maaku",["sahko","rakennus","maa"],"Uusimaa","2026-12-14T14:00",500000,"2026-11-30","41057/enotice/63511/"]];
+const TR = {sahko:"Sähkö", lvi:"LVI", rakennus:"Rakennus", maa:"Maanrakennus"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const J = D.map(r => ({t:r[1].trim(), o:r[2] || "Tilaaja", tr:r[4], reg:r[5], dl:new Date(r[6] + "Z"), v:r[7], pub:r[8], url:"https://www.hankintailmoitukset.fi/fi/public/procedure/" + r[9]}));
+const ALL = ["Uusimaa","Varsinais-Suomi","Satakunta","Kanta-Häme","Pirkanmaa","Päijät-Häme","Kymenlaakso","Etelä-Karjala","Etelä-Savo","Pohjois-Savo","Pohjois-Karjala","Keski-Suomi","Etelä-Pohjanmaa","Pohjanmaa","Keski-Pohjanmaa","Pohjois-Pohjanmaa","Kainuu","Lappi","Ahvenanmaa"];
+let st = {tr:new Set(["sahko"]), reg:"Uusimaa", all:false};
+const tEl = document.getElementById("trades"), rEl = document.getElementById("reg");
+tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
+const opts = `<option value="">Koko Suomi</option>` + ALL.map(r => `<option>${r}</option>`).join("");
+rEl.innerHTML = opts; document.getElementById("f-reg").innerHTML = opts;
+document.getElementById("f-tr").innerHTML = Object.entries(TR).map(([k,v]) => `<label><input type="checkbox" name="trades" value="${k}">${v}</label>`).join("");
+const now = new Date();
+const days = d => Math.ceil((d - now) / 864e5);
+const fmtD = d => d.toLocaleDateString("fi-FI", {day:"numeric", month:"numeric", timeZone:"Europe/Helsinki"});
+const money = v => v == null ? "arvoa ei ilmoitettu" : v >= 1e6 ? "n. " + (v/1e6).toLocaleString("fi-FI",{maximumFractionDigits:1}) + " M€" : "n. " + Math.round(v/1000) + " 000 €";
+const match = () => J.filter(j => j.tr.some(t => st.tr.has(t)) && (!st.reg || j.reg === st.reg || j.reg === "Koko Suomi")).sort((a,b) => a.dl - b.dl);
+function render() {
+  for (const b of tEl.children) b.setAttribute("aria-pressed", st.tr.has(b.dataset.k));
+  rEl.value = st.reg;
+  const m = match(), area = st.reg || "koko Suomessa", trs = [...st.tr].map(k => TR[k]).join(", ") || "ei alaa";
+  const sms = document.getElementById("sms");
+  if (!st.tr.size) sms.innerHTML = "<b>Valitse vähintään yksi ala.</b>";
+  else if (!m.length) sms.innerHTML = `<b>Ei uusia keikkoja tällä viikolla (${esc(trs)}, ${esc(area)}).</b><div class="more">Silloin viestiä ei tule.</div>`;
+  else {
+    const top = [...m].sort((a,b) => b.pub.localeCompare(a.pub)).slice(0,3);
+    sms.innerHTML = `<b>Huomenta! ${m.length} ${m.length === 1 ? "uusi keikka" : "uutta keikkaa"} alueellasi</b><ol>` +
+      top.map(j => `<li>${esc(j.t.length > 70 ? j.t.slice(0,68) + "…" : j.t)}, tarjous ${fmtD(j.dl)} mennessä</li>`).join("") + "</ol>" +
+      (m.length > 3 ? `<div class="more">+ ${m.length - 3} muuta</div>` : "");
+    sms.style.animation = "none"; sms.offsetHeight; sms.style.animation = "";
+  }
+  const soon = m.filter(j => days(j.dl) <= 14).length;
+  document.getElementById("stats").innerHTML = `<div><b>${m.length}</b>keikkaa viikossa valinnoillasi</div><div><b>${soon}</b>määräaika 2 vk sisällä</div>`;
+  document.getElementById("listTitle").textContent = `${m.length} keikkaa tällä viikolla: ${trs}, ${area}`;
+  const shown = st.all ? m : m.slice(0, 6);
+  document.getElementById("moreBtn").style.display = m.length > 6 && !st.all ? "" : "none";
+  document.getElementById("cards").innerHTML = shown.length ? shown.map(j => {
+    const dd = days(j.dl);
+    return `<article class="card"><div class="dl ${dd <= 14 ? "soon" : ""}"><span class="big">${fmtD(j.dl)}</span><span>${dd <= 0 ? "päättyy tänään" : dd + " pv aikaa"}</span></div>
+      <h3>${esc(j.t)}</h3><div class="meta">${esc(j.o)} · ${esc(j.reg)} · ${money(j.v)}</div>
+      <div class="tags">${j.tr.map(t => `<span class="tag">${TR[t]}</span>`).join("")}</div>
+      <a class="go" href="${esc(j.url)}" target="_blank" rel="noopener">Avaa tarjouspyyntö →</a></article>`;
+  }).join("") : `<p class="sub">Ei keikkoja näillä valinnoilla tällä viikolla.</p>`;
+}
+tEl.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const k = b.dataset.k; st.tr.has(k) ? st.tr.delete(k) : st.tr.add(k); st.all = false; render(); });
+rEl.addEventListener("change", () => { st.reg = rEl.value; st.all = false; render(); });
+document.getElementById("moreBtn").addEventListener("click", () => { st.all = true; render(); });
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, err = document.getElementById("f-err");
+  const trs = [...f.querySelectorAll("input[name=trades]:checked")].map(i => i.value);
+  if (!f.company.value.trim()) { err.textContent = "Kirjoita yrityksen nimi."; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) { err.textContent = "Tarkista sähköposti."; return; }
+  if (!trs.length) { err.textContent = "Valitse vähintään yksi ala."; return; }
+  err.textContent = "";
+  document.getElementById("ok-em").textContent = f.email.value;
+  f.style.display = "none"; document.getElementById("ok").style.display = "block";
+});
+render();
+}
+</script>
+</body>
+</html>
