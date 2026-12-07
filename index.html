@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keikkavahti – julkiset keikat aamulla puhelimeesi</title>
-<meta name="description" content="Keikkavahti käy joka aamu läpi julkiset tarjouspyynnöt ja lähettää sähkö-, LVI- ja rakennusyrityksille vain heidän alansa ja alueensa keikat.">
+<meta name="description" content="Keikkavahti käy joka aamu läpi julkiset tarjouspyynnöt ja lähettää sähkö-, LVI-, rakennus- ja maanrakennusyrityksille vain heidän alansa ja alueensa keikat sähköpostiin klo 5.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: suora, työmaan kieli, lyhyet lauseet urakoitsijalle
-   IDEA: työmaan ilmoitustaulu + aamun tekstiviesti urakoitsijan puhelimessa
+   IDEA: työmaan ilmoitustaulu + aamun viesti urakoitsijan puhelimessa
    PICTURE: puhelin, jonka viesti päivittyy kun ala tai alue vaihtuu
    COLOUR and TYPE: huomiokeltainen, asfalttimusta, valkoinen; Barlow Condensed kylttinä
    LAYOUT: nav, keltainen hero + puhelin, keikkalista, näin toimii, hinnat, tilauslomake, kysymykset */
@@ -92,7 +92,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
  <div class="wrap grid">
   <div>
    <h1>Julkiset keikat aamulla puhelimeesi</h1>
-   <p class="lead">Keikkavahti käy joka arkiyö läpi kuntien ja valtion tarjouspyynnöt ja lähettää klo 7 vain sinun alasi ja alueesi keikat. Ei turhaa selaamista, ei välityspalkkioita.</p>
+   <p class="lead">Keikkavahti käy joka arkiyö läpi kuntien ja valtion tarjouspyynnöt ja lähettää sähköpostiisi klo 5 vain sinun alasi ja alueesi keikat. Ei turhaa selaamista, ei välityspalkkioita.</p>
    <div class="lbl">Kokeile: mikä on alasi?</div>
    <div class="chips" id="trades"></div>
    <div class="lbl"><label for="reg">Ja alueesi?</label></div>
@@ -102,8 +102,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   </div>
   <div class="phone" aria-label="Esimerkki aamuviestistä">
    <div class="screen">
-    <div class="sbar"><span>7.00</span><span>Keikkavahti</span></div>
-    <div class="from">Viesti · tänään</div>
+    <div class="sbar"><span>5.00</span><span>Keikkavahti</span></div>
+    <div class="from">Sähköposti · tänään</div>
     <div class="bubble" id="sms" aria-live="polite"></div>
    </div>
   </div>
@@ -123,8 +123,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
  <div class="wrap">
   <h2>Näin se toimii</h2>
   <div class="how">
-   <div><h3>1. Valitset alan ja alueen</h3>Sähkö, LVI, rakennus tai maanrakennus. Yksi maakunta tai koko Suomi.</div>
-   <div><h3>2. Vahti lukee ilmoitukset</h3>Joka yö uudet hankintailmoitukset käydään läpi. Suunnittelu, konsultointi ja tavarakaupat karsitaan pois.</div>
+   <div><h3>1. Valitset alan ja alueen</h3>Sähkö, LVI, rakennus tai maanrakennus. 1–3 maakuntaa tai koko Suomi, paketin mukaan.</div>
+   <div><h3>2. Vahti lukee ilmoitukset</h3>Joka arkiyö uudet hankintailmoitukset käydään läpi. Suunnittelu, konsultointi ja tavarakaupat karsitaan pois.</div>
    <div><h3>3. Viesti klo 5</h3>Saat sähköpostin vain silloin, kun sinulle on uutta.</div>
    <div><h3>4. Sinä päätät</h3>Avaat linkin, luet tarjouspyynnön ja otat yhteyttä tilaajaan, jos keikka kiinnostaa.</div>
   </div>
@@ -154,7 +154,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
    <div class="full"><label>Paketti</label><div class="checks" id="f-plan"></div></div>
    <div class="full"><label id="f-tr-l">Ala</label><div class="checks" id="f-tr"></div></div>
    <div class="full" id="f-reg-w"><label id="f-reg-l">Alue</label><div class="checks" id="f-reg"></div></div>
-   <div class="full"><button class="btn" type="submit">Tilaa</button><p class="sub" style="font-size:13px;margin:8px 0 0">Tietoja käytetään vain aamuviestien lähettämiseen. Voit perua milloin vain.</p> <span id="f-err" style="color:var(--acc);margin-left:10px"></span></div>
+   <div class="full"><button class="btn" type="submit">Tilaa</button><p class="sub" style="font-size:13px;margin:8px 0 0">Tietoja käytetään vain aamuviestien lähettämiseen ja laskutukseen. Voit perua milloin vain. Kysyttävää: <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a></p> <span id="f-err" style="color:var(--acc);margin-left:10px"></span></div>
   </form>
   <div class="ok" id="ok"><h3 style="margin-top:0">Kiitos!</h3><p>Ensimmäinen aamuviesti tulee seuraavana arkiaamuna osoitteeseen <b id="ok-em"></b>.</p></div>
  </div>
@@ -184,14 +184,16 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band faq" id="kysymykset" style="padding-top:0">
  <div class="wrap">
   <h2>Kysymykset</h2>
-  <details><summary>Mistä keikat tulevat?</summary><p>Julkisten hankintojen ilmoituskanava Hilmasta, jonne kunnat, kaupungit, hyvinvointialueet, valtio ja julkiset yhtiöt ilmoittavat tarjouspyyntönsä. Myöhemmin mukaan tulevat myös kuntien omat pienhankinnat ja rakennusluvat.</p></details>
+  <details><summary>Mistä keikat tulevat?</summary><p>Julkisten hankintojen ilmoituskanava Hilmasta, jonne kunnat, kaupungit, hyvinvointialueet, valtio ja julkiset yhtiöt ilmoittavat tarjouspyyntönsä. Lisäksi taloyhtiöt ja isännöitsijät voivat jättää tarjouspyyntönsä suoraan Keikkavahtiin.</p></details>
   <details><summary>Otatteko välityspalkkion?</summary><p>Emme. Maksat vain kuukausimaksun. Otat itse yhteyttä tilaajaan, ja kaikki sopimukset tehdään suoraan teidän välillänne.</p></details>
   <details><summary>Entä jos alueellani ei ole keikkoja?</summary><p>Silloin viestiä ei tule. Et saa tyhjiä viestejä.</p></details>
-  <details><summary>Miten lopetan?</summary><p>Vastaa mihin tahansa aamuviestiin ”lopeta”. Tilaus päättyy kuluvan kuukauden lopussa.</p></details>
+  <details><summary>Miten lopetan?</summary><p>Vastaa mihin tahansa aamuviestiin ”lopeta” tai lähetä sähköpostia osoitteeseen <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a>. Tilaus päättyy kuluvan kuukauden lopussa.</p></details>
+  <details><summary>Miten laskutus toimii?</summary><p>Lähetämme laskun sähköpostiin kuukausittain. Hinnat ovat kuukausihintoja + alv. Ei sitoutumista.</p></details>
+  <details><summary>Voinko vaihtaa alaa, aluetta tai pakettia?</summary><p>Voit. Vastaa aamuviestiin tai lähetä sähköpostia osoitteeseen <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a>, niin muutamme valinnat seuraavaan aamuun mennessä.</p></details>
  </div>
 </section>
 
-<footer><div class="wrap">Keikkavahti · keikkavahti.fi · Tiedot: Hilma, hankintailmoitukset.fi</div></footer>
+<footer><div class="wrap">Keikkavahti · keikkavahti.fi · Yhteystiedot: <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a> · Tiedot: Hilma, hankintailmoitukset.fi</div></footer>
 
 <script>
 {
