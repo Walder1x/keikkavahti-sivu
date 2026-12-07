@@ -69,6 +69,8 @@ select,input{font:500 16px Barlow,sans-serif;min-height:46px;padding:0 12px;bord
 .dl{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mut)}
 .dl .big{font-size:28px;color:var(--ink)}.dl.soon .big{color:var(--acc)}
 .card h3{font-size:17px;line-height:1.3;margin:0}
+.card.lock h3,.card.lock .meta{filter:blur(6px);user-select:none}
+.card.lock a.go{color:var(--ink)}
 .meta{font-size:14px;color:var(--mut)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--hv);color:var(--hvink)}
@@ -127,9 +129,9 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band" id="keikat">
  <div class="wrap">
   <h2 id="listTitle">Keikat</h2>
-  <p class="sub">Oikeita, auki olevia julkisia tarjouspyyntöjä ja urakoita Hilmasta: sähköurakoita, LVI-urakoita, rakennus- ja saneerausurakoita sekä maanrakennustöitä kunnilta, kaupungeilta, hyvinvointialueilta ja vuokrataloyhtiöiltä. Julkaistu viimeisen viikon aikana. Linkki vie ilmoitukseen, josta löytyvät tarjouspyyntö ja tilaajan yhteystiedot.</p>
+  <p class="sub">Oikeita, auki olevia julkisia tarjouspyyntöjä ja urakoita Hilmasta: sähköurakoita, LVI-urakoita, rakennus- ja saneerausurakoita sekä maanrakennustöitä kunnilta, kaupungeilta, hyvinvointialueilta ja vuokrataloyhtiöiltä. Julkaistu viimeisen viikon aikana. Yhden näet tässä kokonaan. Tilaajana näet kaikki, ja linkki vie suoraan ilmoitukseen, josta löytyvät tarjouspyyntö ja tilaajan yhteystiedot.</p>
   <div class="cards" id="cards"></div>
-  <div class="center"><button class="btn alt" id="moreBtn" type="button">Näytä kaikki</button></div>
+  <div class="center"><a class="btn alt" id="moreBtn" href="#tilaa">Tilaa ja näe kaikki keikat</a></div>
  </div>
 </section>
 
@@ -270,17 +272,22 @@ function render() {
   else {
     const top = [...m].sort((a,b) => b.pub.localeCompare(a.pub)).slice(0,3);
     sms.innerHTML = `<b>Huomenta! ${m.length} ${m.length === 1 ? "uusi keikka" : "uutta keikkaa"} alueellasi</b><ol>` +
-      top.map(j => `<li>${esc(j.t.length > 70 ? j.t.slice(0,68) + "…" : j.t)}, tarjous ${fmtD(j.dl)} mennessä</li>`).join("") + "</ol>" +
+      top.map((j, i) => i < 1 ? `<li>${esc(j.t.length > 70 ? j.t.slice(0,68) + "…" : j.t)}, tarjous ${fmtD(j.dl)} mennessä</li>` : `<li><span style="filter:blur(5px)">Urakan nimi näkyy tilaajille</span>, tarjous ${fmtD(j.dl)} mennessä</li>`).join("") + "</ol>" +
       (m.length > 3 ? `<div class="more">+ ${m.length - 3} muuta</div>` : "");
     sms.style.animation = "none"; sms.offsetHeight; sms.style.animation = "";
   }
   const soon = m.filter(j => days(j.dl) <= 14).length;
   document.getElementById("stats").innerHTML = `<div><b>${m.length}</b>keikkaa viikossa valinnoillasi</div><div><b>${soon}</b>määräaika 2 vk sisällä</div>`;
   document.getElementById("listTitle").textContent = `${m.length} keikkaa tällä viikolla: ${trs}, ${area}`;
-  const shown = st.all ? m : m.slice(0, 6);
-  document.getElementById("moreBtn").style.display = m.length > 6 && !st.all ? "" : "none";
-  document.getElementById("cards").innerHTML = shown.length ? shown.map(j => {
+  const FREE = 1, shown = m.slice(0, 6), mb = document.getElementById("moreBtn");
+  mb.style.display = m.length > FREE ? "" : "none";
+  mb.textContent = `Tilaa ja näe kaikki ${m.length} keikkaa`;
+  document.getElementById("cards").innerHTML = shown.length ? shown.map((j, i) => {
     const dd = days(j.dl);
+    if (i >= FREE) return `<article class="card lock"><div class="dl ${dd <= 14 ? "soon" : ""}"><span class="big">${fmtD(j.dl)}</span><span>${dd <= 0 ? "päättyy tänään" : dd + " pv aikaa"}</span></div>
+      <h3 aria-hidden="true">Urakan nimi näkyy tilaajille</h3><div class="meta" aria-hidden="true">Tilaajan nimi · Maakunta · arvo</div>
+      <div class="tags">${j.tr.map(t => `<span class="tag">${TR[t]}</span>`).join("")}</div>
+      <a class="go" href="#tilaa">🔒 Näkyy tilaajille</a></article>`;
     return `<article class="card"><div class="dl ${dd <= 14 ? "soon" : ""}"><span class="big">${fmtD(j.dl)}</span><span>${dd <= 0 ? "päättyy tänään" : dd + " pv aikaa"}</span></div>
       <h3>${esc(j.t)}</h3><div class="meta">${esc(j.o)} · ${esc(j.reg)} · ${money(j.v)}</div>
       <div class="tags">${j.tr.map(t => `<span class="tag">${TR[t]}</span>`).join("")}</div>
@@ -289,7 +296,6 @@ function render() {
 }
 tEl.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const k = b.dataset.k; st.tr.has(k) ? st.tr.delete(k) : st.tr.add(k); st.all = false; render(); });
 rEl.addEventListener("change", () => { st.reg = rEl.value; st.all = false; render(); });
-document.getElementById("moreBtn").addEventListener("click", () => { st.all = true; render(); });
 document.getElementById("form").addEventListener("submit", e => {
   e.preventDefault();
   const f = e.target, err = document.getElementById("f-err");
