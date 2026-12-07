@@ -86,7 +86,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#alku">Keikkavahti</a><div class="links"><a href="#keikat">Keikat</a><a href="#hinnat">Hinnat</a><a href="#kysymykset">Kysymykset</a><a class="cta" href="#tilaa">Kokeile ilmaiseksi</a></div></div></nav>
+<nav><div class="wrap"><a class="logo" href="#alku">Keikkavahti</a><div class="links"><a href="#keikat">Keikat</a><a href="#hinnat">Hinnat</a><a href="#kysymykset">Kysymykset</a><a class="cta" href="#tilaa">Tilaa</a></div></div></nav>
 
 <section class="band top" id="alku">
  <div class="wrap grid">
@@ -98,7 +98,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
    <div class="lbl"><label for="reg">Ja alueesi?</label></div>
    <select id="reg"></select>
    <div class="stats" id="stats"></div>
-   <p style="margin-top:24px"><a class="btn" href="#tilaa">Aloita 14 päivän ilmainen kokeilu</a></p>
+   <p style="margin-top:24px"><a class="btn" href="#tilaa">Tilaa Keikkavahti</a></p>
   </div>
   <div class="phone" aria-label="Esimerkki aamuviestistä">
    <div class="screen">
@@ -134,7 +134,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band dark" id="hinnat">
  <div class="wrap">
   <h2>Hinnat</h2>
-  <p class="sub">Kaikissa paketeissa 14 päivän ilmainen kokeilu. Ei sitoutumista, lopetat milloin vain. Hinnat + alv.</p>
+  <p class="sub">Ei sitoutumista, lopetat milloin vain. Hinnat + alv.</p>
   <div class="plans">
    <div class="plan"><h3 style="margin:0">Perus</h3><div><span class="big">29 €</span> / kk</div><ul><li>1 ala</li><li>1 maakunta</li><li>Aamuviesti sähköpostiin</li></ul></div>
    <div class="plan pop"><h3 style="margin:0">Laaja</h3><div><span class="big">49 €</span> / kk</div><ul><li>Kaikki alat</li><li>3 maakuntaa</li><li>Sähköposti ja tekstiviesti</li></ul></div>
@@ -145,15 +145,15 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 
 <section class="band" id="tilaa">
  <div class="wrap">
-  <h2>Aloita ilmainen kokeilu</h2>
-  <p class="sub">Ensimmäinen aamuviesti tulee seuraavana arkiaamuna. Kokeilu ei vaadi korttia.</p>
+  <h2>Tilaa Keikkavahti</h2>
+  <p class="sub">Ensimmäinen aamuviesti tulee seuraavana arkiaamuna. Lasku lähetetään sähköpostiin.</p>
   <form class="form" id="form" novalidate>
    <div><label for="f-co">Yrityksen nimi</label><input id="f-co" name="company" required autocomplete="organization"></div>
    <div><label for="f-em">Sähköposti</label><input id="f-em" name="email" type="email" required autocomplete="email"></div>
    <div><label for="f-ph">Puhelin (tekstiviestejä varten, vapaaehtoinen)</label><input id="f-ph" name="phone" type="tel" autocomplete="tel"></div>
    <div><label for="f-reg">Alue</label><select id="f-reg" name="region"></select></div>
    <div class="full"><label>Ala</label><div class="checks" id="f-tr"></div></div>
-   <div class="full"><button class="btn" type="submit">Aloita kokeilu</button><p class="sub" style="font-size:13px;margin:8px 0 0">Tietoja käytetään vain aamuviestien lähettämiseen. Voit perua milloin vain.</p> <span id="f-err" style="color:var(--acc);margin-left:10px"></span></div>
+   <div class="full"><button class="btn" type="submit">Tilaa</button><p class="sub" style="font-size:13px;margin:8px 0 0">Tietoja käytetään vain aamuviestien lähettämiseen. Voit perua milloin vain.</p> <span id="f-err" style="color:var(--acc);margin-left:10px"></span></div>
   </form>
   <div class="ok" id="ok"><h3 style="margin-top:0">Kiitos!</h3><p>Ensimmäinen aamuviesti tulee seuraavana arkiaamuna osoitteeseen <b id="ok-em"></b>.</p></div>
  </div>
@@ -165,7 +165,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <details><summary>Mistä keikat tulevat?</summary><p>Julkisten hankintojen ilmoituskanava Hilmasta, jonne kunnat, kaupungit, hyvinvointialueet, valtio ja julkiset yhtiöt ilmoittavat tarjouspyyntönsä. Myöhemmin mukaan tulevat myös kuntien omat pienhankinnat ja rakennusluvat.</p></details>
   <details><summary>Otatteko välityspalkkion?</summary><p>Emme. Maksat vain kuukausimaksun. Otat itse yhteyttä tilaajaan, ja kaikki sopimukset tehdään suoraan teidän välillänne.</p></details>
   <details><summary>Entä jos alueellani ei ole keikkoja?</summary><p>Silloin viestiä ei tule. Et saa tyhjiä viestejä.</p></details>
-  <details><summary>Miten lopetan?</summary><p>Vastaa mihin tahansa aamuviestiin ”lopeta”. Kokeilu päättyy itsestään, ellet itse jatka.</p></details>
+  <details><summary>Miten lopetan?</summary><p>Vastaa mihin tahansa aamuviestiin ”lopeta”. Tilaus päättyy kuluvan kuukauden lopussa.</p></details>
  </div>
 </section>
 
@@ -241,7 +241,7 @@ document.getElementById("form").addEventListener("submit", e => {
   fd.append("locale", "fi");
   const btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Lähetetään…";
   fetch(FORM_URL, {method:"POST", body:fd, mode:"no-cors"}).then(done)
-    .catch(() => { err.textContent = "Lähetys ei onnistunut. Yritä uudelleen."; btn.disabled = false; btn.textContent = "Aloita kokeilu"; });
+    .catch(() => { err.textContent = "Lähetys ei onnistunut. Yritä uudelleen."; btn.disabled = false; btn.textContent = "Tilaa"; });
 });
 render();
 }
