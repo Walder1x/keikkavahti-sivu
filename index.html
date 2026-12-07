@@ -217,7 +217,10 @@ const FORM_URL = "https://07c277bd.sibforms.com/serve/MUIFAJQjQQvfUUxiCCXgEfoP7T
 // Taloyhtiöiden tarjouspyyntölomakkeen osoite Brevossa. Tyhjä = osio piilossa.
 const REQ_URL = "";
 // Stripe-maksulinkit paketeittain. Tyhjä = ei korttimaksua, tilaus laskutetaan.
-const PAY = {perus:"", laaja:"", koko:""};
+const PAY_LIVE = {perus:"", laaja:"", koko:""};
+// Testilinkit (Stripe sandbox): käytössä vain osoitteella keikkavahti.fi/?testimaksu
+const PAY_TEST = {perus:"https://buy.stripe.com/test_00w3cu970csc6pi4Np7bW00", laaja:"https://buy.stripe.com/test_4gMfZg3MGfEoaFy6Vx7bW01", koko:"https://buy.stripe.com/test_fZu8wObf877SfZScfR7bW02"};
+const PAY = location.search.includes("testimaksu") ? PAY_TEST : PAY_LIVE;
 const TR = {sahko:"Sähkö", lvi:"LVI", rakennus:"Rakennus", maa:"Maanrakennus"};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const J = D.map(r => ({t:r[1].trim(), o:r[2] || "Tilaaja", tr:r[4], reg:r[5], dl:new Date(r[6] + "Z"), v:r[7], pub:r[8], url:"https://www.hankintailmoitukset.fi/fi/public/procedure/" + r[9]}));
