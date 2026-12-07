@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keikkavahti – julkiset keikat aamulla puhelimeesi</title>
-<meta name="description" content="Keikkavahti käy joka aamu läpi julkiset tarjouspyynnöt ja lähettää sähkö-, LVI-, rakennus- ja maanrakennusyrityksille vain heidän alansa ja alueensa keikat sähköpostiin klo 5.">
+<title>Keikkavahti – julkiset urakat ja tarjouspyynnöt sähkö-, LVI- ja rakennusyrityksille</title>
+<meta name="description" content="Keikkavahti löytää julkiset urakat ja tarjouspyynnöt Hilmasta ja lähettää ne sähkö-, LVI-, rakennus- ja maanrakennusyrityksille joka arkiaamu klo 5. Valitse ala ja maakunta, ei välityspalkkioita.">
+<link rel="canonical" href="https://keikkavahti.fi/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#ffcf1a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:site_name" content="Keikkavahti">
+<meta property="og:title" content="Keikkavahti – julkiset urakat ja tarjouspyynnöt aamulla sähköpostiisi">
+<meta property="og:description" content="Keikkavahti löytää julkiset urakat ja tarjouspyynnöt Hilmasta ja lähettää ne sähkö-, LVI-, rakennus- ja maanrakennusyrityksille joka arkiaamu klo 5. Valitse ala ja maakunta, ei välityspalkkioita.">
+<meta property="og:url" content="https://keikkavahti.fi/">
+<meta property="og:image" content="https://keikkavahti.fi/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Keikkavahti", "url": "https://keikkavahti.fi/", "logo": "https://keikkavahti.fi/icon.png", "email": "keikkavahti.fi@gmail.com", "legalName": "Saldo Palkanlaskenta", "vatID": "3675389-9"}, {"@context": "https://schema.org", "@type": "Service", "name": "Keikkavahti", "serviceType": "Julkisten urakoiden ja tarjouspyyntöjen seuranta", "areaServed": "FI", "provider": {"@type": "Organization", "name": "Keikkavahti"}, "offers": [{"@type": "Offer", "name": "Perus", "price": "29.90", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Laaja", "price": "49.90", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Koko Suomi", "price": "79.90", "priceCurrency": "EUR"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mistä keikat tulevat?", "acceptedAnswer": {"@type": "Answer", "text": "Julkisten hankintojen ilmoituskanava Hilmasta, jonne kunnat, kaupungit, hyvinvointialueet, valtio ja julkiset yhtiöt ilmoittavat tarjouspyyntönsä. Lisäksi taloyhtiöt ja isännöitsijät voivat jättää tarjouspyyntönsä suoraan Keikkavahtiin."}}, {"@type": "Question", "name": "Otatteko välityspalkkion?", "acceptedAnswer": {"@type": "Answer", "text": "Emme. Maksat vain kuukausimaksun. Otat itse yhteyttä tilaajaan, ja kaikki sopimukset tehdään suoraan teidän välillänne."}}, {"@type": "Question", "name": "Entä jos alueellani ei ole keikkoja?", "acceptedAnswer": {"@type": "Answer", "text": "Silloin viestiä ei tule. Et saa tyhjiä viestejä."}}, {"@type": "Question", "name": "Miten lopetan?", "acceptedAnswer": {"@type": "Answer", "text": "Vastaa mihin tahansa aamuviestiin ”lopeta” tai lähetä sähköpostia osoitteeseen keikkavahti.fi@gmail.com. Tilaus päättyy kuluvan kuukauden lopussa."}}, {"@type": "Question", "name": "Miten laskutus toimii?", "acceptedAnswer": {"@type": "Answer", "text": "Lähetämme laskun sähköpostiin kuukausittain. Hinnat ovat kuukausihintoja + alv. Ei sitoutumista."}}, {"@type": "Question", "name": "Voinko vaihtaa alaa, aluetta tai pakettia?", "acceptedAnswer": {"@type": "Answer", "text": "Voit. Vastaa aamuviestiin tai lähetä sähköpostia osoitteeseen keikkavahti.fi@gmail.com, niin muutamme valinnat seuraavaan aamuun mennessä."}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -91,7 +104,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band top" id="alku">
  <div class="wrap grid">
   <div>
-   <h1>Julkiset keikat aamulla puhelimeesi</h1>
+   <h1>Julkiset urakat ja keikat aamulla puhelimeesi</h1>
    <p class="lead">Keikkavahti käy joka arkiyö läpi kuntien ja valtion tarjouspyynnöt ja lähettää sähköpostiisi klo 5 vain sinun alasi ja alueesi keikat. Ei turhaa selaamista, ei välityspalkkioita.</p>
    <div class="lbl">Kokeile: mikä on alasi?</div>
    <div class="chips" id="trades"></div>
@@ -113,7 +126,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band" id="keikat">
  <div class="wrap">
   <h2 id="listTitle">Keikat</h2>
-  <p class="sub">Oikeita, auki olevia tarjouspyyntöjä Hilmasta, julkaistu viimeisen viikon aikana. Linkki vie ilmoitukseen, josta löytyvät tarjouspyyntö ja tilaajan yhteystiedot.</p>
+  <p class="sub">Oikeita, auki olevia julkisia tarjouspyyntöjä ja urakoita Hilmasta: sähköurakoita, LVI-urakoita, rakennus- ja saneerausurakoita sekä maanrakennustöitä kunnilta, kaupungeilta, hyvinvointialueilta ja vuokrataloyhtiöiltä. Julkaistu viimeisen viikon aikana. Linkki vie ilmoitukseen, josta löytyvät tarjouspyyntö ja tilaajan yhteystiedot.</p>
   <div class="cards" id="cards"></div>
   <div class="center"><button class="btn alt" id="moreBtn" type="button">Näytä kaikki</button></div>
  </div>
