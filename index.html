@@ -108,7 +108,10 @@ select,input{font:500 16px Barlow,sans-serif;min-height:46px;padding:0 12px;bord
 .dark .sub{color:#b9bcc1}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .plan{border:2px solid #3a3d42;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.plan.pop{border-color:var(--hv)}
+.plan.pop{border-color:var(--hv);border-width:3px;position:relative;background:linear-gradient(180deg,#3a3212,#1f1d16);transform:scale(1.04);box-shadow:0 0 40px rgba(255,204,0,.35);z-index:1}
+.plan.pop .btn{background:var(--hv);color:#1a1a1a;padding:12px 22px;border-radius:999px;text-align:center}
+@media (max-width:760px){.plan.pop{transform:none}}
+.plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--hv);color:#1a1a1a;font-weight:700;font-size:13px;padding:4px 14px;border-radius:999px;white-space:nowrap}
 .plan .big{font-size:48px;color:var(--hv)}
 .plan ul{margin:0;padding-left:20px}.plan li{margin:4px 0}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}
@@ -208,8 +211,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <p class="sub">Ei sitoutumista, lopetat milloin vain. Hinta on lopullinen, arvonlisäveroa ei lisätä.</p>
   <div class="plans">
    <div class="plan"><h3 style="margin:0">Perus</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / kk</div><ul><li>1 ala</li><li>1 maakunta</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Valitse Perus</a></div>
-   <div class="plan pop"><h3 style="margin:0">Laaja</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>3 maakuntaa</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Valitse Laaja</a></div>
-   <div class="plan"><h3 style="margin:0">Koko Suomi</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>Koko Suomi</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Valitse Koko Suomi</a></div>
+   <div class="plan"><h3 style="margin:0">Laaja</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>3 maakuntaa</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Valitse Laaja</a></div>
+   <div class="plan pop"><div class="tag">★ Suosittelemme</div><h3 style="margin:0">Koko Suomi</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>Koko Suomi</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Valitse Koko Suomi</a></div>
   </div>
  </div>
 </section>
@@ -302,7 +305,7 @@ const PLANS = {perus:{n:"Perus 29,90 € (1. kk 14,95 €)", tr:1, reg:1}, laaja
 // Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
-fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "laaja" ? " checked" : ""}>${v.n}</label>`).join("");
+fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "koko" ? " checked" : ""}>${v.n}</label>`).join("");
 fTr.innerHTML = Object.entries(TR).map(([k,v]) => `<label><input type="checkbox" name="trades" value="${k}">${v}</label>`).join("");
 fReg.innerHTML = ALL.map(r => `<label><input type="checkbox" name="regions" value="${r}">${r}</label>`).join("");
 const plan = () => PLANS[document.querySelector("input[name=plan]:checked").value];
