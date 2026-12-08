@@ -78,6 +78,9 @@ select,input{font:500 16px Barlow,sans-serif;min-height:46px;padding:0 12px;bord
 .ntf .hd span{margin-left:auto}
 .ntf .tt{font-weight:700;font-size:14px}
 .ntf .rt-tag{display:inline-block;background:#17191c;color:#ffcf1a;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.ntf.nbig{background:linear-gradient(135deg,#17191c,#2c2610);color:#fff;box-shadow:0 0 0 2px #ffcf1a,0 10px 28px -6px rgba(255,207,26,.7)}
+.ntf.nbig .hd,.ntf.nbig .hd b{color:#ddd}.ntf.nbig .more{color:#ffcf1a;font-weight:600}
+.ntf .big-tag{display:inline-block;background:#ffcf1a;color:#17191c;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:999px;margin-bottom:4px}
 .ntf.new{box-shadow:0 0 0 2px #ffcf1a,0 10px 24px -8px rgba(255,207,26,.55)}
 #stack{display:flex;flex-direction:column}
 .ntf.out{animation:out .45s ease-in forwards}@keyframes out{to{opacity:0;transform:translateY(12px) scale(.96)}}
@@ -160,7 +163,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <div class="phone" role="img" aria-label="Esimerkki: Keikkavahdin reaaliaikainen ilmoitus ja aamuviesti puhelimen lukitusnäytöllä">
    <div class="screen">
     <div class="island"></div>
-    <div class="sbar"><span>9.41</span><span class="ic"><svg width="18" height="11" viewBox="0 0 18 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><span style="font-size:12px">5G</span><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></span></div>
+    <div class="sbar"><span id="ph-sb">9.41</span><span class="ic"><svg width="18" height="11" viewBox="0 0 18 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><span style="font-size:12px">5G</span><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></span></div>
     <div class="lock"><div class="dt" id="ph-date"></div><div class="tm" id="ph-time">9.41</div></div>
     <div id="stack"><div class="ntf new" id="rtn"></div>
     <div class="ntf" id="sms"></div></div>
@@ -342,21 +345,29 @@ function startTicker(m, hd) {
   clearInterval(tick);
   const stack = document.getElementById("stack");
   stack.querySelectorAll(".dyn").forEach(n => n.remove());
-  tMin = 41; document.getElementById("ph-time").textContent = "9.41";
+  tMin = 41; document.getElementById("ph-time").textContent = "9.41"; document.getElementById("ph-sb").textContent = "9.41";
   document.getElementById("rtn").style.display = "";
   const pool = m.slice(1);
+  const isBig = j => j.v ? j.v >= 300000 : /kokonaisurakka|pääurakka|pää- ja rakennusurakka|uudisrakennus|kvr|allianssi/i.test(j.t);
+  const bigPool = (m.filter(isBig).length ? m.filter(isBig) : J.filter(isBig));
+  let bi = 0;
   if (!pool.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let i = 0;
   tick = setInterval(() => {
     if (document.hidden) return;
-    const j = pool[i++ % pool.length];
+    const showBig = bigPool.length && i % 3 === 0;
+    const j = showBig ? bigPool[bi++ % bigPool.length] : pool[i % pool.length];
+    i++;
     tMin = tMin >= 59 ? 0 : tMin + 1;
     const hhmm = `9.${String(tMin).padStart(2, "0")}`;
-    document.getElementById("ph-time").textContent = hhmm;
+    document.getElementById("ph-time").textContent = hhmm; document.getElementById("ph-sb").textContent = hhmm;
     stack.querySelectorAll(".ntf").forEach(n => { n.classList.remove("new", "enter"); const sp = n.querySelector(".hd span"); if (!sp) return; if (sp.textContent === "nyt") sp.textContent = "1 min sitten"; else if (/min sitten$/.test(sp.textContent)) sp.textContent = (parseInt(sp.textContent) + 1) + " min sitten"; });
     const n = document.createElement("div");
-    n.className = "ntf new enter dyn";
-    n.innerHTML = hd("nyt") + `<span class="rt-tag">⚡ REAALIAIKAINEN</span><div class="tt">Uusi keikka: ${esc(j.tr.map(t => TR[t]).join(", "))} · ${esc(j.reg)}</div>` +
+    n.className = "ntf new enter dyn" + (showBig ? " nbig" : "");
+    n.innerHTML = showBig
+      ? hd("nyt") + `<span class="big-tag">💰 ISO KEIKKA${j.v ? " · " + money(j.v) : ""}</span><div class="tt">Iso keikka luvassa! ${esc(j.tr.map(t => TR[t]).join(", "))} · ${esc(j.reg)}</div>` +
+        `<span class="bl">Urakan nimi näkyy tilaajille</span><div class="more">Tarjous ${fmtD(j.dl)} mennessä · 🔒 Tilaajille</div>`
+      : hd("nyt") + `<span class="rt-tag">⚡ REAALIAIKAINEN</span><div class="tt">Uusi keikka: ${esc(j.tr.map(t => TR[t]).join(", "))} · ${esc(j.reg)}</div>` +
       `<span class="bl">Urakan nimi näkyy tilaajille</span><div class="more">Tarjous ${fmtD(j.dl)} mennessä · 🔒 Tilaajille</div>`;
     stack.prepend(n);
     const all = [...stack.querySelectorAll(".ntf:not(.out)")].filter(x => x.style.display !== "none");
