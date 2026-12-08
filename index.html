@@ -80,6 +80,7 @@ select,input{font:500 16px Barlow,sans-serif;min-height:46px;padding:0 12px;bord
 .ntf .rt-tag{display:inline-block;background:#17191c;color:#ffcf1a;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;margin-bottom:4px}
 .ntf.nbig{background:linear-gradient(135deg,#17191c,#2c2610);color:#fff;box-shadow:0 0 0 2px #ffcf1a,0 10px 28px -6px rgba(255,207,26,.7)}
 .ntf.nbig .hd,.ntf.nbig .hd b{color:#ddd}.ntf.nbig .more{color:#ffcf1a;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.ntf.pulse{animation:pulse .7s ease-out}@keyframes pulse{0%{transform:scale(.97);opacity:.6}60%{transform:scale(1.02)}100%{transform:none;opacity:1}}}
 .ntf .big-tag{display:inline-block;background:#ffcf1a;color:#17191c;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:999px;margin-bottom:4px}
 .ntf.new{box-shadow:0 0 0 2px #ffcf1a,0 10px 24px -8px rgba(255,207,26,.55)}
 #stack{display:flex;flex-direction:column}
@@ -165,7 +166,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
     <div class="island"></div>
     <div class="sbar"><span id="ph-sb">9.41</span><span class="ic"><svg width="18" height="11" viewBox="0 0 18 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><span style="font-size:12px">5G</span><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></span></div>
     <div class="lock"><div class="dt" id="ph-date"></div><div class="tm" id="ph-time">9.41</div></div>
-    <div id="stack"><div class="ntf new" id="rtn"></div>
+    <div id="stack"><div class="ntf nbig" id="bign" style="display:none"></div><div class="ntf new" id="rtn"></div>
     <div class="ntf" id="sms"></div></div>
     <div class="bar"></div>
    </div>
@@ -348,30 +349,39 @@ function startTicker(m, hd) {
   tMin = 41; document.getElementById("ph-time").textContent = "9.41"; document.getElementById("ph-sb").textContent = "9.41";
   document.getElementById("rtn").style.display = "";
   const pool = m.slice(1);
-  const isBig = j => j.v ? j.v >= 300000 : /kokonaisurakka|pääurakka|pää- ja rakennusurakka|uudisrakennus|kvr|allianssi/i.test(j.t);
-  const bigPool = (m.filter(isBig).length ? m.filter(isBig) : J.filter(isBig));
+  // Isot keikat: arvo 300 000 € – 5 M€ (ei suuria puitesopimuksia) tai iso urakka otsikon perusteella
+  const isBig = j => j.v ? j.v >= 300000 && j.v <= 5e6 : /kokonaisurakka|pääurakka|pää- ja rakennusurakka|uudisrakennus|kvr/i.test(j.t);
+  const byVal = a => a.sort((x, y) => (y.v ? 1 : 0) - (x.v ? 1 : 0));
+  const bigPool = byVal(m.filter(isBig).length ? m.filter(isBig) : J.filter(isBig));
   let bi = 0;
+  const bign = document.getElementById("bign");
+  const showBigN = () => {
+    if (!bigPool.length) { bign.style.display = "none"; return; }
+    const b = bigPool[bi++ % bigPool.length];
+    bign.style.display = "";
+    bign.innerHTML = hd("nyt") + `<span class="big-tag">💰 ISO KEIKKA${b.v ? " · " + money(b.v) : ""}</span><div class="tt">Iso keikka luvassa! ${esc(b.tr.map(t => TR[t]).join(", "))} · ${esc(b.reg)}</div>` +
+      `<span class="bl">Urakan nimi näkyy tilaajille</span><div class="more">Tarjous ${fmtD(b.dl)} mennessä · 🔒 Tilaajille</div>`;
+    bign.classList.remove("pulse"); bign.offsetHeight; bign.classList.add("pulse");
+  };
+  showBigN();
   if (!pool.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let i = 0;
   tick = setInterval(() => {
     if (document.hidden) return;
-    const showBig = bigPool.length && i % 3 === 0;
-    const j = showBig ? bigPool[bi++ % bigPool.length] : pool[i % pool.length];
+    if (i % 3 === 2) showBigN();
+    const j = pool[i % pool.length];
     i++;
     tMin = tMin >= 59 ? 0 : tMin + 1;
     const hhmm = `9.${String(tMin).padStart(2, "0")}`;
     document.getElementById("ph-time").textContent = hhmm; document.getElementById("ph-sb").textContent = hhmm;
-    stack.querySelectorAll(".ntf").forEach(n => { n.classList.remove("new", "enter"); const sp = n.querySelector(".hd span"); if (!sp) return; if (sp.textContent === "nyt") sp.textContent = "1 min sitten"; else if (/min sitten$/.test(sp.textContent)) sp.textContent = (parseInt(sp.textContent) + 1) + " min sitten"; });
+    stack.querySelectorAll(".ntf:not(#bign)").forEach(n => { n.classList.remove("new", "enter"); const sp = n.querySelector(".hd span"); if (!sp) return; if (sp.textContent === "nyt") sp.textContent = "1 min sitten"; else if (/min sitten$/.test(sp.textContent)) sp.textContent = (parseInt(sp.textContent) + 1) + " min sitten"; });
     const n = document.createElement("div");
-    n.className = "ntf new enter dyn" + (showBig ? " nbig" : "");
-    n.innerHTML = showBig
-      ? hd("nyt") + `<span class="big-tag">💰 ISO KEIKKA${j.v ? " · " + money(j.v) : ""}</span><div class="tt">Iso keikka luvassa! ${esc(j.tr.map(t => TR[t]).join(", "))} · ${esc(j.reg)}</div>` +
-        `<span class="bl">Urakan nimi näkyy tilaajille</span><div class="more">Tarjous ${fmtD(j.dl)} mennessä · 🔒 Tilaajille</div>`
-      : hd("nyt") + `<span class="rt-tag">⚡ REAALIAIKAINEN</span><div class="tt">Uusi keikka: ${esc(j.tr.map(t => TR[t]).join(", "))} · ${esc(j.reg)}</div>` +
+    n.className = "ntf new enter dyn";
+    n.innerHTML = hd("nyt") + `<span class="rt-tag">⚡ REAALIAIKAINEN</span><div class="tt">Uusi keikka: ${esc(j.tr.map(t => TR[t]).join(", "))} · ${esc(j.reg)}</div>` +
       `<span class="bl">Urakan nimi näkyy tilaajille</span><div class="more">Tarjous ${fmtD(j.dl)} mennessä · 🔒 Tilaajille</div>`;
-    stack.prepend(n);
-    const all = [...stack.querySelectorAll(".ntf:not(.out)")].filter(x => x.style.display !== "none");
-    if (all.length > 3) { const last = all[all.length - 1]; last.classList.add("out"); setTimeout(() => last.id ? (last.style.display = "none", last.classList.remove("out")) : last.remove(), 450); }
+    bign.after(n);
+    const all = [...stack.querySelectorAll(".ntf:not(.out):not(#bign)")].filter(x => x.style.display !== "none");
+    if (all.length > (bigPool.length ? 2 : 3)) { const last = all[all.length - 1]; last.classList.add("out"); setTimeout(() => last.id ? (last.style.display = "none", last.classList.remove("out")) : last.remove(), 450); }
   }, 4500);
 }
 function render() {
