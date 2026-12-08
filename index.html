@@ -55,13 +55,36 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 select,input{font:500 16px Barlow,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
 .top select{border-color:var(--hvink);background:#fff;color:#17191c;width:min(100%,320px)}
-.phone{justify-self:center;width:min(100%,320px);background:#17191c;border-radius:38px;padding:14px;box-shadow:0 24px 48px -18px rgba(0,0,0,.45),inset 0 0 0 2px #3a3d42}
-.screen{background:#eceae4;border-radius:28px;min-height:430px;padding:18px 14px;color:#17191c;display:flex;flex-direction:column;gap:10px}
-.sbar{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#444}
-.from{text-align:center;font-size:13px;color:#555}
-.bubble{background:#fff;border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:14px;line-height:1.45}
-.bubble ol{margin:8px 0 0;padding-left:18px}.bubble li{margin:4px 0}
-.bubble .more{color:#555;font-size:13px;margin-top:6px}
+/* Puhelin: nykyaikainen suurikokoinen älypuhelin, lukitusnäyttö ja ilmoitukset */
+.phone{justify-self:center;position:relative;width:min(100%,340px);aspect-ratio:9/19.5;border-radius:58px;padding:11px;
+  background:linear-gradient(145deg,#b9bcc2 0%,#6d7178 22%,#2e3136 50%,#7d8188 78%,#c9ccd1 100%);
+  box-shadow:0 40px 70px -24px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.35)}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:3px;background:linear-gradient(90deg,#55595f,#9a9ea4)}
+.phone::before{left:-4px;top:19%;height:7%;box-shadow:0 70px 0 #6f737a,0 0 0 0 transparent}
+.phone::after{right:-4px;top:25%;height:12%}
+.screen{position:relative;height:100%;border-radius:48px;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 70% at 80% 0%,#ffcf1a55 0%,transparent 55%),radial-gradient(90% 60% at 0% 100%,#c2410c66 0%,transparent 60%),linear-gradient(180deg,#1b1d22 0%,#0e0f12 100%);
+  box-shadow:inset 0 0 0 3px #000;padding:14px 12px 0;display:flex;flex-direction:column;font-family:-apple-system,"SF Pro Text",Barlow,system-ui,sans-serif}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:31%;height:30px;background:#000;border-radius:20px;z-index:2}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:2px 18px 0 24px;font-size:14px;font-weight:600;height:24px}
+.sbar .ic{display:flex;gap:5px;align-items:center}
+.lock{text-align:center;margin:30px 0 16px}
+.lock .dt{font-size:15px;font-weight:600;opacity:.85}.lock .dt::first-letter{text-transform:uppercase}
+.lock .tm{font:700 76px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:-1px;margin-top:2px}
+.ntf{background:rgba(245,245,247,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#111;border-radius:22px;padding:11px 13px;margin-bottom:8px;font-size:13.5px;line-height:1.35;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+.ntf .hd{display:flex;align-items:center;gap:8px;font-size:12px;color:#555;margin-bottom:3px}
+.ntf .hd img{width:20px;height:20px;border-radius:5px}
+.ntf .hd b{color:#222;font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-size:11.5px}
+.ntf .hd span{margin-left:auto}
+.ntf .tt{font-weight:700;font-size:14px}
+.ntf .rt-tag{display:inline-block;background:#17191c;color:#ffcf1a;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.ntf.new{box-shadow:0 0 0 2px #ffcf1a,0 10px 24px -8px rgba(255,207,26,.55)}
+.ntf ol{margin:4px 0 0;padding-left:17px}.ntf li{margin:2px 0}
+.ntf .more{color:#666;font-size:12.5px;margin-top:3px}
+.home{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 22px 10px}
+.home i{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;font-style:normal;font-size:18px}
+.bar{width:36%;height:5px;border-radius:3px;background:#fff;margin:0 auto 8px;opacity:.9}
+@media(max-width:400px){.lock .tm{font-size:64px}.lock{margin:24px 0 12px}}
 .stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:14px}
 .stats b{font-family:"Barlow Condensed";font-size:30px;display:block;line-height:1}
 .sub{color:var(--mut);max-width:70ch;margin:0 0 22px}
@@ -100,7 +123,7 @@ footer a{color:inherit}
 .contact{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--hv);border-radius:14px;padding:22px 24px}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}nav .links a:not(.cta){display:none}}
-@media(prefers-reduced-motion:no-preference){.bubble{animation:pop .35s ease-out}@keyframes pop{from{transform:translateY(8px);opacity:0}}}
+@media(prefers-reduced-motion:no-preference){.ntf.new{animation:drop .6s cubic-bezier(.2,1.3,.4,1) both;animation-delay:.5s}@keyframes drop{from{transform:translateY(-40px) scale(.96);opacity:0}}}
 </style>
 </head>
 <body>
@@ -119,11 +142,15 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
    <div class="stats" id="stats"></div>
    <p style="margin-top:24px"><a class="btn" href="#tilaa">Tilaa Keikkavahti</a></p>
   </div>
-  <div class="phone" aria-label="Esimerkki aamuviestistä">
+  <div class="phone" role="img" aria-label="Esimerkki: Keikkavahdin reaaliaikainen ilmoitus ja aamuviesti puhelimen lukitusnäytöllä">
    <div class="screen">
-    <div class="sbar"><span>4.00</span><span>Keikkavahti</span></div>
-    <div class="from">Sähköposti · tänään</div>
-    <div class="bubble" id="sms" aria-live="polite"></div>
+    <div class="island"></div>
+    <div class="sbar"><span>9.41</span><span class="ic"><svg width="18" height="11" viewBox="0 0 18 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><span style="font-size:12px">5G</span><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></span></div>
+    <div class="lock"><div class="dt" id="ph-date"></div><div class="tm">9.41</div></div>
+    <div class="ntf new" id="rtn" aria-live="polite"></div>
+    <div class="ntf" id="sms"></div>
+    <div class="home"><i>🔦</i><i>📷</i></div>
+    <div class="bar"></div>
    </div>
   </div>
  </div>
@@ -272,6 +299,7 @@ fReg.addEventListener("change", e => limit(fReg, plan().reg, e));
 document.querySelectorAll("[data-plan]").forEach(a => a.addEventListener("click", () => { document.querySelector(`input[name=plan][value=${a.dataset.plan}]`).checked = true; planUI(); }));
 planUI();
 const now = new Date();
+document.getElementById("ph-date").textContent = now.toLocaleDateString("fi-FI", {weekday:"long", day:"numeric", month:"long", timeZone:"Europe/Helsinki"});
 const days = d => Math.ceil((d - now) / 864e5);
 const fmtD = d => d.toLocaleDateString("fi-FI", {day:"numeric", month:"numeric", timeZone:"Europe/Helsinki"});
 const money = v => v == null ? "arvoa ei ilmoitettu" : v >= 1e6 ? "n. " + (v/1e6).toLocaleString("fi-FI",{maximumFractionDigits:1}) + " M€" : "n. " + Math.round(v/1000) + " 000 €";
@@ -280,15 +308,22 @@ function render() {
   for (const b of tEl.children) b.setAttribute("aria-pressed", st.tr.has(b.dataset.k));
   rEl.value = st.reg;
   const m = match(), area = st.reg || "koko Suomessa", trs = [...st.tr].map(k => TR[k]).join(", ") || "ei alaa";
-  const sms = document.getElementById("sms");
-  if (!st.tr.size) sms.innerHTML = "<b>Valitse vähintään yksi ala.</b>";
-  else if (!m.length) sms.innerHTML = `<b>Ei uusia keikkoja tällä viikolla (${esc(trs)}, ${esc(area)}).</b><div class="more">Saat silti aamuviestin, jossa on vielä auki olevat keikat.</div>`;
-  else {
-    const top = [...m].sort((a,b) => b.pub.localeCompare(a.pub)).slice(0,3);
-    sms.innerHTML = `<b>Huomenta! ${m.length} ${m.length === 1 ? "uusi keikka" : "uutta keikkaa"} alueellasi</b><ol>` +
-      top.map((j, i) => i < 1 ? `<li>${esc(j.t.length > 70 ? j.t.slice(0,68) + "…" : j.t)}, tarjous ${fmtD(j.dl)} mennessä</li>` : `<li><span style="filter:blur(5px)">Urakan nimi näkyy tilaajille</span>, tarjous ${fmtD(j.dl)} mennessä</li>`).join("") + "</ol>" +
+  const sms = document.getElementById("sms"), rtn = document.getElementById("rtn");
+  const hd = (t) => `<div class="hd"><img src="icon.png" alt=""><b>Keikkavahti</b><span>${t}</span></div>`;
+  if (!st.tr.size) { rtn.innerHTML = hd("nyt") + `<div class="tt">Valitse vähintään yksi ala</div>`; sms.style.display = "none"; }
+  else if (!m.length) {
+    rtn.innerHTML = hd("4.00") + `<div class="tt">Ei uusia keikkoja tänään</div>${esc(trs)}, ${esc(area)}. Saat silti listan vielä auki olevista keikoista.`;
+    sms.style.display = "none";
+  } else {
+    const j = m[0];
+    rtn.innerHTML = hd("nyt") + `<span class="rt-tag">⚡ REAALIAIKAINEN</span><div class="tt">Uusi keikka: ${esc(j.tr.map(t => TR[t]).join(", "))} · ${esc(j.reg)}</div>` +
+      `${esc(j.t.length > 80 ? j.t.slice(0,78) + "…" : j.t)}<div class="more">${esc(j.o)} · tarjous ${fmtD(j.dl)} mennessä</div>`;
+    sms.style.display = m.length > 1 ? "" : "none";
+    const rest = m.slice(1, 3);
+    sms.innerHTML = hd("4.00") + `<div class="tt">Huomenta! ${m.length - 1} ${m.length - 1 === 1 ? "uusi keikka" : "uutta keikkaa"} yön aikana</div><ol>` +
+      rest.map(k => `<li><span style="filter:blur(4.5px)">Urakan nimi näkyy tilaajille</span>, tarjous ${fmtD(k.dl)} mennessä</li>`).join("") + "</ol>" +
       (m.length > 3 ? `<div class="more">+ ${m.length - 3} muuta</div>` : "");
-    sms.style.animation = "none"; sms.offsetHeight; sms.style.animation = "";
+    rtn.style.animation = "none"; rtn.offsetHeight; rtn.style.animation = "";
   }
   const soon = m.filter(j => days(j.dl) <= 14).length;
   document.getElementById("stats").innerHTML = `<div><b>${m.length}</b>keikkaa viikossa valinnoillasi</div><div><b>${soon}</b>määräaika 2 vk sisällä</div>`;
