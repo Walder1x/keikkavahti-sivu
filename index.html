@@ -359,7 +359,7 @@ function startTicker(m, hd) {
     if (!bigPool.length) { bign.style.display = "none"; return; }
     const b = bigPool[bi++ % bigPool.length];
     bign.style.display = "";
-    bign.innerHTML = hd("nyt") + `<span class="big-tag">💰 ISO KEIKKA${b.v ? " · " + money(b.v) : ""}</span><div class="tt">Iso keikka luvassa! ${esc(b.tr.map(t => TR[t]).join(", "))} · ${esc(b.reg)}</div>` +
+    bign.innerHTML = hd("nyt") + `<span class="big-tag">💰 ISO KEIKKA</span><div class="tt">Iso keikka luvassa! ${esc(b.tr.map(t => TR[t]).join(", "))} · ${esc(b.reg)}</div>` +
       `<span class="bl">Urakan nimi näkyy tilaajille</span><div class="more">Tarjous ${fmtD(b.dl)} mennessä · 🔒 Tilaajille</div>`;
     bign.classList.remove("pulse"); bign.offsetHeight; bign.classList.add("pulse");
   };
