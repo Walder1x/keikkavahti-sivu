@@ -112,6 +112,8 @@ select,input{font:500 16px Barlow,sans-serif;min-height:46px;padding:0 12px;bord
 .plan .big{font-size:48px;color:var(--hv)}
 .plan ul{margin:0;padding-left:20px}.plan li{margin:4px 0}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}
+.offer{background:#ffd84d;color:#1a1a1a;border-radius:14px;padding:14px 18px;font-size:17px;margin:6px 0 18px;max-width:760px}
+.offer-pill{display:inline-block;background:#fff;color:#1a1a1a;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;text-decoration:none;margin:0 0 14px 8px}
 .promo{display:inline-block;align-self:flex-start;background:#ffd84d;color:#1a1a1a;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin:4px 0 6px}
 .form label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
 .form .full{grid-column:1/-1}
@@ -142,6 +144,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
  <div class="wrap grid">
   <div>
    <div class="rt">⚡ Uudet keikat reaaliajassa klo 5–18</div>
+   <a class="offer-pill" href="#hinnat">🎉 Uusille asiakkaille 1. kuukausi -50 %</a>
    <h1>Julkiset urakat ja keikat heti puhelimeesi</h1>
    <p class="lead">Keikkavahti seuraa kuntien ja valtion tarjouspyyntöjä ja lähettää uudet keikat suoraan sinulle reaaliajassa arkisin klo 5–18, vain sinun alasi ja alueesi. Aamuviesti klo 4 kokoaa yön aikana tulleet. Ei turhaa selaamista, ei välityspalkkioita.</p>
    <div class="lbl">Kokeile: mikä on alasi?</div>
@@ -201,11 +204,12 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band dark" id="hinnat">
  <div class="wrap">
   <h2>Hinnat</h2>
-  <p class="sub"><b>Uusille tilaajille ensimmäinen kuukausi -50 %.</b> Ei sitoutumista, lopetat milloin vain. Hinta on lopullinen, arvonlisäveroa ei lisätä.</p>
+  <div class="offer">🎉 <b>Tarjous uusille asiakkaille:</b> ensimmäinen kuukausi puoleen hintaan (-50 %). Alennus tulee automaattisesti ensimmäiseen laskuun tai maksuun.</div>
+  <p class="sub">Ei sitoutumista, lopetat milloin vain. Hinta on lopullinen, arvonlisäveroa ei lisätä.</p>
   <div class="plans">
-   <div class="plan"><h3 style="margin:0">Perus</h3><div class="promo">1. kuukausi <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / kk</div><ul><li>1 ala</li><li>1 maakunta</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Valitse Perus</a></div>
-   <div class="plan pop"><h3 style="margin:0">Laaja</h3><div class="promo">1. kuukausi <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>3 maakuntaa</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Valitse Laaja</a></div>
-   <div class="plan"><h3 style="margin:0">Koko Suomi</h3><div class="promo">1. kuukausi <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>Koko Suomi</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Valitse Koko Suomi</a></div>
+   <div class="plan"><h3 style="margin:0">Perus</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / kk</div><ul><li>1 ala</li><li>1 maakunta</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Valitse Perus</a></div>
+   <div class="plan pop"><h3 style="margin:0">Laaja</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>3 maakuntaa</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Valitse Laaja</a></div>
+   <div class="plan"><h3 style="margin:0">Koko Suomi</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>Koko Suomi</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Valitse Koko Suomi</a></div>
   </div>
  </div>
 </section>
