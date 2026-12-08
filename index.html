@@ -117,6 +117,13 @@ select,input{font:500 16px Barlow,sans-serif;min-height:46px;padding:0 12px;bord
 .ok{display:none;background:var(--card);border:2px solid var(--hv);border-radius:14px;padding:20px;max-width:760px}
 .faq details{border-bottom:1px solid var(--line);padding:14px 0;max-width:820px}
 .faq summary{font-weight:600;font-size:17px;cursor:pointer}
+.trades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.trade{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/5;color:#fff;text-decoration:none;background:#17191c}
+.trade img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.trade:hover img{transform:scale(1.05)}
+.trade span{position:absolute;inset:auto 0 0 0;padding:44px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-size:14px;line-height:1.35}
+.trade b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;color:var(--hv);margin-bottom:2px}
+@media(max-width:900px){.trades{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer a{color:inherit}
 .contact{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--hv);border-radius:14px;padding:22px 24px}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
@@ -149,6 +156,19 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
     <div class="ntf" id="sms"></div>
     <div class="bar"></div>
    </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="alat" style="padding-bottom:0">
+ <div class="wrap">
+  <h2>Neljä alaa, yksi vahti</h2>
+  <p class="sub">Valitse oma alasi, niin näet sen keikat. Vahti seuraa niitä puolestasi koko päivän.</p>
+  <div class="trades">
+   <a class="trade" href="#keikat" data-tr="sahko"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&h=560&fit=crop&auto=format&q=70" alt="Sähköasentaja kypärä päässä työssä" loading="lazy" width="800" height="560"><span><b>Sähkö</b>Sähköurakat, valaistus, keskukset, automaatio</span></a>
+   <a class="trade" href="#keikat" data-tr="lvi"><img src="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?w=800&h=560&fit=crop&auto=format&q=70" alt="Putkiasentaja korjaa putkea" loading="lazy" width="800" height="560"><span><b>LVI</b>Putki-, lämmitys-, ilmanvaihto- ja vesityöt</span></a>
+   <a class="trade" href="#keikat" data-tr="rakennus"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&h=560&fit=crop&auto=format&q=70" alt="Rakennusmies sahaa puutavaraa työmaalla" loading="lazy" width="800" height="560"><span><b>Rakennus</b>Talonrakennus, korjaukset ja saneeraukset</span></a>
+   <a class="trade" href="#keikat" data-tr="maa"><img src="https://images.unsplash.com/photo-1783753445323-5cb1ad4fe2fc?w=800&h=560&fit=crop&auto=format&q=70" alt="Keltainen kaivinkone työmaalla" loading="lazy" width="800" height="560"><span><b>Maanrakennus</b>Kaivuut, kadut, kunnallistekniikka ja infra</span></a>
   </div>
  </div>
 </section>
@@ -340,6 +360,7 @@ function render() {
       <a class="go" href="${esc(j.url)}" target="_blank" rel="noopener">Avaa tarjouspyyntö →</a></article>`;
   }).join("") : `<p class="sub">Ei keikkoja näillä valinnoilla tällä viikolla.</p>`;
 }
+document.querySelectorAll(".trade").forEach(t => t.addEventListener("click", () => { st.tr = new Set([t.dataset.tr]); st.all = false; render(); }));
 tEl.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const k = b.dataset.k; st.tr.has(k) ? st.tr.delete(k) : st.tr.add(k); st.all = false; render(); });
 rEl.addEventListener("change", () => { st.reg = rEl.value; st.all = false; render(); });
 document.getElementById("form").addEventListener("submit", e => {
