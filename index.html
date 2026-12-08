@@ -286,7 +286,7 @@ const PAY = location.search.includes("testimaksu") ? PAY_TEST : PAY_LIVE;
 if (Object.values(PAY).some(Boolean)) document.getElementById("f-paywrap").hidden = false;
 const TR = {sahko:"Sähkö", lvi:"LVI", rakennus:"Rakennus", maa:"Maanrakennus"};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const J = D.map(r => ({t:r[1].trim(), o:r[2] || "Tilaaja", tr:r[4], reg:r[5], dl:new Date(r[6] + "Z"), v:r[7], pub:r[8], url:"https://www.hankintailmoitukset.fi/fi/public/procedure/" + r[9]}));
+const J = D.map(r => ({t:r[1].trim(), o:r[2] || "Tilaaja", tr:r[4], reg:r[5], dl:new Date(r[6] + "Z"), v:r[7], pub:r[8], url:"https://www.hankintailmoitukset.fi/fi/public/procedure/" + r[9]})).filter(j => j.dl > Date.now());
 const ALL = ["Uusimaa","Varsinais-Suomi","Satakunta","Kanta-Häme","Pirkanmaa","Päijät-Häme","Kymenlaakso","Etelä-Karjala","Etelä-Savo","Pohjois-Savo","Pohjois-Karjala","Keski-Suomi","Etelä-Pohjanmaa","Pohjanmaa","Keski-Pohjanmaa","Pohjois-Pohjanmaa","Kainuu","Lappi","Ahvenanmaa"];
 let st = {tr:new Set(["sahko"]), reg:"Uusimaa", all:false};
 const tEl = document.getElementById("trades"), rEl = document.getElementById("reg");
