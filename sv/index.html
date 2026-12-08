@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keikkavahti – offentliga entreprenader och anbudsförfrågningar i Finland för el-, VVS- och byggföretag</title>
+<meta name="description" content="Keikkavahti hittar offentliga entreprenader och anbudsförfrågningar i Hilma och skickar dem till el-, VVS-, bygg- och markföretag i realtid vardagar kl. 5–18 och som morgonmeddelande kl. 4. Välj bransch och landskap, inga förmedlingsavgifter.">
+<link rel="canonical" href="https://keikkavahti.fi/sv/">
+<link rel="alternate" hreflang="fi" href="https://keikkavahti.fi/">
+<link rel="alternate" hreflang="en" href="https://keikkavahti.fi/en/">
+<link rel="alternate" hreflang="sv" href="https://keikkavahti.fi/sv/">
+<link rel="alternate" hreflang="et" href="https://keikkavahti.fi/et/">
+<link rel="alternate" hreflang="x-default" href="https://keikkavahti.fi/">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="theme-color" content="#ffcf1a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_FI">
+<meta property="og:site_name" content="Keikkavahti">
+<meta property="og:title" content="Keikkavahti – nya offentliga entreprenader och anbudsförfrågningar direkt till din e-post">
+<meta property="og:description" content="Keikkavahti hittar offentliga entreprenader och anbudsförfrågningar i Hilma och skickar dem till el-, VVS-, bygg- och markföretag i realtid vardagar kl. 5–18 och som morgonmeddelande kl. 4. Välj bransch och landskap, inga förmedlingsavgifter.">
+<meta property="og:url" content="https://keikkavahti.fi/sv/">
+<meta property="og:image" content="https://keikkavahti.fi/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Keikkavahti", "url": "https://keikkavahti.fi/", "logo": "https://keikkavahti.fi/icon.png", "email": "keikkavahti.fi@gmail.com", "legalName": "Saldo Palkanlaskenta", "taxID": "3675389-9"}, {"@context": "https://schema.org", "@type": "Service", "name": "Keikkavahti", "serviceType": "Bevakning av offentliga upphandlingar i Finland", "areaServed": "FI", "provider": {"@type": "Organization", "name": "Keikkavahti"}, "offers": [{"@type": "Offer", "name": "Perus", "price": "29.90", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Laaja", "price": "49.90", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Koko Suomi", "price": "79.90", "priceCurrency": "EUR"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: suora, työmaan kieli, lyhyet lauseet urakoitsijalle
+   IDEA: työmaan ilmoitustaulu + aamun viesti urakoitsijan puhelimessa
+   PICTURE: puhelin, jonka viesti päivittyy kun ala tai alue vaihtuu
+   COLOUR and TYPE: huomiokeltainen, asfalttimusta, valkoinen; Barlow Condensed kylttinä
+   LAYOUT: nav, keltainen hero + puhelin, keikkalista, näin toimii, hinnat, tilauslomake, kysymykset */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#131416);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#17191c,#eeede8);--mut:light-dark(#5b5f66,#a3a7ad);--line:light-dark(#dedcd4,#2e3135);--hv:#ffcf1a;--hvink:#17191c;--acc:light-dark(#c2410c,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.logo{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{background:var(--hvink);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-size:26px;color:var(--hv);text-decoration:none;display:inline-flex;align-items:center;gap:10px}.logo img{height:30px;width:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:#fff;text-decoration:none;font-weight:500}
+nav select.lang{width:auto;min-height:34px;padding:0 6px;font-size:14px;background:transparent;color:#fff;border:1px solid #555;border-radius:999px;cursor:pointer}nav select.lang option{color:#17191c;background:#fff}
+nav a.cta{background:var(--hv);color:var(--hvink);padding:8px 16px;border-radius:999px;font-weight:600}
+.top{background:var(--hv);color:var(--hvink);background-image:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(0,0,0,.035) 22px 44px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+.lead{font-size:18px;max-width:56ch;margin:14px 0 22px}
+.rt{display:inline-block;background:var(--hvink);color:var(--hv);font-weight:600;font-size:15px;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.lbl{font-weight:600;font-size:14px;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--hvink);background:transparent;color:var(--hvink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hvink);color:var(--hv)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 17px Barlow,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--hvink);color:var(--hv)}
+.btn.alt{background:var(--hv);color:var(--hvink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input{font:500 16px Barlow,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.top select{border-color:var(--hvink);background:#fff;color:#17191c;width:min(100%,320px)}
+/* Puhelin: nykyaikainen suurikokoinen älypuhelin, lukitusnäyttö ja ilmoitukset */
+.phone{justify-self:center;position:relative;width:min(100%,340px);aspect-ratio:9/19.5;border-radius:58px;padding:11px;
+  background:linear-gradient(145deg,#b9bcc2 0%,#6d7178 22%,#2e3136 50%,#7d8188 78%,#c9ccd1 100%);
+  box-shadow:0 40px 70px -24px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.35)}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:3px;background:linear-gradient(90deg,#55595f,#9a9ea4)}
+.phone::before{left:-4px;top:19%;height:7%;box-shadow:0 70px 0 #6f737a,0 0 0 0 transparent}
+.phone::after{right:-4px;top:25%;height:12%}
+.screen{position:relative;height:100%;border-radius:48px;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 70% at 80% 0%,#ffcf1a55 0%,transparent 55%),radial-gradient(90% 60% at 0% 100%,#c2410c66 0%,transparent 60%),linear-gradient(180deg,#1b1d22 0%,#0e0f12 100%);
+  box-shadow:inset 0 0 0 3px #000;padding:14px 12px 0;display:flex;flex-direction:column;font-family:-apple-system,"SF Pro Text",Barlow,system-ui,sans-serif}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:31%;height:30px;background:#000;border-radius:20px;z-index:2}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:2px 18px 0 24px;font-size:14px;font-weight:600;height:24px}
+.sbar .ic{display:flex;gap:5px;align-items:center}
+.lock{text-align:center;margin:30px 0 16px}
+.lock .dt{font-size:15px;font-weight:600;opacity:.85}.lock .dt::first-letter{text-transform:uppercase}
+.lock .tm{font:700 76px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:-1px;margin-top:2px}
+.ntf{background:rgba(245,245,247,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#111;border-radius:22px;padding:11px 13px;margin-bottom:8px;font-size:13.5px;line-height:1.35;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+.ntf .hd{display:flex;align-items:center;gap:8px;font-size:12px;color:#555;margin-bottom:3px}
+.ntf .hd img{width:20px;height:20px;border-radius:5px}
+.ntf .hd b{color:#222;font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-size:11.5px}
+.ntf .hd span{margin-left:auto}
+.ntf .tt{font-weight:700;font-size:14px}
+.ntf .rt-tag{display:inline-block;background:#17191c;color:#ffcf1a;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.ntf.nbig{background:linear-gradient(135deg,#17191c,#2c2610);color:#fff;box-shadow:0 0 0 2px #ffcf1a,0 10px 28px -6px rgba(255,207,26,.7)}
+.ntf.nbig .hd,.ntf.nbig .hd b{color:#ddd}.ntf.nbig .more{color:#ffcf1a;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.ntf.pulse{animation:pulse .7s ease-out}@keyframes pulse{0%{transform:scale(.97);opacity:.6}60%{transform:scale(1.02)}100%{transform:none;opacity:1}}}
+.ntf .big-tag{display:inline-block;background:#ffcf1a;color:#17191c;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:999px;margin-bottom:4px}
+.ntf.new{box-shadow:0 0 0 2px #ffcf1a,0 10px 24px -8px rgba(255,207,26,.55)}
+#stack{display:flex;flex-direction:column}
+.ntf.out{animation:out .45s ease-in forwards}@keyframes out{to{opacity:0;transform:translateY(12px) scale(.96)}}
+.ntf .bl{filter:blur(4.5px);user-select:none}
+.ntf ol{margin:4px 0 0;padding-left:17px}.ntf li{margin:2px 0}
+.ntf .more{color:#666;font-size:12.5px;margin-top:3px}
+.bar{width:36%;height:5px;border-radius:3px;background:#fff;margin:auto auto 8px;opacity:.9}
+@media(max-width:400px){.lock .tm{font-size:64px}.lock{margin:24px 0 12px}}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:14px}
+.stats b{font-family:"Barlow Condensed";font-size:30px;display:block;line-height:1}
+.sub{color:var(--mut);max-width:70ch;margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.dl{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mut)}
+.dl .big{font-size:28px;color:var(--ink)}.dl.soon .big{color:var(--acc)}
+.card h3{font-size:17px;line-height:1.3;margin:0}
+.card.lock h3,.card.lock .meta{filter:blur(6px);user-select:none}
+.card.lock a.go{color:var(--ink)}
+.meta{font-size:14px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--hv);color:var(--hvink)}
+.card a.go{margin-top:auto;font-weight:600;color:var(--acc);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.center{text-align:center;margin-top:20px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.how div{border-top:4px solid var(--hv);padding-top:12px}
+.how h3{margin:0 0 4px;font-size:18px}
+.dark{background:var(--hvink);color:#eeede8}
+.dark .sub{color:#b9bcc1}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.plan{border:2px solid #3a3d42;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.plan.pop{border-color:var(--hv);border-width:3px;position:relative;background:linear-gradient(180deg,#3a3212,#1f1d16);transform:scale(1.04);box-shadow:0 0 40px rgba(255,204,0,.35);z-index:1}
+.plan.pop .btn{background:var(--hv);color:#1a1a1a;padding:12px 22px;border-radius:999px;text-align:center}
+@media (max-width:760px){.plan.pop{transform:none}}
+.plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--hv);color:#1a1a1a;font-weight:700;font-size:13px;padding:4px 14px;border-radius:999px;white-space:nowrap}
+.plan .big{font-size:48px;color:var(--hv)}
+.plan ul{margin:0;padding-left:20px}.plan li{margin:4px 0}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}
+.offer{background:#ffd84d;color:#1a1a1a;border-radius:14px;padding:14px 18px;font-size:17px;margin:6px 0 18px;max-width:760px}
+.offer-pill{display:inline-block;background:#fff;color:#1a1a1a;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;text-decoration:none;margin:0 0 14px 8px}
+.promo{display:inline-block;align-self:flex-start;background:#ffd84d;color:#1a1a1a;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin:4px 0 6px}
+.form label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+.form .full{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:500;border:2px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;margin:0}
+.checks input{width:18px;min-height:18px;accent-color:#17191c}
+.ok{display:none;background:var(--card);border:2px solid var(--hv);border-radius:14px;padding:20px;max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0;max-width:820px}
+.faq summary{font-weight:600;font-size:17px;cursor:pointer}
+.trades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.trade{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/5;color:#fff;text-decoration:none;background:#17191c}
+.trade img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.trade:hover img{transform:scale(1.05)}
+.trade span{position:absolute;inset:auto 0 0 0;padding:44px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-size:14px;line-height:1.35}
+.trade b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;color:var(--hv);margin-bottom:2px}
+@media(max-width:900px){.trades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer a{color:inherit}
+.contact{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--hv);border-radius:14px;padding:22px 24px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}nav .links a:not(.cta){display:none}}
+@media(prefers-reduced-motion:no-preference){.ntf.new{animation:drop .6s cubic-bezier(.2,1.3,.4,1) both;animation-delay:.5s}.ntf.enter{animation:drop .6s cubic-bezier(.2,1.3,.4,1) both}@keyframes drop{from{transform:translateY(-40px) scale(.96);opacity:0}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#alku"><img src="/logo.png" alt="" width="48" height="32">Keikkavahti</a><div class="links"><a href="#keikat">Uppdrag</a><a href="#hinnat">Priser</a><a href="#kysymykset">Frågor</a><a href="#taloyhtiot" id="nav-tp" hidden>För bostadsbolag</a><a href="#yhteys">Kontakt</a><a class="cta" href="#tilaa">Beställ</a><select class="lang" aria-label="Språk" onchange="location.href=this.value"><option value="/">FI · Suomi</option><option value="/en/">EN · English</option><option value="/sv/" selected>SV · Svenska</option><option value="/et/">ET · Eesti</option></select></div></div></nav>
+
+<section class="band top" id="alku">
+ <div class="wrap grid">
+  <div>
+   <div class="rt">⚡ Nya uppdrag i realtid kl. 5–18</div>
+   <a class="offer-pill" href="#hinnat">🎉 Nya kunder: första månaden -50 %</a>
+   <h1>Offentliga entreprenader och uppdrag direkt till din telefon</h1>
+   <p class="lead">Keikkavahti bevakar anbudsförfrågningar från finländska kommuner och staten och skickar nya uppdrag direkt till dig i realtid vardagar kl. 5–18 (finsk tid), bara för din bransch och region. Ett morgonmeddelande kl. 4 samlar det som kommit under natten. Inget onödigt letande, inga förmedlingsavgifter. Upphandlingsannonserna är på finska.</p>
+   <div class="lbl">Testa: vilken är din bransch?</div>
+   <div class="chips" id="trades"></div>
+   <div class="lbl"><label for="reg">Och din region?</label></div>
+   <select id="reg"></select>
+   <div class="stats" id="stats"></div>
+   <p style="margin-top:24px"><a class="btn" href="#tilaa">Beställ Keikkavahti</a></p>
+  </div>
+  <div class="phone" role="img" aria-label="Exempel: Keikkavahtis realtidsavisering och morgonmeddelande på telefonens låsskärm">
+   <div class="screen">
+    <div class="island"></div>
+    <div class="sbar"><span id="ph-sb">9.41</span><span class="ic"><svg width="18" height="11" viewBox="0 0 18 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><span style="font-size:12px">5G</span><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></span></div>
+    <div class="lock"><div class="dt" id="ph-date"></div><div class="tm" id="ph-time">9.41</div></div>
+    <div id="stack"><div class="ntf nbig" id="bign" style="display:none"></div><div class="ntf new" id="rtn"></div>
+    <div class="ntf" id="sms"></div></div>
+    <div class="bar"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="alat" style="padding-bottom:0">
+ <div class="wrap">
+  <h2>Fyra branscher, en bevakare</h2>
+  <p class="sub">Välj din bransch så ser du dess uppdrag. Bevakaren följer dem åt dig hela dagen.</p>
+  <div class="trades">
+   <a class="trade" href="#keikat" data-tr="sahko"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&h=560&fit=crop&auto=format&q=70" alt="Elektriker med hjälm i arbete" loading="lazy" width="800" height="560"><span><b>El</b>Elentreprenader, belysning, elcentraler, automation</span></a>
+   <a class="trade" href="#keikat" data-tr="lvi"><img src="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?w=800&h=560&fit=crop&auto=format&q=70" alt="Rörmokare reparerar ett rör" loading="lazy" width="800" height="560"><span><b>VVS</b>Rör-, värme-, ventilations- och vattenarbeten</span></a>
+   <a class="trade" href="#keikat" data-tr="rakennus"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&h=560&fit=crop&auto=format&q=70" alt="Byggarbetare sågar virke på bygget" loading="lazy" width="800" height="560"><span><b>Bygg</b>Husbyggnad, reparationer och renoveringar</span></a>
+   <a class="trade" href="#keikat" data-tr="maa"><img src="https://images.unsplash.com/photo-1783753445323-5cb1ad4fe2fc?w=800&h=560&fit=crop&auto=format&q=70" alt="Gul grävmaskin på bygget" loading="lazy" width="800" height="560"><span><b>Mark</b>Grävning, gator, kommunalteknik och infrastruktur</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="keikat">
+ <div class="wrap">
+  <h2 id="listTitle">Uppdrag</h2>
+  <p class="sub">Riktiga, öppna offentliga anbudsförfrågningar och entreprenader från Hilma, Finlands kanal för offentlig upphandling: el-, VVS-, bygg- och renoveringsentreprenader samt markarbeten från kommuner, städer, välfärdsområden och hyresbostadsbolag. Publicerade under den senaste veckan. En av dem ser du här i sin helhet. Som prenumerant ser du alla, och länken leder direkt till annonsen med anbudsförfrågan och beställarens kontaktuppgifter. Annonserna är på finska.</p>
+  <div class="cards" id="cards"></div>
+  <div class="center"><a class="btn alt" id="moreBtn" href="#tilaa">Beställ och se alla uppdrag</a></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Så fungerar det</h2>
+  <div class="how">
+   <div><h3>1. Välj bransch och region</h3>El, VVS, bygg eller mark. 1–3 landskap eller hela Finland, beroende på paket.</div>
+   <div><h3>2. Bevakaren läser annonserna</h3>Nya upphandlingsannonser gås igenom varje vardag. Planering, konsultering och varuköp sorteras bort.</div>
+   <div><h3>3. Uppdraget direkt till dig</h3>Vardagar kl. 5–18 kommer ett nytt uppdrag till din e-post i realtid, oftast inom en halvtimme från publiceringen. Morgonmeddelandet kl. 4 samlar nattens uppdrag.</div>
+   <div><h3>4. Du bestämmer</h3>Du öppnar länken, läser anbudsförfrågan och kontaktar beställaren om uppdraget intresserar dig.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="hinnat">
+ <div class="wrap">
+  <h2>Priser</h2>
+  <div class="offer">🎉 <b>Erbjudande för nya kunder:</b> första månaden till halva priset (-50 %). Rabatten dras av från den första fakturan eller betalningen.</div>
+  <p class="sub">Ingen bindningstid, du kan säga upp när som helst. Priset är slutligt, ingen moms tillkommer.</p>
+  <div class="plans">
+   <div class="plan"><h3 style="margin:0">Bas</h3><div class="promo">Nya kunder: 1:a månaden <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / mån</div><ul><li>1 bransch</li><li>1 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Välj Bas</a></div>
+   <div class="plan"><h3 style="margin:0">Utökad</h3><div class="promo">Nya kunder: 1:a månaden <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / mån</div><ul><li>Alla branscher</li><li>3 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Välj Utökad</a></div>
+   <div class="plan pop"><div class="tag">★ Vi rekommenderar</div><h3 style="margin:0">Hela Finland</h3><div class="promo">Nya kunder: 1:a månaden <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / mån</div><ul><li>Alla branscher</li><li>Hela Finland</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Välj Hela Finland</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tilaa">
+ <div class="wrap">
+  <h2>Beställ Keikkavahti</h2>
+  <p class="sub">Nya uppdrag börjar komma redan nästa vardag. Betala med kort eller faktura.</p>
+  <form class="form" id="form" novalidate>
+   <div><label for="f-co">Företagets namn</label><input id="f-co" name="company" required autocomplete="organization"></div>
+   <div><label for="f-em">E-post</label><input id="f-em" name="email" type="email" required autocomplete="email"></div>
+   <div><label for="f-ph">Telefon (valfritt)</label><input id="f-ph" name="phone" type="tel" autocomplete="tel"></div>
+   <div class="full"><label>Paket</label><div class="checks" id="f-plan"></div></div>
+   <div class="full"><label id="f-tr-l">Bransch</label><div class="checks" id="f-tr"></div></div>
+   <div class="full" id="f-reg-w"><label id="f-reg-l">Region</label><div class="checks" id="f-reg"></div></div>
+   <div class="full" id="f-paywrap" hidden><label>Betalningssätt</label><div class="checks"><label><input type="radio" name="pay" value="kortti" checked>Kort (tas i bruk direkt)</label><label><input type="radio" name="pay" value="lasku">Faktura per e-post (14 dagar)</label></div></div>
+   <div class="full"><button class="btn" type="submit">Beställ</button><p class="sub" style="font-size:13px;margin:8px 0 0">Genom att beställa godkänner du <a href="/ehdot.html">beställningsvillkoren</a> (på finska). Uppgifterna används endast för att skicka meddelandena och för fakturering (<a href="/tietosuoja.html">dataskyddsbeskrivning</a>, på finska). Du kan säga upp när som helst. Frågor: <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a></p> <span id="f-err" style="color:var(--acc);margin-left:10px"></span></div>
+  </form>
+  <div class="ok" id="ok"><h3 style="margin-top:0">Tack!</h3><p>Nya uppdrag börjar komma nästa vardag till <b id="ok-em"></b>. Fakturan skickas till samma adress.</p></div>
+ </div>
+</section>
+
+<section class="band" id="taloyhtiot" hidden>
+ <div class="wrap">
+  <h2>För bostadsbolag och disponenter</h2>
+  <p class="sub">Behöver ni el-, VVS-, bygg- eller markarbeten? Lämna en anbudsförfrågan gratis. När vi har granskat den skickas den till entreprenörer i er region, oftast samma vardag, och de kontaktar er direkt.</p>
+  <form class="form" id="rform" novalidate>
+   <div><label for="r-org">Bostadsbolag eller företag</label><input id="r-org" required autocomplete="organization"></div>
+   <div><label for="r-name">Kontaktperson</label><input id="r-name" required autocomplete="name"></div>
+   <div><label for="r-em">E-post</label><input id="r-em" type="email" required autocomplete="email"></div>
+   <div><label for="r-ph">Telefon (valfritt)</label><input id="r-ph" type="tel" autocomplete="tel"></div>
+   <div><label for="r-city">Ort</label><input id="r-city" required></div>
+   <div><label for="r-reg">Landskap</label><select id="r-reg"></select></div>
+   <div class="full"><label>Bransch</label><div class="checks" id="r-tr"></div></div>
+   <div class="full"><label for="r-t">Vad ska göras? (rubrik)</label><input id="r-t" required maxlength="120" placeholder="t.ex. Förnyelse av elen i två bastur"></div>
+   <div class="full"><label for="r-d">Beskrivning</label><textarea id="r-d" required rows="4" maxlength="1500" style="width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)"></textarea></div>
+   <div class="full"><label for="r-aika">Önskad tidtabell (valfritt)</label><input id="r-aika" maxlength="80" placeholder="t.ex. januari 2027"></div>
+   <div class="full"><button class="btn" type="submit">Skicka förfrågan</button><p class="sub" style="font-size:13px;margin:8px 0 0">Vi granskar förfrågan innan den skickas. Ditt namn, dina kontaktuppgifter och beskrivningen visas för Keikkavahtis entreprenörer så att de kan lämna ett anbud.</p> <span id="r-err" style="color:var(--acc);margin-left:10px"></span></div>
+  </form>
+  <div class="ok" id="rok"><h3 style="margin-top:0">Tack!</h3><p>Din förfrågan har tagits emot. När den har granskats skickas den till entreprenörer i din region, oftast samma vardag.</p></div>
+ </div>
+</section>
+
+<section class="band faq" id="kysymykset" style="padding-top:0">
+ <div class="wrap">
+  <h2>Frågor</h2>
+  <details><summary>Varifrån kommer uppdragen?</summary><p>Från Hilma, Finlands kanal för offentliga upphandlingsannonser, där kommuner, städer, välfärdsområden, staten och offentliga bolag publicerar sina anbudsförfrågningar. Dessutom kan bostadsbolag och disponenter lämna sina förfrågningar direkt till Keikkavahti.</p></details>
+  <details><summary>Tar ni förmedlingsavgift?</summary><p>Nej. Du betalar bara månadsavgiften. Du kontaktar själv beställaren och alla avtal görs direkt mellan er.</p></details>
+  <details><summary>Hur snabbt kommer ett nytt uppdrag?</summary><p>Vardagar kl. 5–18 (finsk tid) kontrollerar bevakaren nya annonser varje halvtimme och skickar passande uppdrag till dig direkt, oftast inom en halvtimme från publiceringen. Uppdrag som publiceras på kvällen eller natten kommer i morgonmeddelandet kl. 4. Samma uppdrag skickas aldrig två gånger.</p></details>
+  <details><summary>Vad händer om det inte finns uppdrag i min region?</summary><p>Du får ändå morgonmeddelandet som berättar att inga nya uppdrag kom, med en lista över uppdrag som passar dina val och som det ännu går att lämna anbud på.</p></details>
+  <details><summary>Hur säger jag upp?</summary><p>Svara ”lopeta” (sluta) på vilket morgonmeddelande som helst eller skicka e-post till <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a>. Prenumerationen upphör i slutet av innevarande månad.</p></details>
+  <details><summary>Hur fungerar faktureringen?</summary><p>Vi skickar fakturan per e-post varje månad. Priserna är slutliga månadspriser, ingen moms tillkommer (företaget är inte momsregistrerat). Ingen bindningstid.</p></details>
+  <details><summary>Kan jag byta bransch, region eller paket?</summary><p>Ja. Svara på morgonmeddelandet eller skicka e-post till <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a>, så ändrar vi dina val till nästa morgon.</p></details>
+ </div>
+</section>
+<section class="band" id="yhteys" style="padding-top:0">
+ <div class="wrap">
+  <div class="contact">
+   <div><h2>Kontakta oss</h2><p class="sub" style="margin:6px 0 0">Frågor om prenumerationen, fakturan eller uppdragen? Vi svarar oftast samma dag.</p></div>
+   <a class="btn" href="mailto:keikkavahti.fi@gmail.com">✉ keikkavahti.fi@gmail.com</a>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">Keikkavahti är en tjänst av Saldo Palkanlaskenta · FO-nummer 3675389-9 · Kontakt: <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a> · Data: Hilma, hankintailmoitukset.fi · <a href="/tietosuoja.html">Dataskydd (FI)</a> · <a href="/ehdot.html">Villkor (FI)</a></div></footer>
+
+<script>
+{
+const D = [[200374,"Porin kaupungin ohjaamon toimitilat","Porin kaupungin tekninen toimiala","Porin kaupungin ohjaamon toimitilat Porin kaupunki pyytää Teiltä tarjousta Ohjaamon toimintaa varten hankittav",["rakennus"],"Satakunta","2027-01-20T10:00",null,"2026-12-08","41479/enotice/200374/"],[200363,"Kannettava akkuvarastojärjestelmä / Karelia ammattikorkeakoulu","Pohjois-Karjalan hankintatoimi","Kannettava akkuvarastojärjestelmä / Karelia ammattikorkeakoulu Pohjois-Karjalan hankintatoimi pyytää antamaan ",["sahko"],"Pohjois-Karjala","2026-12-22T08:00",15000.0,"2026-12-08","41074/enotice/200363/"],[200345,"Raision kaupungin pienet infrahankkeet 2027-2028","Raision kaupunki","Raision kaupungin pienet infrahankkeet 2027-2028 Raision kaupungin pienet infrahankkeet 2027 – 2028 (+ mahd. 1",["maa"],"Varsinais-Suomi","2026-12-22T07:00",1500000.0,"2026-12-08","41463/enotice/200345/"],[200269,"Varavoimakoneet 2027 (00870)","Hansel Oy","Varavoimakoneet 2027 (00870) DYNAAMISEN HANKINTAJÄRJESTELMÄN KOHDE Tämän dynaamisen hankintajärjestelmän (jälj",["sahko"],"Koko Suomi","2032-12-31T21:59",100000000.0,"2026-12-08","41414/enotice/200269/"],[200192,"Tähkätaskun päiväkodin peruskorjaus, pää- ja rakennusurakka","Ylöjärven kaupunki","Tähkätaskun päiväkodin peruskorjaus, pää- ja rakennusurakka Rakennuskohde on vuonna 2003 rakennettu pääosin yk",["rakennus"],"Pirkanmaa","2027-02-02T11:00",null,"2026-12-08","41297/enotice/200192/"],[200298,"Niinisalo väestötilat Camp President, uudet majoitus- ja sosiaalitilat","Senaatti-kiinteistöt","Niinisalo väestötilat Camp President, uudet majoitus- ja sosiaalitilat Puolustuskiinteistöt hankkii Niinisalon",["rakennus"],"Varsinais-Suomi","2027-01-03T21:59",null,"2026-12-07","41436/enotice/200298/"],[200290,"Hyvättylän hulevesilinjan saneeraus","Liedon kaupunki","Hyvättylän hulevesilinjan saneeraus Liedon kaupungin infrapalvelut pyytää kokonaishintaurakkatarjoustanne Hyvä",["rakennus","maa"],"Varsinais-Suomi","2027-01-15T10:00",900000.0,"2026-12-07","41430/enotice/200290/"],[200274,"Mannerheiminaukion korjaus, kokonaisurakka","Helsingin kaupunki, kaupunkiympäristön toimiala","Mannerheiminaukion korjaus, kokonaisurakka Urakka käsittää Mannerheiminaukion korjaus -urakan rakentamisen työ",["rakennus","maa"],"Uusimaa","2027-01-14T11:00",null,"2026-12-07","41417/enotice/200274/"],[200266,"Sundomin tuulivoimalan purku","Vaasan kaupunki","Sundomin tuulivoimalan purku Vaasan kaupungin Sundomin kaupunginosassa olemassa olevan tuulivoimalan ja siihen",["rakennus","maa"],"Pohjanmaa","2027-01-08T10:00",null,"2026-12-07","41412/enotice/200266/"],[200265,"Taidekasarmin muutos ja peruskorjaus, kokonaisurakoitsijan hankinta","Tuusulan kunta","Taidekasarmin muutos ja peruskorjaus, kokonaisurakoitsijan hankinta Tämä hankinta korvaa 13.11.2026 keskeytety",["rakennus"],"Uusimaa","2026-12-17T14:00",null,"2026-12-07","40369/enotice/200265/"],[200183,"Turvallisuustekniikka 2026–2030","Liikenteenohjausyhtiö Fintraffic Oy","Hankinnan kohteena on turvatekniikka palveluineen koko Fintrafficin konsernille, kattaen kaikki yhtiöt ja liik",["sahko","maa"],"Koko Suomi","2026-12-18T10:00",null,"2026-12-06","27837/enotice/200183/"],[200158,"Pieksämäen uusi alakoulu 641022 / 2026","Pieksämäen kaupunki","Pieksämäen kaupunki pyytää sitovia kirjallisia tarjouksia Hilma-ilmoituskanavassa julkaistun hankintailmoituks",["rakennus"],"Etelä-Savo","2027-01-15T10:00",null,"2026-12-06","41351/enotice/200158/"],[200128,"Haapaniemen 110/20/10 kV sähköaseman saneeraus, Kuopion Sähköverkko Oy","Kuopion Sähköverkko Oy","Haapaniemen 110/20/10 kV sähköaseman saneeraus, Kuopion Sähköverkko Oy Kuopion Sähköverkko Oy pyytää tarjousta",["sahko","rakennus"],"Pohjois-Savo","2026-12-23T10:00",null,"2026-12-06","41332/enotice/200128/"],[200099,"Tähkätasku päiväkoti peruskorjaus, rakennusautomaatiourakka","Ylöjärven kaupunki","Tähkätasku päiväkoti peruskorjaus, rakennusautomaatiourakka Rakennuskohde on vuonna 2003 rakennettu pääosin yk",["sahko"],"Pirkanmaa","2027-02-02T11:00",null,"2026-12-06","41315/enotice/200099/"],[200096,"Tähkätasku päiväkoti peruskorjaus, sähköurakka","Ylöjärven kaupunki","Tähkätasku päiväkoti peruskorjaus, sähköurakka Rakennuskohde on vuonna 2003 rakennettu pääosin yksikerroksinen",["sahko"],"Pirkanmaa","2027-02-02T11:00",null,"2026-12-06","41312/enotice/200096/"],[200092,"Tähkätasku päiväkoti peruskorjaus, putkiurakka","Ylöjärven kaupunki","Tähkätasku päiväkoti peruskorjaus, putkiurakka Rakennuskohde on vuonna 2003 rakennettu pääosin yksikerroksinen",["lvi"],"Pirkanmaa","2027-02-02T11:00",null,"2026-12-06","41310/enotice/200092/"],[200089,"Tähkätaskun päiväkodin peruskorjaus, ilmanvaihtourakka","Ylöjärven kaupunki","Tähkätaskun päiväkodin peruskorjaus, ilmanvaihtourakka Rakennuskohde on vuonna 2003 rakennettu pääosin yksiker",["lvi"],"Pirkanmaa","2027-02-02T11:00",null,"2026-12-06","41307/enotice/200089/"],[200088,"Talotekniset laskutustyöt, \"HVA\"","TeeSe Botnia Oy Ab","TeeSe Botnia Oy Ab pyytää kiinteistöjen taloteknisistä töistä sisältäen ilmanvaihto-, putki-, automaatio-, säh",["sahko","lvi"],"Pohjanmaa","2027-01-18T09:00",null,"2026-12-06","41306/enotice/200088/"],[200054,"Tuotantolaitosten telinetyöt","Vantaan Energia Oy","Tuotantolaitosten telinetyöt Hankinta koskee Vantaan Energian jätevoimalan, Martinlaakson voimalaitoksen ja Va",["rakennus"],"Uusimaa","2026-12-21T11:00",null,"2026-12-05","41285/enotice/200054/"],[200046,"Järvenpään aseman välilaiturin hissin uusinta","Väylävirasto","Järvenpään aseman välilaiturin hissin uusinta Urakassa uusitaan Järvenpään aseman välilaiturin hissi. Samalla ",["rakennus"],"Uusimaa","2027-01-08T12:00",200000.0,"2026-12-05","41279/enotice/200046/"],[200045,"Hyvinkään aseman hissien uusinta","Väylävirasto","Hyvinkään aseman hissien uusinta Urakassa uusitaan kaksi kappaletta Hyvinkään aseman hissejä. Samalla hankitaa",["rakennus"],"Uusimaa","2027-01-08T12:00",300000.0,"2026-12-05","41278/enotice/200045/"],[200187,"Espoon Asunnot Oy /  Neljän kiinteistön parveke- sekä luhtikäytäväkaiteiden korjaukset","Espoon Asunnot Oy","Espoon Asunnot Oy:n neljän kiinteistön parveke- sekä luhtikäytäväkaidekorjaukset asiakirjojen mukaisesti. Urak",["rakennus"],"Uusimaa","2026-12-28T10:00",null,"2026-12-04","41303/enotice/200187/"],[200181,"Kangasalan kaupungin yhdyskuntatekniikan kone- ja kuljetustyöt sekä  maarakennustyöryhmät 2027-2028","Kangasalan kaupunki","Kangasalan kaupungin yhdyskuntatekniikan kone- ja kuljetustyöt sekä maarakennustyöryhmät 2027-2028 Kangasalan ",["rakennus","maa"],"Pirkanmaa","2027-01-08T10:00",null,"2026-12-04","41364/enotice/200181/"],[200164,"Jokilaakson koulun tilamuutokset","Liedon kaupunki","Jokilaakson koulun tilamuutokset Hankinta-aineiston mukaan,",["rakennus"],"Varsinais-Suomi","2027-01-07T08:00",null,"2026-12-04","41354/enotice/200164/"],[63696,"AS Oy Tampereen Takahuhdin Pappila - Taloteknisten järjestelmien uusiminen","Asunto Oy Tampereen Takahuhdin Pappila","AS Oy Tampereen Takahuhdin Pappila - Taloteknisten järjestelmien uusiminen Hanke käsittää Asunto Oy Tampereen ",["rakennus"],"Pirkanmaa","2027-01-08T10:00",null,"2026-12-04","41164/enotice/63696/"],[200146,"Raahen kaupungin varikon vanhan henkilöstö- ja toimistotilarakennuksen purku-urakka","Raahen kaupunki","Raahen kaupungin varikon vanhan henkilöstö- ja toimistotilarakennuksen purku-urakka Pyydämme tarjoustanne Raah",["rakennus","maa"],"Pohjois-Pohjanmaa","2027-01-04T10:00",null,"2026-12-04","41343/enotice/200146/"],[200144,"Haarniskatie 10 kattoremontti","Kiinteistö Oy Auroranlinna","Haarniskatie 10 kattoremontti Työ sisältää kyseisellä tontilla sijaitsevien kahden asuinkerrostalon julkisivuj",["rakennus"],"Uusimaa","2027-01-04T08:00",140000.0,"2026-12-04","41342/enotice/200144/"],[200129,"Selviämishoitoaseman ja päihdevieroitusosaston urakkahankinta","Vantaan ja Keravan hyvinvointialue","Selviämishoitoaseman ja päihdevieroitusosaston urakkahankinta Vantaan ja Keravan hyvinvointialue (jäljempänä V",["rakennus"],"Uusimaa","2027-01-07T08:00",null,"2026-12-04","41333/enotice/200129/"],[63533,"Väärämäen yksityistien Susikkaanjoen sillanrakennusurakka, Tammela","VeiTa Tekniikka Oy","Väärämäen yksityistien Susikkaanjoen sillanrakennusurakka, Tammela VeiTa Tekniikka Oy pyytää tarjoustanne Väär",["rakennus"],"Kanta-Häme","2027-01-04T10:00",null,"2026-12-04","41070/enotice/63533/"],[200093,"Kirkkotarhantien alueen kunnallistekniikan rakentaminen 2027 / kaivut ja kuljetukset","Pohjois-Karjalan hankintatoimi","Kirkkotarhantien alueen kunnallistekniikan rakentaminen 2027 / kaivut ja kuljetukset Pohjois-Karjalan hankinta",["rakennus","maa"],"Pohjois-Karjala","2026-12-21T12:00",null,"2026-12-04","41311/enotice/200093/"],[200077,"Kiinteistön purkutyöt (4 kpl)","Kaarea Oy","Kiinteistön purkutyöt (4 kpl) Purkukohteet sijaitsevat osoitteissa: - Suvitie 55, 20900 Turku -Tuulentie 46, 2",["rakennus","maa"],"Varsinais-Suomi","2026-12-23T10:00",null,"2026-12-04","41299/enotice/200077/"],[200069,"Lukion kenttien rakentaminen Mäntsälä, KU","Mäntsälän kunta","Lukion kenttien rakentaminen Mäntsälä, KU Mäntsälän kunnan tekninen ja elinvoimapalvelut pyytää tarjousta liit",["maa"],"Uusimaa","2027-01-18T10:00",160000.0,"2026-12-04","41295/enotice/200069/"],[200066,"Aniankedon kaava-alueen länsipuolen kunnallistekniikan rakentaminen","Asikkalan kunta","Aniankedon kaava-alueen länsipuolen kunnallistekniikan rakentaminen Asikkalan kunta ja Aurinkovuoren Vesi Oy p",["maa"],"Päijät-Häme","2027-01-15T21:59",1200000.0,"2026-12-04","41292/enotice/200066/"],[200062,"Kiljavantie-Jussilantie liittymä,  routavaurioiden korjaus","Nurmijärven kunta","Kiljavantie-Jussilantie liittymä, routavaurioiden korjaus Hankinnan kohteena on Nurmijärven kunnan Rajamäen al",["rakennus","maa"],"Uusimaa","2027-01-28T10:00",200000.0,"2026-12-04","41187/enotice/200062/"],[200015,"Pieksämäen uusi alakoulu 639674 / 2026","Pieksämäen kaupunki","Pieksämäen kaupunki pyytää sitovia kirjallisia tarjouksia Hilma-ilmoituskanavassa julkaistun hankintailmoituks",["rakennus"],"Etelä-Savo","2027-01-15T10:00",null,"2026-12-04","41260/enotice/200015/"],[63805,"Osallistumispyyntö: Valtatien 21 parantaminen välillä Kuttanen-Jatuni ST II, Enontekiö","Väylävirasto","Osallistumispyyntö: Valtatien 21 parantaminen välillä Kuttanen-Jatuni ST II, Enontekiö Urakka on kokonaisperus",["maa"],"Lappi","2027-01-14T11:00",null,"2026-12-04","41229/enotice/63805/"],[200044,"Loistehon kompensointilaitteiden vuosihuollot","Vantaan kaupunki","Loistehon kompensointilaitteiden vuosihuollot Vantaan kaupunki, VTK Kiinteistöt Oy ja Vivamus Kiinteistöt Oy k",["sahko"],"Uusimaa","2026-12-31T14:00",null,"2026-12-03","41277/enotice/200044/"],[200031,"Espoon Asunnot Oy:n Peuramäentie 9,  Kylpyhuoneiden ja erillisten wc-tilojen uusiminen sekä keittiöiden kunnostus. Puistomäki 2, Kylpyhuoneiden ja erillisten wc-tilojen uusiminen","Espoon Asunnot Oy","Espoon Asunnot Oy:n Peuramäentie 9, Kylpyhuoneiden ja erillisten wc-tilojen uusiminen sekä keittiöiden kunnost",["lvi"],"Uusimaa","2027-01-04T12:24",null,"2026-12-03","41181/enotice/200031/"],[200028,"Sähkö- ja tietoliikenneverkkojen asennus-, huolto- ja korjaustyöt","Kotkan - Haminan seudun koulutuskuntayhtymä","Sähkö- ja tietoliikenneverkkojen asennus-, huolto- ja korjaustyöt Kotkan-Haminan seudun koulutuskuntayhtymä, e",["sahko","rakennus"],"Kymenlaakso","2026-12-17T21:59",null,"2026-12-03","41267/enotice/200028/"],[200025,"Sähköurakka - Kela Kajaani IV- ja jäähdytyssaneeraus ja tilamuutokset","Kansaneläkelaitos","Sähköurakka - Kela Kajaani IV- ja jäähdytyssaneeraus ja tilamuutokset Kohde on Kelan Kajaanin toimipiste osoit",["sahko"],"Kainuu","2026-12-17T10:00",null,"2026-12-03","41237/enotice/200025/"],[200024,"LVIAJ-urakka - Kela Kajaani IV- ja jäähdytyssaneeraus ja tilamuutokset","Kansaneläkelaitos","LVIAJ-urakka - Kela Kajaani IV- ja jäähdytyssaneeraus ja tilamuutokset Kohde on Kelan Kajaanin toimipiste osoi",["lvi"],"Kainuu","2026-12-17T10:00",null,"2026-12-03","41236/enotice/200024/"],[200022,"Rakennusurakka - Kela Kajaani IV- ja jäähdytyssaneeraus ja tilamuutokset","Kansaneläkelaitos","Rakennusurakka - Kela Kajaani IV- ja jäähdytyssaneeraus ja tilamuutokset Kohde on Kelan Kajaanin toimipiste os",["rakennus"],"Kainuu","2026-12-17T10:00",null,"2026-12-03","41144/enotice/200022/"],[200005,"Muksula päiväkodin lisärakennuksen moduulien kuljetus","Kittilän kunta","Muksula päiväkodin lisärakennuksen moduulien kuljetus Kittilän kunta on käynnistänyt moduulipäiväkodin siirtoh",["rakennus"],"Koko Suomi","2026-12-21T10:00",null,"2026-12-03","41256/enotice/200005/"],[59728,"Oppipojantien muutokset Räisälän alikulkusillan kohdalla","Siilinjärven kunta","Oppipojantien muutokset Räisälän alikulkusillan kohdalla Rakennuskohteena on Oppipojantie Siilinjärvellä Räisä",["rakennus","maa"],"Pohjois-Savo","2027-01-15T10:00",null,"2026-12-03","38844/enotice/59728/"],[63836,"Kankaanpään Asunnonhankinta Oy:n kiinteistöjen kattojen uusimis- ja muutostyöurakka","Kankaanpään Asunnonhankinta Oy","Kankaanpään Asunnonhankinta Oy:llä on 522 vuokra-asuntoa 20 kohteessa Kankaanpään alueella sekä 113 vuokra-asu",["rakennus"],"Satakunta","2026-12-15T10:00",null,"2026-12-03","40194/enotice/63836/"],[63830,"Haudankaivuupalvelut Nilsiä - Säyneinen alueella","Kuopion ev.lut. seurakuntayhtymä","Haudankaivuupalvelut Nilsiä - Säyneinen alueella Kuopion evlut. seurakuntayhtymän omistamille hautausmaille ha",["maa"],"Pohjois-Savo","2026-12-17T10:00",80000.0,"2026-12-03","41244/enotice/63830/"],[63815,"Haudankaivuupalvelut Kaavi - Juankoski alueella","Kuopion ev.lut. seurakuntayhtymä","Haudankaivuupalvelut Kaavi - Juankoski alueella Kuopion ev.lut. seurakuntayhtymän omistamille hautausmaille ha",["maa"],"Pohjois-Savo","2026-12-17T10:00",null,"2026-12-03","41235/enotice/63815/"],[63793,"Lapinniemen ala-asteen lisärakennus -KVR -urakka","Tervolan kunta","Lapinniemen ala-asteen lisärakennus -KVR -urakka Tervolan kunnan vuoden 2027-28 rakentamisohjelmaan on varattu",["rakennus"],"Lappi","2027-02-08T13:30",null,"2026-12-03","41225/enotice/63793/"],[63792,"Kannuksen pesäpallostadionin katsomoiden sisärakenteiden rakennusurakka","Kannuksen kaupunki","Kannuksen pesäpallostadionin katsomoiden sisärakenteiden rakennusurakka Kannuksen kaupunki hankkii pesäpallost",["rakennus"],"Keski-Pohjanmaa","2026-12-18T10:00",null,"2026-12-03","41224/enotice/63792/"],[63742,"Koivistonkylän päiväkoti, uudisrakennus, rakennus- ja talotekniikkaurakat","Tampereen Tilapalvelut Oy","Koivistonkylän päiväkoti, uudisrakennus, rakennus- ja talotekniikkaurakat jaettuna urakkana., Koivistonkylän p",["sahko","lvi","rakennus"],"Pirkanmaa","2027-01-28T10:00",null,"2026-12-03","41193/enotice/63742/"],[63735,"Construction of four new 400 kV series capacitors and refurbishment of two existing series compensation stations","","Construction of four new 400 kV series capacitors and refurbishment of two existing series compensation statio",["sahko"],"Etelä-Pohjanmaa","2027-01-11T12:00",null,"2026-12-03","41191/enotice/63735/"],[63734,"Haraholmantie 3, rivitaloasuntojen perusparannus.","Kotkan Asunnot Oy","Haraholmantie 3, rivitaloasuntojen perusparannus. Kotkan Asunnot Oy pyytää tämän tarjouspyynnön ja sen liittee",["rakennus"],"Kymenlaakso","2027-01-07T07:00",null,"2026-12-03","41190/enotice/63734/"],[63709,"Supply of Switchgears and Electrics Container 1","","Supply of Switchgears and Electrics Container 1 Supply of: 1. one low voltage main distribution cabinet with 1",["sahko"],"Koko Suomi","2027-01-18T10:00",null,"2026-12-03","41173/enotice/63709/"],[63641,"CTES LVI-urakka - Osallistumispyyntö","Vantaan Energia Oy","CTES LVI-urakka - Osallistumispyyntö Hankinta koskee lämmön kausivarastoon liittyvää LVI-urakkaa hankinta-asia",["lvi"],"Uusimaa","2026-12-18T11:00",null,"2026-12-03","41128/enotice/63641/"],[61711,"Tredu - Kampuskehityshanke, uudelleen kilpailutus","Tredu-Kiinteistöt Oy","Tredu - Kampuskehityshanke, uudelleen kilpailutus (Uudelleen kilpailutus) Tredu-Kiinteistöt Oy (jäljempänä Til",["rakennus"],"Pirkanmaa","2027-01-05T11:00",75000000.0,"2026-12-03","40008/enotice/61711/"],[63352,"KOy Hämeenlinnan Virvelinranta, Käyttövesiputkien saneeraus","Kiinteistö Oy Hämeenlinnan Virvelinranta","KOy Hämeenlinnan Virvelinranta, Käyttövesiputkien saneeraus Käyttövesiputkien saneeraustyöt,",["lvi","rakennus"],"Kanta-Häme","2026-12-17T10:00",null,"2026-12-02","39263/enotice/63352/"],[63721,"Eerikinkartanon sisätilakorjauksen vaihe 1 ja maalämpöhankkeen hankinta","Kirkkonummen kunta","Eerikinkartanon sisätilakorjauksen vaihe 1 ja maalämpöhankkeen hankinta Hankinta koskee Kirkkonummen kunnan Ee",["lvi","rakennus"],"Uusimaa","2027-01-07T10:00",null,"2026-12-02","41182/enotice/63721/"],[63718,"Noljakankaari 36, käyttövesijohtojen uusiminen, SAVE – järjestelmän purku, RAU-järjestelmän päivitys, lämmönvaihtimen uusiminen ja lämpöjohto-verkoston tasapainotus","Pohjois-Karjalan hankintatoimi","Noljakankaari 36, käyttövesijohtojen uusiminen, SAVE – järjestelmän purku, RAU-järjestelmän päivitys, lämmönva",["lvi","rakennus"],"Pohjois-Karjala","2027-01-05T12:00",null,"2026-12-02","41180/enotice/63718/"],[63715,"Käenkuja 6 tiilijulkisivujen uusiminen","Kiinteistö Oy Auroranlinna","Käenkuja 6 tiilijulkisivujen uusiminen Työ sisältää kyseisellä tontilla sijaitsevien asuinkerrostalon julkisiv",["rakennus"],"Uusimaa","2027-01-05T10:00",800000.0,"2026-12-02","41178/enotice/63715/"],[63658,"Perhon asfalttiurakka 2027","Perhon kunta","Perhon asfalttiurakka 2027 Perhon kunta pyytää tarjouksia vuoden 2027 asfalttipäällystystöistä kokonaisurakkan",["maa"],"Keski-Pohjanmaa","2027-02-22T10:00",388000.0,"2026-12-02","41138/enotice/63658/"],[63679,"Ruunaan retkeilykeskuksen kuuden mökin sisätilojen peruskorjaus","Metsähallitus","Ruunaan retkeilykeskuksen kuuden mökin sisätilojen peruskorjaus Metsähallitus kilpailuttaa Ruunaan retkeilykes",["rakennus"],"Pohjois-Karjala","2026-12-17T10:00",400000.0,"2026-12-02","40904/enotice/63679/"],[63605,"Englantilainen koulu, esitystekniikkaurakka","Kiinteistö Oy Eliel Saarisen tie 41-45","Englantilainen koulu, uudisrakennushankkeen esitystekniikkaurakka, osa 1 , muut tilat, hankintailmoituksen ja ",["sahko"],"Uusimaa","2026-12-22T10:00",null,"2026-12-02","41109/enotice/63605/"],[63666,"Muksula päiväkodin lisärakennuksen pystytys ja uudelleen rakentaminen","Kittilän kunta","Muksula päiväkodin lisärakennuksen pystytys ja uudelleen rakentaminen Kittilän kunta on käynnistänyt moduulipä",["rakennus","maa"],"Lappi","2026-12-21T10:00",null,"2026-12-02","41142/enotice/63666/"],[63562,"Mattila II katujen ja kunnallistekniikan rakentaminen","Tuusulan kunta","Mattila II katujen ja kunnallistekniikan rakentaminen Tuusulan kunnan yhdyskuntatekniikan palvelualue pyytää t",["rakennus","maa"],"Uusimaa","2027-01-11T10:00",5000000.0,"2026-12-02","40937/enotice/63562/"],[63553,"Palovaroittimien uusiminen Hekan kohteissa vuonna 2027","Helsingin kaupungin asunnot Oy","Palovaroittimien uusiminen Hekan kohteissa vuonna 2027 Urakkaan kuuluu palovaroittimien uusintatyöt aputöineen",["sahko"],"Uusimaa","2027-01-04T14:00",null,"2026-12-02","41079/enotice/63553/"],[63527,"Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla","Etelä-Karjalan hyvinvointialue","Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla Etelä-Karjalan hyvinvointialue pyytää tarjouks",["rakennus"],"Etelä-Karjala","2026-12-18T08:00",null,"2026-12-02","40145/enotice/63527/"],[63521,"Papinsillan uuden asuinalueen kaavateiden ja infran rakennushanke","Tammelan kunta","Papinsillan uuden asuinalueen kaavateiden ja infran rakennushanke Tammelan kunta rakennuttaa Papinsillan uudel",["maa"],"Kanta-Häme","2027-01-08T14:00",null,"2026-12-02","41065/enotice/63521/"],[63638,"Espoon Asunnot Oy / Tiilikattojen pesu ja pinnoitus 2027","Espoon Asunnot Oy","Espoon Asunnot Oy / Tiilikattojen pesu ja pinnoitus 2027 Espoon Asunnot Oy Yhdeksän kiinteistön tiilikattojen ",["rakennus"],"Uusimaa","2027-01-07T10:00",null,"2026-12-01","41127/enotice/63638/"],[63628,"Tiemerkintöjen kausisopimus","Kemiönsaaren kunta","Tiemerkintöjen kausisopimus Tiemerkintöjen kausisopimus. - Sopimuskauden kesto 2 + 1 + 1 vuotta - Sopimukseen ",["rakennus","maa"],"Varsinais-Suomi","2027-01-22T10:00",150000.0,"2026-12-01","41121/enotice/63628/"],[63622,"Itäkeskuksen peruskoulun väistötilat, kokonaisurakka","Helsingin kaupunki, kaupunkiympäristön toimiala","Itäkeskuksen peruskoulun väistötilat, kokonaisurakka Hankinnan kohteena on Itäkeskuksen peruskoulun väistötilo",["rakennus"],"Uusimaa","2027-01-12T11:00",null,"2026-12-01","41117/enotice/63622/"],[61780,"Maaningan kirkko sos.tilaremontti","Kuopion ev.lut. seurakuntayhtymä","Maaningan kirkko sos.tilaremontti Hanke toteutetaan kokonaisurakkana Maaningan kirkossa, joka on vuosina 1826–",["rakennus"],"Pohjois-Savo","2026-12-31T10:00",null,"2026-12-01","40058/enotice/61780/"]];
+// Brevon lomakkeen osoite (sibforms.com/serve/...). Tyhjä = lomake ei vielä tallenna.
+const FORM_URL = "https://07c277bd.sibforms.com/serve/MUIFAJQjQQvfUUxiCCXgEfoP7TeQFNQPHJ3pVSRJlWp9L4d8VOufr7ZFARYZznK3ZgIXSm9fyraDv-LDfpbLR841YWC-UxokZQmaV6c83DtpQh7A8lf4e40JCrlpN0dtxUamxjF7lO7yvKTnxGm3rT9mxQ_cY7UE7VO6i7WGVhQnXZecndHIMYmkLY02g-yQNF1d1bZFwG1ZyVCmJg==";
+// Taloyhtiöiden tarjouspyyntölomakkeen osoite Brevossa. Tyhjä = osio piilossa.
+const REQ_URL = "https://07c277bd.sibforms.com/serve/MUIFAEk48oLlsy-fVTAcY0OSZWpbIV5AAdvlvs4Dg_PFzyclM7D_zh-gqmbln6r-uOUUcr3f9L-3F67h_E633-c-H1jfZjGKtDmqZZXxUtcYYEWCqKoDF8oQsKY9Mw3LNGr2JtQLjTcECETyPod2ngwzrDDF41tGJahpfkUNgZfbOnJAGrj93vaCB1pkcZ7DqSLF-dbklNHDHVcaAA==";
+// Stripe-maksulinkit paketeittain. Tyhjä = ei korttimaksua, tilaus laskutetaan.
+const PAY_LIVE = {perus:"", laaja:"", koko:""};
+// Testilinkit (Stripe sandbox): käytössä vain osoitteella keikkavahti.fi/?testimaksu
+const PAY_TEST = {perus:"https://buy.stripe.com/test_00w3cu970csc6pi4Np7bW00", laaja:"https://buy.stripe.com/test_4gMfZg3MGfEoaFy6Vx7bW01", koko:"https://buy.stripe.com/test_fZu8wObf877SfZScfR7bW02"};
+const PAY = location.search.includes("testimaksu") ? PAY_TEST : PAY_LIVE;
+if (Object.values(PAY).some(Boolean)) document.getElementById("f-paywrap").hidden = false;
+const TR = {sahko:"El", lvi:"VVS", rakennus:"Bygg", maa:"Mark"};
+const rg = r => r === "Koko Suomi" ? "Hela Finland" : r; // näyttönimi, käännetään kieliversioissa
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const J = D.map(r => ({t:r[1].trim(), o:r[2] || "Beställare", tr:r[4], reg:r[5], dl:new Date(r[6] + "Z"), v:r[7], pub:r[8], url:"https://www.hankintailmoitukset.fi/fi/public/procedure/" + r[9]})).filter(j => j.dl > Date.now());
+const ALL = ["Uusimaa","Varsinais-Suomi","Satakunta","Kanta-Häme","Pirkanmaa","Päijät-Häme","Kymenlaakso","Etelä-Karjala","Etelä-Savo","Pohjois-Savo","Pohjois-Karjala","Keski-Suomi","Etelä-Pohjanmaa","Pohjanmaa","Keski-Pohjanmaa","Pohjois-Pohjanmaa","Kainuu","Lappi","Ahvenanmaa"];
+let st = {tr:new Set(["sahko"]), reg:"Uusimaa", all:false};
+const tEl = document.getElementById("trades"), rEl = document.getElementById("reg");
+tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
+const opts = `<option value="">Hela Finland</option>` + ALL.map(r => `<option>${r}</option>`).join("");
+rEl.innerHTML = opts;
+const PLANS = {perus:{n:"Bas 29,90 € (1:a mån 14,95 €)", tr:1, reg:1}, laaja:{n:"Utökad 49,90 € (1:a mån 24,95 €)", tr:4, reg:3}, koko:{n:"Hela Finland 79,90 € (1:a mån 39,95 €)", tr:4, reg:0}};
+// Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
+const PROMO_CODE = "";
+const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
+fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "koko" ? " checked" : ""}>${v.n}</label>`).join("");
+fTr.innerHTML = Object.entries(TR).map(([k,v]) => `<label><input type="checkbox" name="trades" value="${k}">${v}</label>`).join("");
+fReg.innerHTML = ALL.map(r => `<label><input type="checkbox" name="regions" value="${r}">${r}</label>`).join("");
+const plan = () => PLANS[document.querySelector("input[name=plan]:checked").value];
+function planUI() {
+  const p = plan();
+  document.getElementById("f-tr-l").textContent = p.tr === 1 ? "Bransch (välj 1)" : "Branscher (alla ingår, avmarkera dem du inte vill ha)";
+  if (p.tr > 1) fTr.querySelectorAll("input").forEach(i => i.checked = true);
+  else { const c = [...fTr.querySelectorAll("input:checked")]; c.slice(1).forEach(i => i.checked = false); }
+  document.getElementById("f-reg-w").style.display = p.reg ? "" : "none";
+  document.getElementById("f-reg-l").textContent = p.reg === 1 ? "Landskap (välj 1)" : "Landskap (välj högst 3)";
+  const c = [...fReg.querySelectorAll("input:checked")]; c.slice(p.reg).forEach(i => i.checked = false);
+}
+fPlan.addEventListener("change", planUI);
+function limit(box, max, e) {
+  if (!e.target.checked) return;
+  const c = [...box.querySelectorAll("input:checked")];
+  if (c.length > max) (max === 1 ? c.filter(i => i !== e.target) : [e.target]).forEach(i => i.checked = false);
+}
+fTr.addEventListener("change", e => limit(fTr, plan().tr, e));
+fReg.addEventListener("change", e => limit(fReg, plan().reg, e));
+document.querySelectorAll("[data-plan]").forEach(a => a.addEventListener("click", () => { document.querySelector(`input[name=plan][value=${a.dataset.plan}]`).checked = true; planUI(); }));
+planUI();
+const now = new Date();
+document.getElementById("ph-date").textContent = now.toLocaleDateString("sv-FI", {weekday:"long", day:"numeric", month:"long", timeZone:"Europe/Helsinki"});
+const days = d => Math.ceil((d - now) / 864e5);
+const fmtD = d => d.toLocaleDateString("sv-FI", {day:"numeric", month:"numeric", timeZone:"Europe/Helsinki"});
+const money = v => v == null ? "värde ej angivet" : v >= 1e6 ? "ca " + (v/1e6).toLocaleString("sv-FI",{maximumFractionDigits:1}) + " M€" : "ca " + Math.round(v/1000) + " 000 €";
+const match = () => J.filter(j => j.tr.some(t => st.tr.has(t)) && (!st.reg || j.reg === st.reg || j.reg === "Koko Suomi")).sort((a,b) => a.dl - b.dl);
+
+// Puhelimen animaatio: uusia reaaliaikaisia ilmoituksia tulee muutaman sekunnin välein.
+// Vain ensimmäinen keikka näkyy kokonaan, muiden nimet on sumennettu.
+let tick = null, tMin = 41;
+function startTicker(m, hd) {
+  clearInterval(tick);
+  const stack = document.getElementById("stack");
+  stack.querySelectorAll(".dyn").forEach(n => n.remove());
+  tMin = 41; document.getElementById("ph-time").textContent = "9.41"; document.getElementById("ph-sb").textContent = "9.41";
+  document.getElementById("rtn").style.display = "";
+  const pool = m.slice(1);
+  // Isot keikat: arvo 300 000 € – 5 M€ (ei suuria puitesopimuksia) tai iso urakka otsikon perusteella
+  const isBig = j => j.v ? j.v >= 300000 && j.v <= 5e6 : /kokonaisurakka|pääurakka|pää- ja rakennusurakka|uudisrakennus|kvr/i.test(j.t);
+  const byVal = a => a.sort((x, y) => (y.v ? 1 : 0) - (x.v ? 1 : 0));
+  const bigPool = byVal(m.filter(isBig).length ? m.filter(isBig) : J.filter(isBig));
+  let bi = 0;
+  const bign = document.getElementById("bign");
+  const showBigN = () => {
+    if (!bigPool.length) { bign.style.display = "none"; return; }
+    const b = bigPool[bi++ % bigPool.length];
+    bign.style.display = "";
+    bign.innerHTML = hd("nu") + `<span class="big-tag">💰 STORT UPPDRAG</span><div class="tt">Stort uppdrag på gång! ${esc(b.tr.map(t => TR[t]).join(", "))} · ${esc(rg(b.reg))}</div>` +
+      `<span class="bl">Uppdragets namn visas för prenumeranter</span><div class="more">Anbud senast ${fmtD(b.dl)} · 🔒 Prenumeranter</div>`;
+    bign.classList.remove("pulse"); bign.offsetHeight; bign.classList.add("pulse");
+  };
+  showBigN();
+  if (!pool.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i = 0;
+  tick = setInterval(() => {
+    if (document.hidden) return;
+    if (i % 3 === 2) showBigN();
+    const j = pool[i % pool.length];
+    i++;
+    tMin = tMin >= 59 ? 0 : tMin + 1;
+    const hhmm = `9.${String(tMin).padStart(2, "0")}`;
+    document.getElementById("ph-time").textContent = hhmm; document.getElementById("ph-sb").textContent = hhmm;
+    stack.querySelectorAll(".ntf:not(#bign)").forEach(n => { n.classList.remove("new", "enter"); const sp = n.querySelector(".hd span"); if (!sp) return; if (sp.textContent === "nu") sp.textContent = "1 min sedan"; else if (/min sedan$/.test(sp.textContent)) sp.textContent = (parseInt(sp.textContent) + 1) + " min sedan"; });
+    const n = document.createElement("div");
+    n.className = "ntf new enter dyn";
+    n.innerHTML = hd("nu") + `<span class="rt-tag">⚡ REALTID</span><div class="tt">Nytt uppdrag: ${esc(j.tr.map(t => TR[t]).join(", "))} · ${esc(rg(j.reg))}</div>` +
+      `<span class="bl">Uppdragets namn visas för prenumeranter</span><div class="more">Anbud senast ${fmtD(j.dl)} · 🔒 Prenumeranter</div>`;
+    bign.after(n);
+    const all = [...stack.querySelectorAll(".ntf:not(.out):not(#bign)")].filter(x => x.style.display !== "none");
+    if (all.length > (bigPool.length ? 2 : 3)) { const last = all[all.length - 1]; last.classList.add("out"); setTimeout(() => last.id ? (last.style.display = "none", last.classList.remove("out")) : last.remove(), 450); }
+  }, 4500);
+}
+function render() {
+  for (const b of tEl.children) b.setAttribute("aria-pressed", st.tr.has(b.dataset.k));
+  rEl.value = st.reg;
+  const m = match(), area = st.reg || "hela Finland", trs = [...st.tr].map(k => TR[k]).join(", ") || "ingen bransch";
+  const sms = document.getElementById("sms"), rtn = document.getElementById("rtn");
+  const hd = (t) => `<div class="hd"><img src="/icon.png" alt=""><b>Keikkavahti</b><span>${t}</span></div>`;
+  if (!st.tr.size) { rtn.innerHTML = hd("nu") + `<div class="tt">Välj minst en bransch</div>`; sms.style.display = "none"; }
+  else if (!m.length) {
+    rtn.innerHTML = hd("4.00") + `<div class="tt">Inga nya uppdrag i dag</div>${esc(trs)}, ${esc(area)}. Du får ändå en lista över uppdrag som fortfarande är öppna.`;
+    sms.style.display = "none";
+  } else {
+    const j = m[0];
+    rtn.innerHTML = hd("nu") + `<span class="rt-tag">⚡ REALTID</span><div class="tt">Nytt uppdrag: ${esc(j.tr.map(t => TR[t]).join(", "))} · ${esc(rg(j.reg))}</div>` +
+      `${esc(j.t.length > 80 ? j.t.slice(0,78) + "…" : j.t)}<div class="more">${esc(j.o)} · anbud senast ${fmtD(j.dl)}</div>`;
+    sms.style.display = m.length > 1 ? "" : "none";
+    const rest = m.slice(1, 3);
+    sms.innerHTML = hd("4.00") + `<div class="tt">God morgon! ${m.length - 1} ${m.length - 1 === 1 ? "nytt uppdrag" : "nya uppdrag"} under natten</div><ol>` +
+      rest.map(k => `<li><span style="filter:blur(4.5px)">Uppdragets namn visas för prenumeranter</span>, anbud senast ${fmtD(k.dl)}</li>`).join("") + "</ol>" +
+      (m.length > 3 ? `<div class="more">+ ${m.length - 3} till</div>` : "");
+    rtn.style.animation = "none"; rtn.offsetHeight; rtn.style.animation = "";
+  }
+  startTicker(m, hd);
+  const soon = m.filter(j => days(j.dl) <= 14).length;
+  document.getElementById("stats").innerHTML = `<div><b>${m.length}</b>uppdrag denna vecka med dina val</div><div><b>${soon}</b>deadline inom 2 veckor</div>`;
+  document.getElementById("listTitle").textContent = `${m.length} uppdrag denna vecka: ${trs}, ${area}`;
+  const FREE = 1, shown = m.slice(0, 6), mb = document.getElementById("moreBtn");
+  mb.style.display = m.length > FREE ? "" : "none";
+  mb.textContent = `Beställ och se alla ${m.length} uppdrag`;
+  document.getElementById("cards").innerHTML = shown.length ? shown.map((j, i) => {
+    const dd = days(j.dl);
+    if (i >= FREE) return `<article class="card lock"><div class="dl ${dd <= 14 ? "soon" : ""}"><span class="big">${fmtD(j.dl)}</span><span>${dd <= 0 ? "slutar i dag" : dd + " dagar kvar"}</span></div>
+      <h3 aria-hidden="true">Uppdragets namn visas för prenumeranter</h3><div class="meta" aria-hidden="true">Beställarens namn · Landskap · värde</div>
+      <div class="tags">${j.tr.map(t => `<span class="tag">${TR[t]}</span>`).join("")}</div>
+      <a class="go" href="#tilaa">🔒 Synligt för prenumeranter</a></article>`;
+    return `<article class="card"><div class="dl ${dd <= 14 ? "soon" : ""}"><span class="big">${fmtD(j.dl)}</span><span>${dd <= 0 ? "slutar i dag" : dd + " dagar kvar"}</span></div>
+      <h3>${esc(j.t)}</h3><div class="meta">${esc(j.o)} · ${esc(rg(j.reg))} · ${money(j.v)}</div>
+      <div class="tags">${j.tr.map(t => `<span class="tag">${TR[t]}</span>`).join("")}</div>
+      <a class="go" href="${esc(j.url)}" target="_blank" rel="noopener">Öppna anbudsförfrågan →</a></article>`;
+  }).join("") : `<p class="sub">Inga uppdrag med dessa val denna vecka.</p>`;
+}
+document.querySelectorAll(".trade").forEach(t => t.addEventListener("click", () => { st.tr = new Set([t.dataset.tr]); st.all = false; render(); }));
+tEl.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const k = b.dataset.k; st.tr.has(k) ? st.tr.delete(k) : st.tr.add(k); st.all = false; render(); });
+rEl.addEventListener("change", () => { st.reg = rEl.value; st.all = false; render(); });
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, err = document.getElementById("f-err");
+  const trs = [...f.querySelectorAll("input[name=trades]:checked")].map(i => i.value);
+  if (!f.company.value.trim()) { err.textContent = "Skriv företagets namn."; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) { err.textContent = "Kontrollera e-postadressen."; return; }
+  if (!trs.length) { err.textContent = "Välj minst en bransch."; return; }
+  const p = plan(), pk = document.querySelector("input[name=plan]:checked").value;
+  const regs = [...fReg.querySelectorAll("input:checked")].map(i => i.value);
+  if (p.reg && !regs.length) { err.textContent = "Välj landskap."; return; }
+  err.textContent = "";
+  const done = () => {
+    const mt = (document.querySelector("input[name=pay]:checked") || {}).value;
+    if (PAY[pk] && mt !== "lasku") { location.href = PAY[pk] + "?locale=sv&prefilled_email=" + encodeURIComponent(f.email.value.trim()) + (PROMO_CODE ? "&prefilled_promo_code=" + PROMO_CODE : ""); return; }
+    document.getElementById("ok-em").textContent = f.email.value; f.style.display = "none"; document.getElementById("ok").style.display = "block"; };
+  if (!FORM_URL) { done(); return; }
+  const fd = new FormData();
+  fd.append("EMAIL", f.email.value.trim());
+  fd.append("YRITYS", f.company.value.trim());
+  fd.append("PUHELIN", f.phone.value.trim());
+  fd.append("ALAT", trs.join(","));
+  fd.append("ALUE", p.reg ? regs.join(",") : "Koko Suomi");
+  fd.append("PAKETTI", pk);
+  fd.append("MAKSUTAPA", PAY[pk] && (document.querySelector("input[name=pay]:checked") || {}).value === "kortti" ? "kortti" : "lasku");
+  fd.append("email_address_check", "");
+  fd.append("locale", "fi");
+  const btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Skickar…";
+  fetch(FORM_URL, {method:"POST", body:fd, mode:"no-cors"}).then(done)
+    .catch(() => { err.textContent = "Det gick inte att skicka. Försök igen."; btn.disabled = false; btn.textContent = "Beställ"; });
+});
+if (REQ_URL) {
+  document.getElementById("taloyhtiot").hidden = false; document.getElementById("nav-tp").hidden = false;
+  document.getElementById("r-reg").innerHTML = ALL.map(r => `<option>${r}</option>`).join("");
+  document.getElementById("r-tr").innerHTML = Object.entries(TR).map(([k,v]) => `<label><input type="checkbox" name="rtrades" value="${k}">${v}</label>`).join("");
+  document.getElementById("rform").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim(), err = document.getElementById("r-err");
+    const trs = [...document.querySelectorAll("input[name=rtrades]:checked")].map(i => i.value);
+    if (!v("r-org") || !v("r-name") || !v("r-city")) { err.textContent = "Fyll i bostadsbolag, kontaktperson och ort."; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("r-em"))) { err.textContent = "Kontrollera e-postadressen."; return; }
+    if (!trs.length) { err.textContent = "Välj minst en bransch."; return; }
+    if (!v("r-t") || !v("r-d")) { err.textContent = "Skriv rubrik och beskrivning."; return; }
+    err.textContent = "";
+    const fd = new FormData();
+    fd.append("EMAIL", v("r-em"));
+    fd.append("TP_OTSIKKO", v("r-t"));
+    fd.append("TP_KUVAUS", v("r-d"));
+    fd.append("TP_ALA", trs.join(","));
+    fd.append("TP_ALUE", v("r-reg"));
+    fd.append("TP_YHTEYS", [v("r-org"), v("r-name"), v("r-ph"), v("r-city")].filter(Boolean).join(" · "));
+    fd.append("TP_AIKA", v("r-aika"));
+    fd.append("email_address_check", ""); fd.append("locale", "fi");
+    const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Skickar…";
+    fetch(REQ_URL, {method:"POST", body:fd, mode:"no-cors"})
+      .then(() => { e.target.style.display = "none"; document.getElementById("rok").style.display = "block"; })
+      .catch(() => { err.textContent = "Det gick inte att skicka. Försök igen."; btn.disabled = false; btn.textContent = "Skicka förfrågan"; });
+  });
+}
+render();
+}
+</script>
+</body>
+</html>
