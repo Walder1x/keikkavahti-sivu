@@ -314,7 +314,7 @@ const opts = `<option value="">All of Finland</option>` + ALL.map(r => `<option>
 rEl.innerHTML = opts;
 const PLANS = {perus:{n:"Basic €29.90 (1st month €14.95)", tr:1, reg:1}, laaja:{n:"Extended €49.90 (1st month €24.95)", tr:1, reg:3}, koko:{n:"All of Finland €79.90 (1st month €39.95)", tr:4, reg:0}};
 // Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
-const PROMO_CODE = "";
+const PROMO_CODE = "ALOITUS50";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
 fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "koko" ? " checked" : ""}>${v.n}</label>`).join("");
 fTr.innerHTML = Object.entries(TR).map(([k,v]) => `<label><input type="checkbox" name="trades" value="${k}">${v}</label>`).join("");
