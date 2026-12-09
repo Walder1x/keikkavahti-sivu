@@ -146,12 +146,12 @@ select,input{font:500 16px Barlow,sans-serif;min-height:46px;padding:0 12px;bord
 footer a{color:inherit}
 .contact{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--hv);border-radius:14px;padding:22px 24px}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}nav .links a:not(.cta){display:none}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}nav .links a:not(.cta){display:none}nav .wrap{flex-wrap:nowrap;gap:10px;min-height:56px}nav .links{flex-wrap:nowrap;gap:8px;flex-shrink:0}.logo{font-size:21px;gap:6px;min-width:0}.logo img{height:24px}nav a.cta{padding:7px 14px;font-size:15px}nav select.lang{min-height:32px;padding:0 4px;font-size:13px;max-width:62px}}
 @media(prefers-reduced-motion:no-preference){.ntf.new{animation:drop .6s cubic-bezier(.2,1.3,.4,1) both;animation-delay:.5s}.ntf.enter{animation:drop .6s cubic-bezier(.2,1.3,.4,1) both}@keyframes drop{from{transform:translateY(-40px) scale(.96);opacity:0}}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#alku"><img src="logo.png" alt="" width="48" height="32">Keikkavahti</a><div class="links"><a href="#keikat">Keikat</a><a href="#hinnat">Hinnat</a><a href="#kysymykset">Kysymykset</a><a href="#taloyhtiot" id="nav-tp" hidden>Taloyhtiöille</a><a href="#yhteys">Yhteystiedot</a><a class="cta" href="#tilaa">Tilaa</a><select class="lang" aria-label="Kieli" onchange="location.href=this.value"><option value="/" selected>FI · Suomi</option><option value="/en/">EN · English</option><option value="/sv/">SV · Svenska</option><option value="/et/">ET · Eesti</option></select></div></div></nav>
+<nav><div class="wrap"><a class="logo" href="#alku"><img src="logo.png" alt="" width="48" height="32">Keikkavahti</a><div class="links"><a href="#keikat">Keikat</a><a href="#hinnat">Hinnat</a><a href="#kysymykset">Kysymykset</a><a href="#taloyhtiot" id="nav-tp" hidden>Taloyhtiöille</a><a href="#yhteys">Yhteystiedot</a><a class="cta" href="#tilaa">Tilaa</a><select class="lang" aria-label="Kieli" onchange="location.href=this.value"><option value="/" selected>FI · Suomi</option><option value="/en/">EN · English</option><option value="/sv/">SV · Svenska</option><option value="/et/">ET · Eesti</option></select></div></div></nav><script>(function(){var m=window.matchMedia("(max-width:760px)"),o=document.querySelectorAll("nav select.lang option");o.forEach(function(x){x.dataset.full=x.textContent});function f(){o.forEach(function(x){x.textContent=m.matches?x.dataset.full.split(" ")[0]:x.dataset.full})}f();m.addEventListener("change",f)})();</script>
 
 <section class="band top" id="alku">
  <div class="wrap grid">
