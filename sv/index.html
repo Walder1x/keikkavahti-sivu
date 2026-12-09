@@ -206,7 +206,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
  <div class="wrap">
   <h2>Så fungerar det</h2>
   <div class="how">
-   <div><h3>1. Välj bransch och region</h3>El, VVS, bygg eller mark. 1–3 landskap eller hela Finland, beroende på paket.</div>
+   <div><h3>1. Välj bransch och region</h3>El, VVS, bygg eller mark. 1 eller 8 landskap eller hela Finland, beroende på paket.</div>
    <div><h3>2. Bevakaren läser annonserna</h3>Nya upphandlingsannonser gås igenom varje vardag. Planering, konsultering och varuköp sorteras bort.</div>
    <div><h3>3. Uppdraget direkt till dig</h3>Vardagar kl. 5–18 kommer ett nytt uppdrag till din e-post i realtid, oftast inom en halvtimme från publiceringen. Morgonmeddelandet kl. 4 samlar nattens uppdrag.</div>
    <div><h3>4. Du bestämmer</h3>Du öppnar länken, läser anbudsförfrågan och kontaktar beställaren om uppdraget intresserar dig.</div>
@@ -221,7 +221,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <p class="sub">Ingen bindningstid, du kan säga upp när som helst. Priset är slutligt, ingen moms tillkommer.</p>
   <div class="plans">
    <div class="plan"><h3 style="margin:0">Bas</h3><div class="promo">Nya kunder: 1:a månaden <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / mån</div><ul><li>1 bransch</li><li>1 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Välj Bas</a></div>
-   <div class="plan pop"><div class="tag">★ Vi rekommenderar</div><h3 style="margin:0">Utökad</h3><div class="promo">Nya kunder: 1:a månaden <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / mån</div><ul><li>1 bransch</li><li>3 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Välj Utökad</a></div>
+   <div class="plan pop"><div class="tag">★ Vi rekommenderar</div><h3 style="margin:0">Utökad</h3><div class="promo">Nya kunder: 1:a månaden <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / mån</div><ul><li>1 bransch</li><li>8 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Välj Utökad</a></div>
    <div class="plan"><h3 style="margin:0">Hela Finland</h3><div class="promo">Nya kunder: 1:a månaden <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / mån</div><ul><li>Alla branscher</li><li>Hela Finland</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Välj Hela Finland</a></div>
   </div>
  </div>
@@ -312,7 +312,7 @@ const tEl = document.getElementById("trades"), rEl = document.getElementById("re
 tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
 const opts = `<option value="">Hela Finland</option>` + ALL.map(r => `<option>${r}</option>`).join("");
 rEl.innerHTML = opts;
-const PLANS = {perus:{n:"Bas 29,90 € (1:a mån 14,95 €)", tr:1, reg:1}, laaja:{n:"Utökad 49,90 € (1:a mån 24,95 €)", tr:1, reg:3}, koko:{n:"Hela Finland 79,90 € (1:a mån 39,95 €)", tr:4, reg:0}};
+const PLANS = {perus:{n:"Bas 29,90 € (1:a mån 14,95 €)", tr:1, reg:1}, laaja:{n:"Utökad 49,90 € (1:a mån 24,95 €)", tr:1, reg:8}, koko:{n:"Hela Finland 79,90 € (1:a mån 39,95 €)", tr:4, reg:0}};
 // Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "ALOITUS50";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
@@ -326,7 +326,7 @@ function planUI() {
   if (p.tr > 1) fTr.querySelectorAll("input").forEach(i => i.checked = true);
   else { const c = [...fTr.querySelectorAll("input:checked")]; c.slice(1).forEach(i => i.checked = false); }
   document.getElementById("f-reg-w").style.display = p.reg ? "" : "none";
-  document.getElementById("f-reg-l").textContent = p.reg === 1 ? "Landskap (välj 1)" : "Landskap (välj högst 3)";
+  document.getElementById("f-reg-l").textContent = p.reg === 1 ? "Landskap (välj 1)" : "Landskap (välj högst 8)";
   const c = [...fReg.querySelectorAll("input:checked")]; c.slice(p.reg).forEach(i => i.checked = false);
 }
 fPlan.addEventListener("change", planUI);

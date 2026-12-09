@@ -206,7 +206,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
  <div class="wrap">
   <h2>Näin se toimii</h2>
   <div class="how">
-   <div><h3>1. Valitset alan ja alueen</h3>Sähkö, LVI, rakennus tai maanrakennus. 1–3 maakuntaa tai koko Suomi, paketin mukaan.</div>
+   <div><h3>1. Valitset alan ja alueen</h3>Sähkö, LVI, rakennus tai maanrakennus. 1 maakunta, 8 maakuntaa tai koko Suomi, paketin mukaan.</div>
    <div><h3>2. Vahti lukee ilmoitukset</h3>Joka arkiyö uudet hankintailmoitukset käydään läpi. Suunnittelu, konsultointi ja tavarakaupat karsitaan pois.</div>
    <div><h3>3. Keikka heti tietoon</h3>Arkisin klo 5–18 uusi keikka tulee sähköpostiisi reaaliajassa, yleensä puolen tunnin sisällä julkaisusta. Aamuviesti klo 4 kokoaa yön keikat.</div>
    <div><h3>4. Sinä päätät</h3>Avaat linkin, luet tarjouspyynnön ja otat yhteyttä tilaajaan, jos keikka kiinnostaa.</div>
@@ -221,7 +221,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <p class="sub">Ei sitoutumista, lopetat milloin vain. Hinta on lopullinen, arvonlisäveroa ei lisätä.</p>
   <div class="plans">
    <div class="plan"><h3 style="margin:0">Perus</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / kk</div><ul><li>1 ala</li><li>1 maakunta</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Valitse Perus</a></div>
-   <div class="plan pop"><div class="tag">★ Suosittelemme</div><h3 style="margin:0">Laaja</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kk</div><ul><li>1 ala</li><li>3 maakuntaa</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li><li><b>💰 Isot keikat korostettuna</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Valitse Laaja</a></div>
+   <div class="plan pop"><div class="tag">★ Suosittelemme</div><h3 style="margin:0">Laaja</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kk</div><ul><li>1 ala</li><li>8 maakuntaa</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li><li><b>💰 Isot keikat korostettuna</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Valitse Laaja</a></div>
    <div class="plan"><h3 style="margin:0">Koko Suomi</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>Koko Suomi</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li><li><b>💰 Isot keikat korostettuna</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Valitse Koko Suomi</a></div>
   </div>
  </div>
@@ -312,7 +312,7 @@ const tEl = document.getElementById("trades"), rEl = document.getElementById("re
 tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
 const opts = `<option value="">Koko Suomi</option>` + ALL.map(r => `<option>${r}</option>`).join("");
 rEl.innerHTML = opts;
-const PLANS = {perus:{n:"Perus 29,90 € (1. kk 14,95 €)", tr:1, reg:1}, laaja:{n:"Laaja 49,90 € (1. kk 24,95 €)", tr:1, reg:3}, koko:{n:"Koko Suomi 79,90 € (1. kk 39,95 €)", tr:4, reg:0}};
+const PLANS = {perus:{n:"Perus 29,90 € (1. kk 14,95 €)", tr:1, reg:1}, laaja:{n:"Laaja 49,90 € (1. kk 24,95 €)", tr:1, reg:8}, koko:{n:"Koko Suomi 79,90 € (1. kk 39,95 €)", tr:4, reg:0}};
 // Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "ALOITUS50";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
@@ -326,7 +326,7 @@ function planUI() {
   if (p.tr > 1) fTr.querySelectorAll("input").forEach(i => i.checked = true);
   else { const c = [...fTr.querySelectorAll("input:checked")]; c.slice(1).forEach(i => i.checked = false); }
   document.getElementById("f-reg-w").style.display = p.reg ? "" : "none";
-  document.getElementById("f-reg-l").textContent = p.reg === 1 ? "Maakunta (valitse 1)" : "Maakunnat (valitse enintään 3)";
+  document.getElementById("f-reg-l").textContent = p.reg === 1 ? "Maakunta (valitse 1)" : "Maakunnat (valitse enintään 8)";
   const c = [...fReg.querySelectorAll("input:checked")]; c.slice(p.reg).forEach(i => i.checked = false);
 }
 fPlan.addEventListener("change", planUI);

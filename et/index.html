@@ -206,7 +206,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
  <div class="wrap">
   <h2>Kuidas see töötab</h2>
   <div class="how">
-   <div><h3>1. Valid valdkonna ja piirkonna</h3>Elekter, KVVK, ehitus või pinnasetööd. 1–3 maakonda või kogu Soome, olenevalt paketist.</div>
+   <div><h3>1. Valid valdkonna ja piirkonna</h3>Elekter, KVVK, ehitus või pinnasetööd. 1 või 8 maakonda või kogu Soome, olenevalt paketist.</div>
    <div><h3>2. Valvur loeb teated läbi</h3>Uued hanketeated vaadatakse läbi igal tööpäeval. Projekteerimine, konsultatsioonid ja kaubaostud jäetakse välja.</div>
    <div><h3>3. Töö kohe teada</h3>Tööpäeviti kell 5–18 jõuab uus töö reaalajas sinu e-posti, tavaliselt poole tunni jooksul pärast avaldamist. Hommikusõnum kell 4 koondab öised tööd.</div>
    <div><h3>4. Sina otsustad</h3>Avad lingi, loed hankekutse ja võtad tellijaga ühendust, kui töö huvitab.</div>
@@ -221,7 +221,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <p class="sub">Pikaajalist kohustust pole, lõpeta millal tahes. Hind on lõplik, käibemaksu ei lisandu.</p>
   <div class="plans">
    <div class="plan"><h3 style="margin:0">Põhi</h3><div class="promo">Uutele klientidele 1. kuu <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / kuu</div><ul><li>1 valdkond</li><li>1 maakond</li><li>⚡ Uued tööd reaalajas kell 5–18</li><li>Hommikune kokkuvõte kell 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Vali Põhi</a></div>
-   <div class="plan pop"><div class="tag">★ Soovitame</div><h3 style="margin:0">Laiendatud</h3><div class="promo">Uutele klientidele 1. kuu <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kuu</div><ul><li>1 valdkond</li><li>3 maakonda</li><li>⚡ Uued tööd reaalajas kell 5–18</li><li>Hommikune kokkuvõte kell 4</li><li><b>💰 Suured tööd esile tõstetud</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Vali Laiendatud</a></div>
+   <div class="plan pop"><div class="tag">★ Soovitame</div><h3 style="margin:0">Laiendatud</h3><div class="promo">Uutele klientidele 1. kuu <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kuu</div><ul><li>1 valdkond</li><li>8 maakonda</li><li>⚡ Uued tööd reaalajas kell 5–18</li><li>Hommikune kokkuvõte kell 4</li><li><b>💰 Suured tööd esile tõstetud</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Vali Laiendatud</a></div>
    <div class="plan"><h3 style="margin:0">Kogu Soome</h3><div class="promo">Uutele klientidele 1. kuu <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / kuu</div><ul><li>Kõik valdkonnad</li><li>Kogu Soome</li><li>⚡ Uued tööd reaalajas kell 5–18</li><li>Hommikune kokkuvõte kell 4</li><li><b>💰 Suured tööd esile tõstetud</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Vali Kogu Soome</a></div>
   </div>
  </div>
@@ -312,7 +312,7 @@ const tEl = document.getElementById("trades"), rEl = document.getElementById("re
 tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
 const opts = `<option value="">Kogu Soome</option>` + ALL.map(r => `<option>${r}</option>`).join("");
 rEl.innerHTML = opts;
-const PLANS = {perus:{n:"Põhi 29,90 € (1. kuu 14,95 €)", tr:1, reg:1}, laaja:{n:"Laiendatud 49,90 € (1. kuu 24,95 €)", tr:1, reg:3}, koko:{n:"Kogu Soome 79,90 € (1. kuu 39,95 €)", tr:4, reg:0}};
+const PLANS = {perus:{n:"Põhi 29,90 € (1. kuu 14,95 €)", tr:1, reg:1}, laaja:{n:"Laiendatud 49,90 € (1. kuu 24,95 €)", tr:1, reg:8}, koko:{n:"Kogu Soome 79,90 € (1. kuu 39,95 €)", tr:4, reg:0}};
 // Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "ALOITUS50";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
@@ -326,7 +326,7 @@ function planUI() {
   if (p.tr > 1) fTr.querySelectorAll("input").forEach(i => i.checked = true);
   else { const c = [...fTr.querySelectorAll("input:checked")]; c.slice(1).forEach(i => i.checked = false); }
   document.getElementById("f-reg-w").style.display = p.reg ? "" : "none";
-  document.getElementById("f-reg-l").textContent = p.reg === 1 ? "Maakond (vali 1)" : "Maakonnad (vali kuni 3)";
+  document.getElementById("f-reg-l").textContent = p.reg === 1 ? "Maakond (vali 1)" : "Maakonnad (vali kuni 8)";
   const c = [...fReg.querySelectorAll("input:checked")]; c.slice(p.reg).forEach(i => i.checked = false);
 }
 fPlan.addEventListener("change", planUI);
