@@ -297,7 +297,7 @@ const FORM_URL = "https://07c277bd.sibforms.com/serve/MUIFAJQjQQvfUUxiCCXgEfoP7T
 // Taloyhtiöiden tarjouspyyntölomakkeen osoite Brevossa. Tyhjä = osio piilossa.
 const REQ_URL = "https://07c277bd.sibforms.com/serve/MUIFAEk48oLlsy-fVTAcY0OSZWpbIV5AAdvlvs4Dg_PFzyclM7D_zh-gqmbln6r-uOUUcr3f9L-3F67h_E633-c-H1jfZjGKtDmqZZXxUtcYYEWCqKoDF8oQsKY9Mw3LNGr2JtQLjTcECETyPod2ngwzrDDF41tGJahpfkUNgZfbOnJAGrj93vaCB1pkcZ7DqSLF-dbklNHDHVcaAA==";
 // Stripe-maksulinkit paketeittain. Tyhjä = ei korttimaksua, tilaus laskutetaan.
-const PAY_LIVE = {perus:"", laaja:"", koko:""};
+const PAY_LIVE = {perus:"https://buy.stripe.com/9B67sK7036Rm3DE8yn0Ny01", laaja:"https://buy.stripe.com/eVq8wO98b0sYfmm4i70Ny02", koko:"https://buy.stripe.com/6oU7sK847ejOb6629Z0Ny00"};
 // Testilinkit (Stripe sandbox): käytössä vain osoitteella keikkavahti.fi/?testimaksu
 const PAY_TEST = {perus:"https://buy.stripe.com/test_00w3cu970csc6pi4Np7bW00", laaja:"https://buy.stripe.com/test_4gMfZg3MGfEoaFy6Vx7bW01", koko:"https://buy.stripe.com/test_fZu8wObf877SfZScfR7bW02"};
 const PAY = location.search.includes("testimaksu") ? PAY_TEST : PAY_LIVE;
