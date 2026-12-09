@@ -221,8 +221,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <p class="sub">No commitment, cancel any time. The price is final, no VAT is added.</p>
   <div class="plans">
    <div class="plan"><h3 style="margin:0">Basic</h3><div class="promo">New customers: 1st month <b>€14.95</b> (-50 %)</div><div><span class="big">€29.90</span> / month</div><ul><li>1 trade</li><li>1 region</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Choose Basic</a></div>
-   <div class="plan"><h3 style="margin:0">Extended</h3><div class="promo">New customers: 1st month <b>€24.95</b> (-50 %)</div><div><span class="big">€49.90</span> / month</div><ul><li>1 trade</li><li>3 regions</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li><li><b>💰 Big jobs highlighted</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Choose Extended</a></div>
-   <div class="plan pop"><div class="tag">★ Recommended</div><h3 style="margin:0">All of Finland</h3><div class="promo">New customers: 1st month <b>€39.95</b> (-50 %)</div><div><span class="big">€79.90</span> / month</div><ul><li>All trades</li><li>All of Finland</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li><li><b>💰 Big jobs highlighted</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Choose All of Finland</a></div>
+   <div class="plan pop"><div class="tag">★ Recommended</div><h3 style="margin:0">Extended</h3><div class="promo">New customers: 1st month <b>€24.95</b> (-50 %)</div><div><span class="big">€49.90</span> / month</div><ul><li>1 trade</li><li>3 regions</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li><li><b>💰 Big jobs highlighted</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Choose Extended</a></div>
+   <div class="plan"><h3 style="margin:0">All of Finland</h3><div class="promo">New customers: 1st month <b>€39.95</b> (-50 %)</div><div><span class="big">€79.90</span> / month</div><ul><li>All trades</li><li>All of Finland</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li><li><b>💰 Big jobs highlighted</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Choose All of Finland</a></div>
   </div>
  </div>
 </section>
@@ -316,7 +316,7 @@ const PLANS = {perus:{n:"Basic €29.90 (1st month €14.95)", tr:1, reg:1}, laa
 // Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "ALOITUS50";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
-fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "koko" ? " checked" : ""}>${v.n}</label>`).join("");
+fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "laaja" ? " checked" : ""}>${v.n}</label>`).join("");
 fTr.innerHTML = Object.entries(TR).map(([k,v]) => `<label><input type="checkbox" name="trades" value="${k}">${v}</label>`).join("");
 fReg.innerHTML = ALL.map(r => `<label><input type="checkbox" name="regions" value="${r}">${r}</label>`).join("");
 const plan = () => PLANS[document.querySelector("input[name=plan]:checked").value];

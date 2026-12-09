@@ -221,8 +221,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <p class="sub">Ingen bindningstid, du kan säga upp när som helst. Priset är slutligt, ingen moms tillkommer.</p>
   <div class="plans">
    <div class="plan"><h3 style="margin:0">Bas</h3><div class="promo">Nya kunder: 1:a månaden <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / mån</div><ul><li>1 bransch</li><li>1 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Välj Bas</a></div>
-   <div class="plan"><h3 style="margin:0">Utökad</h3><div class="promo">Nya kunder: 1:a månaden <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / mån</div><ul><li>1 bransch</li><li>3 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Välj Utökad</a></div>
-   <div class="plan pop"><div class="tag">★ Vi rekommenderar</div><h3 style="margin:0">Hela Finland</h3><div class="promo">Nya kunder: 1:a månaden <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / mån</div><ul><li>Alla branscher</li><li>Hela Finland</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Välj Hela Finland</a></div>
+   <div class="plan pop"><div class="tag">★ Vi rekommenderar</div><h3 style="margin:0">Utökad</h3><div class="promo">Nya kunder: 1:a månaden <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / mån</div><ul><li>1 bransch</li><li>3 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Välj Utökad</a></div>
+   <div class="plan"><h3 style="margin:0">Hela Finland</h3><div class="promo">Nya kunder: 1:a månaden <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / mån</div><ul><li>Alla branscher</li><li>Hela Finland</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Välj Hela Finland</a></div>
   </div>
  </div>
 </section>
@@ -316,7 +316,7 @@ const PLANS = {perus:{n:"Bas 29,90 € (1:a mån 14,95 €)", tr:1, reg:1}, laaj
 // Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "ALOITUS50";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
-fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "koko" ? " checked" : ""}>${v.n}</label>`).join("");
+fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "laaja" ? " checked" : ""}>${v.n}</label>`).join("");
 fTr.innerHTML = Object.entries(TR).map(([k,v]) => `<label><input type="checkbox" name="trades" value="${k}">${v}</label>`).join("");
 fReg.innerHTML = ALL.map(r => `<label><input type="checkbox" name="regions" value="${r}">${r}</label>`).join("");
 const plan = () => PLANS[document.querySelector("input[name=plan]:checked").value];
