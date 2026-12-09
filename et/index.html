@@ -221,7 +221,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <p class="sub">Pikaajalist kohustust pole, lõpeta millal tahes. Hind on lõplik, käibemaksu ei lisandu.</p>
   <div class="plans">
    <div class="plan"><h3 style="margin:0">Põhi</h3><div class="promo">Uutele klientidele 1. kuu <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / kuu</div><ul><li>1 valdkond</li><li>1 maakond</li><li>⚡ Uued tööd reaalajas kell 5–18</li><li>Hommikune kokkuvõte kell 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Vali Põhi</a></div>
-   <div class="plan"><h3 style="margin:0">Laiendatud</h3><div class="promo">Uutele klientidele 1. kuu <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kuu</div><ul><li>Kõik valdkonnad</li><li>3 maakonda</li><li>⚡ Uued tööd reaalajas kell 5–18</li><li>Hommikune kokkuvõte kell 4</li><li><b>💰 Suured tööd esile tõstetud</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Vali Laiendatud</a></div>
+   <div class="plan"><h3 style="margin:0">Laiendatud</h3><div class="promo">Uutele klientidele 1. kuu <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kuu</div><ul><li>1 valdkond</li><li>3 maakonda</li><li>⚡ Uued tööd reaalajas kell 5–18</li><li>Hommikune kokkuvõte kell 4</li><li><b>💰 Suured tööd esile tõstetud</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Vali Laiendatud</a></div>
    <div class="plan pop"><div class="tag">★ Soovitame</div><h3 style="margin:0">Kogu Soome</h3><div class="promo">Uutele klientidele 1. kuu <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / kuu</div><ul><li>Kõik valdkonnad</li><li>Kogu Soome</li><li>⚡ Uued tööd reaalajas kell 5–18</li><li>Hommikune kokkuvõte kell 4</li><li><b>💰 Suured tööd esile tõstetud</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Vali Kogu Soome</a></div>
   </div>
  </div>
@@ -312,7 +312,7 @@ const tEl = document.getElementById("trades"), rEl = document.getElementById("re
 tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
 const opts = `<option value="">Kogu Soome</option>` + ALL.map(r => `<option>${r}</option>`).join("");
 rEl.innerHTML = opts;
-const PLANS = {perus:{n:"Põhi 29,90 € (1. kuu 14,95 €)", tr:1, reg:1}, laaja:{n:"Laiendatud 49,90 € (1. kuu 24,95 €)", tr:4, reg:3}, koko:{n:"Kogu Soome 79,90 € (1. kuu 39,95 €)", tr:4, reg:0}};
+const PLANS = {perus:{n:"Põhi 29,90 € (1. kuu 14,95 €)", tr:1, reg:1}, laaja:{n:"Laiendatud 49,90 € (1. kuu 24,95 €)", tr:1, reg:3}, koko:{n:"Kogu Soome 79,90 € (1. kuu 39,95 €)", tr:4, reg:0}};
 // Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
