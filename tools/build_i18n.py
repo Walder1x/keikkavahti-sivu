@@ -129,6 +129,7 @@ T = [
  # --- tilauslomake ---
  ('Uudet keikat alkavat tulla heti seuraavana arkipäivänä. Maksa kortilla tai laskulla.', 'New jobs start arriving on the next working day. Pay by card or invoice.', 'Nya uppdrag börjar komma redan nästa vardag. Betala med kort eller faktura.', 'Uued tööd hakkavad saabuma juba järgmisel tööpäeval. Maksa kaardiga või arvega.'),
  ('>Yrityksen nimi<', '>Company name<', '>Företagets namn<', '>Ettevõtte nimi<'),
+ ('>Sähköposti, johon keikat lähetetään</label>', '>Email where jobs will be sent</label>', '>E-post dit uppdragen skickas</label>', '>E-post, kuhu tööd saadetakse</label>'),
  ('>Sähköposti</label>', '>Email</label>', '>E-post</label>', '>E-post</label>'),
  ('>Puhelin (vapaaehtoinen)<', '>Phone (optional)<', '>Telefon (valfritt)<', '>Telefon (vabatahtlik)<'),
  ('<label>Paketti</label>', '<label>Plan</label>', '<label>Paket</label>', '<label>Pakett</label>'),
