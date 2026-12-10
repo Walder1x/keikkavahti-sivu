@@ -157,7 +157,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
  <div class="wrap grid">
   <div>
    <div class="rt">⚡ Nya uppdrag i realtid kl. 5–18</div>
-   <a class="offer-pill" href="#hinnat">🎉 Nya kunder: första månaden -50 %</a>
+   <a class="offer-pill" href="#hinnat">🎉 Nya kunder: 3 mån -50 %</a>
    <h1>Offentliga entreprenader och uppdrag direkt till din telefon</h1>
    <p class="lead">Keikkavahti bevakar anbudsförfrågningar från finländska kommuner och staten och skickar nya uppdrag direkt till dig i realtid vardagar kl. 5–18 (finsk tid), bara för din bransch och region. Ett morgonmeddelande kl. 4 samlar det som kommit under natten. Inget onödigt letande, inga förmedlingsavgifter. Upphandlingsannonserna är på finska.</p>
    <div class="lbl">Testa: vilken är din bransch?</div>
@@ -217,12 +217,12 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band dark" id="hinnat">
  <div class="wrap">
   <h2>Priser</h2>
-  <div class="offer">🎉 <b>Erbjudande för nya kunder:</b> första månaden till halva priset (-50 %). Rabatten dras av från den första fakturan eller betalningen.</div>
+  <div class="offer">🎉 <b>Erbjudande för nya kunder:</b> de tre första månaderna till halva priset (-50 %). Rabatten dras av från de tre första fakturorna eller betalningarna.</div>
   <p class="sub">Ingen bindningstid, du kan säga upp när som helst. Priset är slutligt, ingen moms tillkommer.</p>
   <div class="plans">
-   <div class="plan"><h3 style="margin:0">Bas</h3><div class="promo">Nya kunder: 1:a månaden <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / mån</div><ul><li>1 bransch</li><li>1 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Välj Bas</a></div>
-   <div class="plan pop"><div class="tag">★ Vi rekommenderar</div><h3 style="margin:0">Utökad</h3><div class="promo">Nya kunder: 1:a månaden <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / mån</div><ul><li>1 bransch</li><li>5 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Välj Utökad</a></div>
-   <div class="plan"><h3 style="margin:0">Hela Finland</h3><div class="promo">Nya kunder: 1:a månaden <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / mån</div><ul><li>Alla branscher</li><li>Hela Finland</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Välj Hela Finland</a></div>
+   <div class="plan"><h3 style="margin:0">Bas</h3><div class="promo">Nya kunder: första 3 mån <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / mån</div><ul><li>1 bransch</li><li>1 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Välj Bas</a></div>
+   <div class="plan pop"><div class="tag">★ Vi rekommenderar</div><h3 style="margin:0">Utökad</h3><div class="promo">Nya kunder: första 3 mån <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / mån</div><ul><li>1 bransch</li><li>5 landskap</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Välj Utökad</a></div>
+   <div class="plan"><h3 style="margin:0">Hela Finland</h3><div class="promo">Nya kunder: första 3 mån <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / mån</div><ul><li>Alla branscher</li><li>Hela Finland</li><li>⚡ Nya uppdrag i realtid kl. 5–18</li><li>Morgonsammanfattning kl. 4</li><li><b>💰 Stora uppdrag framhävda</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Välj Hela Finland</a></div>
   </div>
  </div>
 </section>
@@ -312,8 +312,8 @@ const tEl = document.getElementById("trades"), rEl = document.getElementById("re
 tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
 const opts = `<option value="">Hela Finland</option>` + ALL.map(r => `<option>${r}</option>`).join("");
 rEl.innerHTML = opts;
-const PLANS = {perus:{n:"Bas 29,90 € (1:a mån 14,95 €)", tr:1, reg:1}, laaja:{n:"Utökad 49,90 € (1:a mån 24,95 €)", tr:1, reg:5}, koko:{n:"Hela Finland 79,90 € (1:a mån 39,95 €)", tr:4, reg:0}};
-// Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
+const PLANS = {perus:{n:"Bas 29,90 € (mån 1–3 14,95 €)", tr:1, reg:1}, laaja:{n:"Utökad 49,90 € (mån 1–3 24,95 €)", tr:1, reg:5}, koko:{n:"Hela Finland 79,90 € (mån 1–3 39,95 €)", tr:4, reg:0}};
+// Stripen kampanjakoodi (-50 % kolme ensimmäistä kuukautta). Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "ALOITUS50";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
 fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "laaja" ? " checked" : ""}>${v.n}</label>`).join("");

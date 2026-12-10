@@ -157,7 +157,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
  <div class="wrap grid">
   <div>
    <div class="rt">⚡ Uudet keikat reaaliajassa klo 5–18</div>
-   <a class="offer-pill" href="#hinnat">🎉 Uusille asiakkaille 1. kuukausi -50 %</a>
+   <a class="offer-pill" href="#hinnat">🎉 Uusille asiakkaille 3 kk -50 %</a>
    <h1>Julkiset urakat ja keikat heti puhelimeesi</h1>
    <p class="lead">Keikkavahti seuraa kuntien ja valtion tarjouspyyntöjä ja lähettää uudet keikat suoraan sinulle reaaliajassa arkisin klo 5–18, vain sinun alasi ja alueesi. Aamuviesti klo 4 kokoaa yön aikana tulleet. Ei turhaa selaamista, ei välityspalkkioita.</p>
    <div class="lbl">Kokeile: mikä on alasi?</div>
@@ -217,12 +217,12 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band dark" id="hinnat">
  <div class="wrap">
   <h2>Hinnat</h2>
-  <div class="offer">🎉 <b>Tarjous uusille asiakkaille:</b> ensimmäinen kuukausi puoleen hintaan (-50 %). Alennus vähennetään ensimmäisestä laskusta tai maksusta.</div>
+  <div class="offer">🎉 <b>Tarjous uusille asiakkaille:</b> kolme ensimmäistä kuukautta puoleen hintaan (-50 %). Alennus vähennetään kolmesta ensimmäisestä laskusta tai maksusta.</div>
   <p class="sub">Ei sitoutumista, lopetat milloin vain. Hinta on lopullinen, arvonlisäveroa ei lisätä.</p>
   <div class="plans">
-   <div class="plan"><h3 style="margin:0">Perus</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / kk</div><ul><li>1 ala</li><li>1 maakunta</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Valitse Perus</a></div>
-   <div class="plan pop"><div class="tag">★ Suosittelemme</div><h3 style="margin:0">Laaja</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kk</div><ul><li>1 ala</li><li>5 maakuntaa</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li><li><b>💰 Isot keikat korostettuna</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Valitse Laaja</a></div>
-   <div class="plan"><h3 style="margin:0">Koko Suomi</h3><div class="promo">Uusille asiakkaille 1. kuukausi <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>Koko Suomi</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li><li><b>💰 Isot keikat korostettuna</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Valitse Koko Suomi</a></div>
+   <div class="plan"><h3 style="margin:0">Perus</h3><div class="promo">Uusille asiakkaille 3 ensimmäistä kk <b>14,95 €</b> (-50 %)</div><div><span class="big">29,90 €</span> / kk</div><ul><li>1 ala</li><li>1 maakunta</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Valitse Perus</a></div>
+   <div class="plan pop"><div class="tag">★ Suosittelemme</div><h3 style="margin:0">Laaja</h3><div class="promo">Uusille asiakkaille 3 ensimmäistä kk <b>24,95 €</b> (-50 %)</div><div><span class="big">49,90 €</span> / kk</div><ul><li>1 ala</li><li>5 maakuntaa</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li><li><b>💰 Isot keikat korostettuna</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Valitse Laaja</a></div>
+   <div class="plan"><h3 style="margin:0">Koko Suomi</h3><div class="promo">Uusille asiakkaille 3 ensimmäistä kk <b>39,95 €</b> (-50 %)</div><div><span class="big">79,90 €</span> / kk</div><ul><li>Kaikki alat</li><li>Koko Suomi</li><li>⚡ Uudet keikat reaaliajassa klo 5–18</li><li>Aamuyhteenveto klo 4</li><li><b>💰 Isot keikat korostettuna</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Valitse Koko Suomi</a></div>
   </div>
  </div>
 </section>
@@ -312,8 +312,8 @@ const tEl = document.getElementById("trades"), rEl = document.getElementById("re
 tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
 const opts = `<option value="">Koko Suomi</option>` + ALL.map(r => `<option>${r}</option>`).join("");
 rEl.innerHTML = opts;
-const PLANS = {perus:{n:"Perus 29,90 € (1. kk 14,95 €)", tr:1, reg:1}, laaja:{n:"Laaja 49,90 € (1. kk 24,95 €)", tr:1, reg:5}, koko:{n:"Koko Suomi 79,90 € (1. kk 39,95 €)", tr:4, reg:0}};
-// Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
+const PLANS = {perus:{n:"Perus 29,90 € (1.–3. kk 14,95 €)", tr:1, reg:1}, laaja:{n:"Laaja 49,90 € (1.–3. kk 24,95 €)", tr:1, reg:5}, koko:{n:"Koko Suomi 79,90 € (1.–3. kk 39,95 €)", tr:4, reg:0}};
+// Stripen kampanjakoodi (-50 % kolme ensimmäistä kuukautta). Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "ALOITUS50";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
 fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "laaja" ? " checked" : ""}>${v.n}</label>`).join("");

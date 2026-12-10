@@ -157,7 +157,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
  <div class="wrap grid">
   <div>
    <div class="rt">⚡ New jobs in real time 5 am–6 pm</div>
-   <a class="offer-pill" href="#hinnat">🎉 New customers: first month -50 %</a>
+   <a class="offer-pill" href="#hinnat">🎉 New customers: 3 months -50 %</a>
    <h1>Public contracts and jobs straight to your phone</h1>
    <p class="lead">Keikkavahti monitors calls for tenders from Finnish municipalities and the state and sends new jobs straight to you in real time on weekdays 5 am–6 pm (Finnish time), only for your trade and region. A morning message at 4 am collects the ones that came in overnight. No endless browsing, no commission. The tender notices are in Finnish.</p>
    <div class="lbl">Try it: what is your trade?</div>
@@ -217,12 +217,12 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <section class="band dark" id="hinnat">
  <div class="wrap">
   <h2>Pricing</h2>
-  <div class="offer">🎉 <b>Offer for new customers:</b> first month at half price (-50 %). The discount is deducted from the first invoice or payment.</div>
+  <div class="offer">🎉 <b>Offer for new customers:</b> first three months at half price (-50 %). The discount is deducted from the first three invoices or payments.</div>
   <p class="sub">No commitment, cancel any time. The price is final, no VAT is added.</p>
   <div class="plans">
-   <div class="plan"><h3 style="margin:0">Basic</h3><div class="promo">New customers: 1st month <b>€14.95</b> (-50 %)</div><div><span class="big">€29.90</span> / month</div><ul><li>1 trade</li><li>1 region</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Choose Basic</a></div>
-   <div class="plan pop"><div class="tag">★ Recommended</div><h3 style="margin:0">Extended</h3><div class="promo">New customers: 1st month <b>€24.95</b> (-50 %)</div><div><span class="big">€49.90</span> / month</div><ul><li>1 trade</li><li>5 regions</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li><li><b>💰 Big jobs highlighted</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Choose Extended</a></div>
-   <div class="plan"><h3 style="margin:0">All of Finland</h3><div class="promo">New customers: 1st month <b>€39.95</b> (-50 %)</div><div><span class="big">€79.90</span> / month</div><ul><li>All trades</li><li>All of Finland</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li><li><b>💰 Big jobs highlighted</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Choose All of Finland</a></div>
+   <div class="plan"><h3 style="margin:0">Basic</h3><div class="promo">New customers: first 3 months <b>€14.95</b> (-50 %)</div><div><span class="big">€29.90</span> / month</div><ul><li>1 trade</li><li>1 region</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li></ul><a class="btn" href="#tilaa" data-plan="perus" style="margin-top:auto">Choose Basic</a></div>
+   <div class="plan pop"><div class="tag">★ Recommended</div><h3 style="margin:0">Extended</h3><div class="promo">New customers: first 3 months <b>€24.95</b> (-50 %)</div><div><span class="big">€49.90</span> / month</div><ul><li>1 trade</li><li>5 regions</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li><li><b>💰 Big jobs highlighted</b></li></ul><a class="btn" href="#tilaa" data-plan="laaja" style="margin-top:auto">Choose Extended</a></div>
+   <div class="plan"><h3 style="margin:0">All of Finland</h3><div class="promo">New customers: first 3 months <b>€39.95</b> (-50 %)</div><div><span class="big">€79.90</span> / month</div><ul><li>All trades</li><li>All of Finland</li><li>⚡ New jobs in real time 5 am–6 pm</li><li>Morning summary at 4 am</li><li><b>💰 Big jobs highlighted</b></li></ul><a class="btn" href="#tilaa" data-plan="koko" style="margin-top:auto">Choose All of Finland</a></div>
   </div>
  </div>
 </section>
@@ -312,8 +312,8 @@ const tEl = document.getElementById("trades"), rEl = document.getElementById("re
 tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
 const opts = `<option value="">All of Finland</option>` + ALL.map(r => `<option>${r}</option>`).join("");
 rEl.innerHTML = opts;
-const PLANS = {perus:{n:"Basic €29.90 (1st month €14.95)", tr:1, reg:1}, laaja:{n:"Extended €49.90 (1st month €24.95)", tr:1, reg:5}, koko:{n:"All of Finland €79.90 (1st month €39.95)", tr:4, reg:0}};
-// Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
+const PLANS = {perus:{n:"Basic €29.90 (months 1–3 €14.95)", tr:1, reg:1}, laaja:{n:"Extended €49.90 (months 1–3 €24.95)", tr:1, reg:5}, koko:{n:"All of Finland €79.90 (months 1–3 €39.95)", tr:4, reg:0}};
+// Stripen kampanjakoodi (-50 % kolme ensimmäistä kuukautta). Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "ALOITUS50";
 const fPlan = document.getElementById("f-plan"), fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
 fPlan.innerHTML = Object.entries(PLANS).map(([k,v]) => `<label><input type="radio" name="plan" value="${k}"${k === "laaja" ? " checked" : ""}>${v.n}</label>`).join("");
