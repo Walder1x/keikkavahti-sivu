@@ -310,7 +310,7 @@ tEl.innerHTML = Object.entries(TR).map(([k,v]) => `<button class="chip" type="bu
 const opts = `<option value="">All of Finland</option>` + ALL.map(r => `<option>${r}</option>`).join("");
 rEl.innerHTML = opts;
 const PLANS = {keikkavahti:{n:"Keikkavahti €12.90 / month"}};
-// Stripen kampanjakoodi (-50 % ensimmäinen kuukausi). Tyhjä = ei koodia maksusivulla.
+// Stripen kampanjakoodi. Tyhjä = ei koodia maksusivulla.
 const PROMO_CODE = "";
 const fTr = document.getElementById("f-tr"), fReg = document.getElementById("f-reg");
 fTr.innerHTML = Object.entries(TR).map(([k,v]) => `<label><input type="checkbox" name="trades" value="${k}">${v}</label>`).join("");
