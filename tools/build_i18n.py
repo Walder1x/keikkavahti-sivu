@@ -125,7 +125,6 @@ T = [
  ('>Valitse Perus<', '>Choose Basic<', '>Välj Bas<', '>Vali Põhi<'),
  ('>Valitse Laaja<', '>Choose Extended<', '>Välj Utökad<', '>Vali Laiendatud<'),
  ('>Valitse Koko Suomi<', '>Choose All of Finland<', '>Välj Hela Finland<', '>Vali Kogu Soome<'),
- ('★ Suosittelemme', '★ Recommended', '★ Vi rekommenderar', '★ Soovitame'),
  # --- tilauslomake ---
  ('Uudet keikat alkavat tulla heti seuraavana arkipäivänä. Maksa kortilla tai laskulla.', 'New jobs start arriving on the next working day. Pay by card or invoice.', 'Nya uppdrag börjar komma redan nästa vardag. Betala med kort eller faktura.', 'Uued tööd hakkavad saabuma juba järgmisel tööpäeval. Maksa kaardiga või arvega.'),
  ('>Yrityksen nimi<', '>Company name<', '>Företagets namn<', '>Ettevõtte nimi<'),
