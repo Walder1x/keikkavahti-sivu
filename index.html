@@ -151,7 +151,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#alku"><img src="logo.png" alt="" width="48" height="32">Keikkavahti</a><div class="links"><a href="#keikat">Keikat</a><a href="#hinnat">Hinnat</a><a href="#kysymykset">Kysymykset</a><a href="#taloyhtiot" id="nav-tp" hidden>Taloyhtiöille</a><a href="#yhteys">Yhteystiedot</a><a class="cta" href="#tilaa">Tilaa</a><select class="lang" aria-label="Kieli" onchange="location.href=this.value"><option value="/" selected>FI · Suomi</option><option value="/en/">EN · English</option><option value="/sv/">SV · Svenska</option><option value="/et/">ET · Eesti</option></select></div></div></nav><script>(function(){var m=window.matchMedia("(max-width:760px)"),o=document.querySelectorAll("nav select.lang option");o.forEach(function(x){x.dataset.full=x.textContent});function f(){o.forEach(function(x){x.textContent=m.matches?x.dataset.full.split(" ")[0]:x.dataset.full})}f();m.addEventListener("change",f)})();</script>
+<nav><div class="wrap"><a class="logo" href="#alku"><img src="logo.png" alt="" width="48" height="32">Keikkavahti</a><div class="links"><a href="#hinnat">Hinnat</a><a href="#kysymykset">Kysymykset</a><a href="#taloyhtiot" id="nav-tp" hidden>Taloyhtiöille</a><a href="#yhteys">Yhteystiedot</a><a class="cta" href="#tilaa">Tilaa</a><select class="lang" aria-label="Kieli" onchange="location.href=this.value"><option value="/" selected>FI · Suomi</option><option value="/en/">EN · English</option><option value="/sv/">SV · Svenska</option><option value="/et/">ET · Eesti</option></select></div></div></nav><script>(function(){var m=window.matchMedia("(max-width:760px)"),o=document.querySelectorAll("nav select.lang option");o.forEach(function(x){x.dataset.full=x.textContent});function f(){o.forEach(function(x){x.textContent=m.matches?x.dataset.full.split(" ")[0]:x.dataset.full})}f();m.addEventListener("change",f)})();</script>
 
 <section class="band top" id="alku">
  <div class="wrap grid">
@@ -185,20 +185,11 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <h2>Neljä alaa, yksi vahti</h2>
   <p class="sub">Valitse oma alasi, niin näet sen keikat. Vahti seuraa niitä puolestasi koko päivän.</p>
   <div class="trades">
-   <a class="trade" href="#keikat" data-tr="sahko"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&h=560&fit=crop&auto=format&q=70" alt="Sähköasentaja kypärä päässä työssä" loading="lazy" width="800" height="560"><span><b>Sähkö</b>Sähköurakat, valaistus, keskukset, automaatio</span></a>
-   <a class="trade" href="#keikat" data-tr="lvi"><img src="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?w=800&h=560&fit=crop&auto=format&q=70" alt="Putkiasentaja korjaa putkea" loading="lazy" width="800" height="560"><span><b>LVI</b>Putki-, lämmitys-, ilmanvaihto- ja vesityöt</span></a>
-   <a class="trade" href="#keikat" data-tr="rakennus"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&h=560&fit=crop&auto=format&q=70" alt="Rakennusmies sahaa puutavaraa työmaalla" loading="lazy" width="800" height="560"><span><b>Rakennus</b>Talonrakennus, korjaukset ja saneeraukset</span></a>
-   <a class="trade" href="#keikat" data-tr="maa"><img src="https://images.unsplash.com/photo-1783753445323-5cb1ad4fe2fc?w=800&h=560&fit=crop&auto=format&q=70" alt="Keltainen kaivinkone työmaalla" loading="lazy" width="800" height="560"><span><b>Maanrakennus</b>Kaivuut, kadut, kunnallistekniikka ja infra</span></a>
+   <a class="trade" href="#alku" data-tr="sahko"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&h=560&fit=crop&auto=format&q=70" alt="Sähköasentaja kypärä päässä työssä" loading="lazy" width="800" height="560"><span><b>Sähkö</b>Sähköurakat, valaistus, keskukset, automaatio</span></a>
+   <a class="trade" href="#alku" data-tr="lvi"><img src="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?w=800&h=560&fit=crop&auto=format&q=70" alt="Putkiasentaja korjaa putkea" loading="lazy" width="800" height="560"><span><b>LVI</b>Putki-, lämmitys-, ilmanvaihto- ja vesityöt</span></a>
+   <a class="trade" href="#alku" data-tr="rakennus"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&h=560&fit=crop&auto=format&q=70" alt="Rakennusmies sahaa puutavaraa työmaalla" loading="lazy" width="800" height="560"><span><b>Rakennus</b>Talonrakennus, korjaukset ja saneeraukset</span></a>
+   <a class="trade" href="#alku" data-tr="maa"><img src="https://images.unsplash.com/photo-1783753445323-5cb1ad4fe2fc?w=800&h=560&fit=crop&auto=format&q=70" alt="Keltainen kaivinkone työmaalla" loading="lazy" width="800" height="560"><span><b>Maanrakennus</b>Kaivuut, kadut, kunnallistekniikka ja infra</span></a>
   </div>
- </div>
-</section>
-
-<section class="band" id="keikat">
- <div class="wrap">
-  <h2 id="listTitle">Keikat</h2>
-  <p class="sub">Oikeita, auki olevia julkisia tarjouspyyntöjä ja urakoita Hilmasta: sähköurakoita, LVI-urakoita, rakennus- ja saneerausurakoita sekä maanrakennustöitä kunnilta, kaupungeilta, hyvinvointialueilta ja vuokrataloyhtiöiltä. Julkaistu viimeisen viikon aikana. Yhden näet tässä kokonaan. Tilaajana näet kaikki, ja linkki vie suoraan ilmoitukseen, josta löytyvät tarjouspyyntö ja tilaajan yhteystiedot.</p>
-  <div class="cards" id="cards"></div>
-  <div class="center"><a class="btn alt" id="moreBtn" href="#tilaa">Tilaa ja näe kaikki keikat</a></div>
  </div>
 </section>
 
@@ -391,6 +382,7 @@ function render() {
   startTicker(m, hd);
   const soon = m.filter(j => days(j.dl) <= 14).length;
   document.getElementById("stats").innerHTML = `<div><b>${m.length}</b>keikkaa viikossa valinnoillasi</div><div><b>${soon}</b>määräaika 2 vk sisällä</div>`;
+  if (!document.getElementById("cards")) return;
   document.getElementById("listTitle").textContent = `${m.length} keikkaa tällä viikolla: ${trs}, ${area}`;
   const FREE = 1, shown = m.slice(0, 6), mb = document.getElementById("moreBtn");
   mb.style.display = m.length > FREE ? "" : "none";

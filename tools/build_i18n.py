@@ -40,8 +40,7 @@ T = [
  ('<option value="/sv/">', '<option value="/sv/">', '<option value="/sv/" selected>', '<option value="/sv/">'),
  ('<option value="/et/">', '<option value="/et/">', '<option value="/et/">', '<option value="/et/" selected>'),
  # --- nav ---
- ('<a href="#keikat">Keikat</a>', '<a href="#keikat">Jobs</a>', '<a href="#keikat">Uppdrag</a>', '<a href="#keikat">Tööd</a>'),
- ('<a href="#hinnat">Hinnat</a>', '<a href="#hinnat">Pricing</a>', '<a href="#hinnat">Priser</a>', '<a href="#hinnat">Hinnad</a>'),
+  ('<a href="#hinnat">Hinnat</a>', '<a href="#hinnat">Pricing</a>', '<a href="#hinnat">Priser</a>', '<a href="#hinnat">Hinnad</a>'),
  ('<a href="#kysymykset">Kysymykset</a>', '<a href="#kysymykset">FAQ</a>', '<a href="#kysymykset">Frågor</a>', '<a href="#kysymykset">KKK</a>'),
  ('hidden>Taloyhtiöille</a>', 'hidden>For housing companies</a>', 'hidden>För bostadsbolag</a>', 'hidden>Korteühistutele</a>'),
  ('<a href="#yhteys">Yhteystiedot</a>', '<a href="#yhteys">Contact</a>', '<a href="#yhteys">Kontakt</a>', '<a href="#yhteys">Kontakt</a>'),
@@ -72,13 +71,6 @@ T = [
  ('<b>Rakennus</b>Talonrakennus, korjaukset ja saneeraukset', '<b>Construction</b>Building construction, repairs and renovations', '<b>Bygg</b>Husbyggnad, reparationer och renoveringar', '<b>Ehitus</b>Hoonete ehitus, remont ja renoveerimine'),
  ('alt="Keltainen kaivinkone työmaalla"', 'alt="Yellow excavator on a site"', 'alt="Gul grävmaskin på bygget"', 'alt="Kollane ekskavaator ehitusplatsil"'),
  ('<b>Maanrakennus</b>Kaivuut, kadut, kunnallistekniikka ja infra', '<b>Groundworks</b>Excavation, streets, municipal engineering and infrastructure', '<b>Mark</b>Grävning, gator, kommunalteknik och infrastruktur', '<b>Pinnasetööd</b>Kaevetööd, tänavad, tehnovõrgud ja taristu'),
- # --- keikat ---
- ('<h2 id="listTitle">Keikat</h2>', '<h2 id="listTitle">Jobs</h2>', '<h2 id="listTitle">Uppdrag</h2>', '<h2 id="listTitle">Tööd</h2>'),
- ('Oikeita, auki olevia julkisia tarjouspyyntöjä ja urakoita Hilmasta: sähköurakoita, LVI-urakoita, rakennus- ja saneerausurakoita sekä maanrakennustöitä kunnilta, kaupungeilta, hyvinvointialueilta ja vuokrataloyhtiöiltä. Julkaistu viimeisen viikon aikana. Yhden näet tässä kokonaan. Tilaajana näet kaikki, ja linkki vie suoraan ilmoitukseen, josta löytyvät tarjouspyyntö ja tilaajan yhteystiedot.',
-  'Real, open public calls for tenders and contracts from Hilma, Finland\'s public procurement channel: electrical, HVAC, construction and renovation contracts as well as groundworks from municipalities, cities, wellbeing services counties and rental housing companies. Published within the last week. You can see one of them here in full. As a subscriber you see all of them, and the link takes you straight to the notice with the call for tenders and the buyer\'s contact details. The notices are in Finnish.',
-  'Riktiga, öppna offentliga anbudsförfrågningar och entreprenader från Hilma, Finlands kanal för offentlig upphandling: el-, VVS-, bygg- och renoveringsentreprenader samt markarbeten från kommuner, städer, välfärdsområden och hyresbostadsbolag. Publicerade under den senaste veckan. En av dem ser du här i sin helhet. Som prenumerant ser du alla, och länken leder direkt till annonsen med anbudsförfrågan och beställarens kontaktuppgifter. Annonserna är på finska.',
-  'Päris, avatud riigihanked ja töövõtud Soome riigihangete kanalist Hilma: elektri-, KVVK-, ehitus- ja renoveerimistööd ning pinnasetööd omavalitsustelt, linnadelt, heaoluregioonidelt ja üürimajade ettevõtetelt. Avaldatud viimase nädala jooksul. Ühte neist näed siin täielikult. Tellijana näed kõiki ja link viib otse teatele, kus on hankekutse ja tellija kontaktandmed. Teated on soome keeles.'),
- ('Tilaa ja näe kaikki keikat', 'Subscribe and see all jobs', 'Beställ och se alla uppdrag', 'Telli ja näe kõiki töid'),
  # --- näin toimii ---
  ('<h2>Näin se toimii</h2>', '<h2>How it works</h2>', '<h2>Så fungerar det</h2>', '<h2>Kuidas see töötab</h2>'),
  ('<h3>1. Valitset alan ja alueen</h3>Sähkö, LVI, rakennus tai maanrakennus. Valitse niin monta alaa ja maakuntaa kuin haluat, tai koko Suomi.',

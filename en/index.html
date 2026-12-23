@@ -151,7 +151,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#alku"><img src="/logo.png" alt="" width="48" height="32">Keikkavahti</a><div class="links"><a href="#keikat">Jobs</a><a href="#hinnat">Pricing</a><a href="#kysymykset">FAQ</a><a href="#taloyhtiot" id="nav-tp" hidden>For housing companies</a><a href="#yhteys">Contact</a><a class="cta" href="#tilaa">Subscribe</a><select class="lang" aria-label="Language" onchange="location.href=this.value"><option value="/">FI · Suomi</option><option value="/en/" selected>EN · English</option><option value="/sv/">SV · Svenska</option><option value="/et/">ET · Eesti</option></select></div></div></nav><script>(function(){var m=window.matchMedia("(max-width:760px)"),o=document.querySelectorAll("nav select.lang option");o.forEach(function(x){x.dataset.full=x.textContent});function f(){o.forEach(function(x){x.textContent=m.matches?x.dataset.full.split(" ")[0]:x.dataset.full})}f();m.addEventListener("change",f)})();</script>
+<nav><div class="wrap"><a class="logo" href="#alku"><img src="/logo.png" alt="" width="48" height="32">Keikkavahti</a><div class="links"><a href="#hinnat">Pricing</a><a href="#kysymykset">FAQ</a><a href="#taloyhtiot" id="nav-tp" hidden>For housing companies</a><a href="#yhteys">Contact</a><a class="cta" href="#tilaa">Subscribe</a><select class="lang" aria-label="Language" onchange="location.href=this.value"><option value="/">FI · Suomi</option><option value="/en/" selected>EN · English</option><option value="/sv/">SV · Svenska</option><option value="/et/">ET · Eesti</option></select></div></div></nav><script>(function(){var m=window.matchMedia("(max-width:760px)"),o=document.querySelectorAll("nav select.lang option");o.forEach(function(x){x.dataset.full=x.textContent});function f(){o.forEach(function(x){x.textContent=m.matches?x.dataset.full.split(" ")[0]:x.dataset.full})}f();m.addEventListener("change",f)})();</script>
 
 <section class="band top" id="alku">
  <div class="wrap grid">
@@ -185,20 +185,11 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <h2>Four trades, one watchdog</h2>
   <p class="sub">Pick your trade to see its jobs. The watchdog follows them for you all day.</p>
   <div class="trades">
-   <a class="trade" href="#keikat" data-tr="sahko"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&h=560&fit=crop&auto=format&q=70" alt="Electrician at work wearing a helmet" loading="lazy" width="800" height="560"><span><b>Electrical</b>Electrical contracts, lighting, switchboards, automation</span></a>
-   <a class="trade" href="#keikat" data-tr="lvi"><img src="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?w=800&h=560&fit=crop&auto=format&q=70" alt="Plumber repairing a pipe" loading="lazy" width="800" height="560"><span><b>HVAC</b>Plumbing, heating, ventilation and water works</span></a>
-   <a class="trade" href="#keikat" data-tr="rakennus"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&h=560&fit=crop&auto=format&q=70" alt="Builder sawing timber on site" loading="lazy" width="800" height="560"><span><b>Construction</b>Building construction, repairs and renovations</span></a>
-   <a class="trade" href="#keikat" data-tr="maa"><img src="https://images.unsplash.com/photo-1783753445323-5cb1ad4fe2fc?w=800&h=560&fit=crop&auto=format&q=70" alt="Yellow excavator on a site" loading="lazy" width="800" height="560"><span><b>Groundworks</b>Excavation, streets, municipal engineering and infrastructure</span></a>
+   <a class="trade" href="#alku" data-tr="sahko"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&h=560&fit=crop&auto=format&q=70" alt="Electrician at work wearing a helmet" loading="lazy" width="800" height="560"><span><b>Electrical</b>Electrical contracts, lighting, switchboards, automation</span></a>
+   <a class="trade" href="#alku" data-tr="lvi"><img src="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?w=800&h=560&fit=crop&auto=format&q=70" alt="Plumber repairing a pipe" loading="lazy" width="800" height="560"><span><b>HVAC</b>Plumbing, heating, ventilation and water works</span></a>
+   <a class="trade" href="#alku" data-tr="rakennus"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&h=560&fit=crop&auto=format&q=70" alt="Builder sawing timber on site" loading="lazy" width="800" height="560"><span><b>Construction</b>Building construction, repairs and renovations</span></a>
+   <a class="trade" href="#alku" data-tr="maa"><img src="https://images.unsplash.com/photo-1783753445323-5cb1ad4fe2fc?w=800&h=560&fit=crop&auto=format&q=70" alt="Yellow excavator on a site" loading="lazy" width="800" height="560"><span><b>Groundworks</b>Excavation, streets, municipal engineering and infrastructure</span></a>
   </div>
- </div>
-</section>
-
-<section class="band" id="keikat">
- <div class="wrap">
-  <h2 id="listTitle">Jobs</h2>
-  <p class="sub">Real, open public calls for tenders and contracts from Hilma, Finland's public procurement channel: electrical, HVAC, construction and renovation contracts as well as groundworks from municipalities, cities, wellbeing services counties and rental housing companies. Published within the last week. You can see one of them here in full. As a subscriber you see all of them, and the link takes you straight to the notice with the call for tenders and the buyer's contact details. The notices are in Finnish.</p>
-  <div class="cards" id="cards"></div>
-  <div class="center"><a class="btn alt" id="moreBtn" href="#tilaa">Subscribe and see all jobs</a></div>
  </div>
 </section>
 
@@ -391,6 +382,7 @@ function render() {
   startTicker(m, hd);
   const soon = m.filter(j => days(j.dl) <= 14).length;
   document.getElementById("stats").innerHTML = `<div><b>${m.length}</b>jobs this week with your choices</div><div><b>${soon}</b>deadline within 2 weeks</div>`;
+  if (!document.getElementById("cards")) return;
   document.getElementById("listTitle").textContent = `${m.length} jobs this week: ${trs}, ${area}`;
   const FREE = 1, shown = m.slice(0, 6), mb = document.getElementById("moreBtn");
   mb.style.display = m.length > FREE ? "" : "none";
