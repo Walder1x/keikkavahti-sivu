@@ -71,6 +71,11 @@ T = [
  ('<b>Rakennus</b>Talonrakennus, korjaukset ja saneeraukset', '<b>Construction</b>Building construction, repairs and renovations', '<b>Bygg</b>Husbyggnad, reparationer och renoveringar', '<b>Ehitus</b>Hoonete ehitus, remont ja renoveerimine'),
  ('alt="Keltainen kaivinkone työmaalla"', 'alt="Yellow excavator on a site"', 'alt="Gul grävmaskin på bygget"', 'alt="Kollane ekskavaator ehitusplatsil"'),
  ('<b>Maanrakennus</b>Kaivuut, kadut, kunnallistekniikka ja infra', '<b>Groundworks</b>Excavation, streets, municipal engineering and infrastructure', '<b>Mark</b>Grävning, gator, kommunalteknik och infrastruktur', '<b>Pinnasetööd</b>Kaevetööd, tänavad, tehnovõrgud ja taristu'),
+ ('Kuinka usein haluat viestejä?', 'How often do you want messages?', 'Hur ofta vill du ha meddelanden?', 'Kui tihti soovid sõnumeid?'),
+ ('Heti kun keikka tulee', 'As soon as a job comes in', 'Direkt när ett uppdrag kommer', 'Kohe, kui töö tuleb'),
+ ('Kerran päivässä (aamuisin)', 'Once a day (mornings)', 'En gång om dagen (på morgonen)', 'Kord päevas (hommikuti)'),
+ ('Kerran viikossa (maanantaisin)', 'Once a week (Mondays)', 'En gång i veckan (måndagar)', 'Kord nädalas (esmaspäeviti)'),
+ ('Voit vaihtaa tätä myöhemmin vastaamalla mihin tahansa Keikkavahdin viestiin.', 'You can change this later by replying to any Keikkavahti message.', 'Du kan ändra detta senare genom att svara på vilket Keikkavahti-meddelande som helst.', 'Saad seda hiljem muuta, vastates ükskõik millisele Keikkavahti sõnumile.'),
  # --- näin toimii ---
  ('<h2>Näin se toimii</h2>', '<h2>How it works</h2>', '<h2>Så fungerar det</h2>', '<h2>Kuidas see töötab</h2>'),
  ('<h3>1. Valitset alan ja alueen</h3>Sähkö, LVI, rakennus tai maanrakennus. Valitse niin monta alaa ja maakuntaa kuin haluat, tai koko Suomi.',

@@ -226,6 +226,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
    <div><label for="f-ph">Telefon (vabatahtlik)</label><input id="f-ph" name="phone" type="tel" autocomplete="tel"></div>
    <div class="full"><label id="f-tr-l">Valdkonnad (vali üks või mitu)</label><div class="checks" id="f-tr"></div></div>
    <div class="full" id="f-reg-w"><label id="f-reg-l">Maakonnad (jäta tühjaks, kui soovid kogu Soomet)</label><div class="checks" id="f-reg"></div></div>
+   <div class="full"><label>Kui tihti soovid sõnumeid?</label><div class="checks"><label><input type="radio" name="freq" value="heti" checked>Kohe, kui töö tuleb</label><label><input type="radio" name="freq" value="paiva">Kord päevas (hommikuti)</label><label><input type="radio" name="freq" value="viikko">Kord nädalas (esmaspäeviti)</label></div><small style="color:var(--mut,#888)">Saad seda hiljem muuta, vastates ükskõik millisele Keikkavahti sõnumile.</small></div>
    <div class="full" id="f-paywrap" hidden><label>Makseviis</label><div class="checks"><label><input type="radio" name="pay" value="kortti" checked>Kaart (kohe kasutusse)</label><label><input type="radio" name="pay" value="lasku">Arve e-postiga (14 päeva)</label></div></div>
    <div class="full"><button class="btn" type="submit">Telli</button><p class="sub" style="font-size:13px;margin:8px 0 0">Tellides nõustud <a href="/ehdot.html">tellimistingimustega</a> (soome keeles). Andmeid kasutatakse ainult sõnumite saatmiseks ja arveldamiseks (<a href="/tietosuoja.html">privaatsuspoliitika</a>, soome keeles). Saad tellimuse igal ajal lõpetada. Küsimused: <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a></p> <span id="f-err" style="color:var(--acc);margin-left:10px"></span></div>
   </form>
@@ -424,6 +425,7 @@ document.getElementById("form").addEventListener("submit", e => {
   fd.append("ALAT", trs.join(","));
   fd.append("ALUE", regs.length ? regs.join(",") : "Koko Suomi");
   fd.append("PAKETTI", pk);
+  fd.append("TIHEYS", (document.querySelector("input[name=freq]:checked") || {}).value || "heti");
   fd.append("MAKSUTAPA", PAY[pk] && (document.querySelector("input[name=pay]:checked") || {}).value === "kortti" ? "kortti" : "lasku");
   fd.append("email_address_check", "");
   fd.append("locale", "fi");

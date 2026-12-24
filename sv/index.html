@@ -226,6 +226,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
    <div><label for="f-ph">Telefon (valfritt)</label><input id="f-ph" name="phone" type="tel" autocomplete="tel"></div>
    <div class="full"><label id="f-tr-l">Branscher (välj en eller flera)</label><div class="checks" id="f-tr"></div></div>
    <div class="full" id="f-reg-w"><label id="f-reg-l">Landskap (lämna tomt för hela Finland)</label><div class="checks" id="f-reg"></div></div>
+   <div class="full"><label>Hur ofta vill du ha meddelanden?</label><div class="checks"><label><input type="radio" name="freq" value="heti" checked>Direkt när ett uppdrag kommer</label><label><input type="radio" name="freq" value="paiva">En gång om dagen (på morgonen)</label><label><input type="radio" name="freq" value="viikko">En gång i veckan (måndagar)</label></div><small style="color:var(--mut,#888)">Du kan ändra detta senare genom att svara på vilket Keikkavahti-meddelande som helst.</small></div>
    <div class="full" id="f-paywrap" hidden><label>Betalningssätt</label><div class="checks"><label><input type="radio" name="pay" value="kortti" checked>Kort (tas i bruk direkt)</label><label><input type="radio" name="pay" value="lasku">Faktura per e-post (14 dagar)</label></div></div>
    <div class="full"><button class="btn" type="submit">Beställ</button><p class="sub" style="font-size:13px;margin:8px 0 0">Genom att beställa godkänner du <a href="/ehdot.html">beställningsvillkoren</a> (på finska). Uppgifterna används endast för att skicka meddelandena och för fakturering (<a href="/tietosuoja.html">dataskyddsbeskrivning</a>, på finska). Du kan säga upp när som helst. Frågor: <a href="mailto:keikkavahti.fi@gmail.com">keikkavahti.fi@gmail.com</a></p> <span id="f-err" style="color:var(--acc);margin-left:10px"></span></div>
   </form>
@@ -424,6 +425,7 @@ document.getElementById("form").addEventListener("submit", e => {
   fd.append("ALAT", trs.join(","));
   fd.append("ALUE", regs.length ? regs.join(",") : "Koko Suomi");
   fd.append("PAKETTI", pk);
+  fd.append("TIHEYS", (document.querySelector("input[name=freq]:checked") || {}).value || "heti");
   fd.append("MAKSUTAPA", PAY[pk] && (document.querySelector("input[name=pay]:checked") || {}).value === "kortti" ? "kortti" : "lasku");
   fd.append("email_address_check", "");
   fd.append("locale", "fi");
